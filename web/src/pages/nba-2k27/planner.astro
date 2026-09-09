@@ -1,0 +1,692 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const version = '2k27';
+const positions = [
+  { code: 'PG', title: 'Point Guard', desc: 'Primary ball handler and playmaker.' },
+  { code: 'SG', title: 'Shooting Guard', desc: 'Perimeter scorer and secondary creator.' },
+  { code: 'SF', title: 'Small Forward', desc: 'Versatile wing player on both ends.' },
+  { code: 'PF', title: 'Power Forward', desc: 'Inside-out threat and rebounder.' },
+  { code: 'C', title: 'Center', desc: 'Paint anchor, rim protector, and screener.' },
+];
+
+const modes = [
+  { code: 'Rec', title: 'REC', desc: '5v5 team play', icon: 'sports_basketball' },
+  { code: 'Park', title: 'PARK', desc: '3v3 / small-sided play', icon: 'groups' },
+  { code: 'MyCareer', title: 'MYCAREER', desc: 'Solo / progression', icon: 'person' },
+];
+
+const priorities = [
+  { value: 'shooting', title: 'Shooting', desc: 'Create reliable scoring opportunities.', icon: 'sports_basketball' },
+  { value: 'playmaking', title: 'Playmaking', desc: 'Create shots and opportunities for teammates.', icon: 'hub' },
+  { value: 'ball_handling', title: 'Ball Handling', desc: 'Beat pressure and break down defenders off the dribble.', icon: 'sync_alt' },
+  { value: 'defense', title: 'Defense', desc: 'Stay in front and make an impact without the ball.', icon: 'shield' },
+  { value: 'finishing', title: 'Finishing', desc: 'Attack the rim and score inside.', icon: 'flight_takeoff' },
+  { value: 'rebounding', title: 'Rebounding', desc: 'Control possessions and create second chances.', icon: 'keyboard_double_arrow_up' },
+];
+
+const title = 'NBA 2K27 Build Planner — Find Your Build Direction';
+const description = 'Use the 2KBuildScout NBA 2K27 Build Planner. Pick your position, mode, and priorities to get a research-backed build direction with strengths and trade-offs.';
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'NBA 2K27 Build Planner',
+  description: 'A step-by-step tool to find a research-backed NBA 2K27 build direction based on your position, mode, and playstyle priorities.',
+  totalTime: 'PT2M',
+  step: [
+    {
+      '@type': 'HowToStep',
+      position: 1,
+      name: 'Select your position',
+      text: 'Choose from Point Guard, Shooting Guard, Small Forward, Power Forward, or Center.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 2,
+      name: 'Select your mode',
+      text: 'Pick Rec, Park, or MyCareer — the mode you play most often.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 3,
+      name: 'Choose your priorities',
+      text: 'Select up to two priorities such as Shooting, Playmaking, Ball Handling, Defense, Finishing, or Rebounding.',
+    },
+  ],
+};
+---
+
+<Layout title={title} description={description}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(howToSchema)} />
+  <main class="max-w-[900px] mx-auto px-5 md:px-6 py-10 md:py-16" data-version={version}>
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <div class="font-label-caps text-on-surface-variant mb-2 flex items-center justify-center gap-2">
+        <span>NBA 2K27</span>
+        <span class="material-symbols-outlined text-sm">chevron_right</span>
+        <span class="text-primary">Build Planner</span>
+      </div>
+      <div class="w-full max-w-md mx-auto mb-6">
+        <div class="flex justify-between font-data-mono text-on-surface-variant mb-2">
+          <span id="step-label">Step 1 of 3</span>
+          <span id="step-percent">33%</span>
+        </div>
+        <div class="w-full h-1 bg-surface-container-high rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-primary transition-all duration-300" style="width: 33%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 1: Position -->
+    <section id="step-1" class="step-section">
+      <div class="text-center mb-8">
+        <h1 class="font-headline text-2xl md:text-3xl text-on-surface mb-2">What position do you expect to play?</h1>
+        <p class="text-on-surface-variant">Pick the position you expect to use most often. You can change this later.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+        {positions.map((p) => (
+          <button type="button" class="position-card step-card group relative" data-value={p.code}>
+            <div class="font-headline text-3xl text-primary mb-1">{p.code}</div>
+            <div class="font-headline text-lg text-on-surface mb-2">{p.title}</div>
+            <p class="text-sm text-on-surface-variant leading-relaxed">{p.desc}</p>
+            <div class="absolute top-4 right-4 text-outline-variant opacity-0 group-hover:opacity-100 transition-opacity check-icon">
+              <span class="material-symbols-outlined">check_circle</span>
+            </div>
+          </button>
+        ))}
+        <button type="button" class="position-card step-card items-center justify-center border-dashed" data-value="not_sure">
+          <span class="material-symbols-outlined text-3xl text-on-surface-variant mb-2">help_center</span>
+          <div class="font-headline text-lg text-on-surface mb-1 text-center">I haven't decided yet</div>
+          <p class="text-sm text-on-surface-variant text-center">We'll help you figure it out.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 2: Mode -->
+    <section id="step-2" class="step-section hidden">
+      <div class="text-center mb-8">
+        <h1 class="font-headline text-2xl md:text-3xl text-on-surface mb-2">Where will you play most?</h1>
+        <p class="text-on-surface-variant">Different modes reward different build priorities.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8" id="mode-list">
+        {modes.map((m) => (
+          <button type="button" class="mode-card step-card relative overflow-hidden text-left" data-value={m.code}>
+            <div class="absolute inset-0 bg-gradient-to-br from-surface-container to-surface-container-high opacity-50"></div>
+            <div class="relative z-10 flex items-start gap-4">
+              <div class="icon-container bg-surface p-2 rounded text-on-surface-variant transition-colors border border-outline-variant">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">{m.icon}</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-xl text-on-surface mb-1">{m.title}</h3>
+                <p class="text-sm text-on-surface-variant">{m.desc}</p>
+              </div>
+            </div>
+          </button>
+        ))}
+        <button type="button" class="mode-card step-card relative overflow-hidden text-left" data-value="not_sure">
+          <div class="absolute inset-0 bg-gradient-to-br from-surface-container to-surface-container-high opacity-50"></div>
+          <div class="relative z-10 flex items-start gap-4">
+            <div class="icon-container bg-surface p-2 rounded text-on-surface-variant transition-colors border border-outline-variant">
+              <span class="material-symbols-outlined">shuffle</span>
+            </div>
+            <div>
+              <h3 class="font-headline text-xl text-on-surface mb-1">Not sure</h3>
+              <p class="text-sm text-on-surface-variant">I play different modes</p>
+            </div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 3: Priority -->
+    <section id="step-3" class="step-section hidden">
+      <div class="mb-6">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-label-caps text-primary tracking-widest uppercase">Step 3 of 3</span>
+          <span class="font-data-mono text-on-surface-variant" id="selection-counter">0 of 2 selected</span>
+        </div>
+        <div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+          <div class="h-full bg-primary w-full relative">
+            <div class="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-r from-transparent to-white/50 blur-[2px]"></div>
+          </div>
+        </div>
+      </div>
+      <h1 class="font-headline text-2xl md:text-3xl text-on-surface mb-2">What matters most to you?</h1>
+      <p class="text-on-surface-variant mb-8">Choose up to two priorities to focus your build.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8" id="priority-grid">
+        {priorities.map((p) => (
+          <button type="button" class="priority-card" data-value={p.value}>
+            <div class="icon-container mt-1 text-on-surface-variant transition-colors">
+              <span class="material-symbols-outlined">{p.icon}</span>
+            </div>
+            <div>
+              <h3 class="font-headline text-lg text-on-surface mb-1 group-hover:text-primary transition-colors">{p.title}</h3>
+              <p class="text-sm text-on-surface-variant">{p.desc}</p>
+            </div>
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <!-- Navigation -->
+    <div class="flex justify-between items-center border-t border-outline-variant pt-6">
+      <button type="button" id="back-btn" class="btn-secondary" disabled>Back</button>
+      <button type="button" id="continue-btn" class="btn-primary flex items-center gap-2" disabled>
+        Continue
+        <span class="material-symbols-outlined text-base">arrow_forward</span>
+      </button>
+    </div>
+    <p class="text-center font-label-caps text-on-surface-variant mt-6 opacity-70">
+      Recommendations are directional, not guarantees.
+    </p>
+
+    <!-- Result -->
+    <section id="result" class="hidden mt-10"></section>
+  </main>
+</Layout>
+
+<style>
+  .mode-card {
+    transition: all 0.3s ease;
+  }
+  .mode-card:hover {
+    transform: translateY(-2px);
+  }
+  .mode-card.selected {
+    border-color: #4cd7f6;
+    background-color: rgba(76, 215, 246, 0.05);
+    box-shadow: 0 0 24px rgba(76, 215, 246, 0.2);
+  }
+  .mode-card.selected .icon-container {
+    color: #4cd7f6;
+    border-color: #4cd7f6;
+  }
+  .priority-card.selected h3 {
+    color: #4cd7f6;
+  }
+  .position-card.selected .check-icon {
+    opacity: 1;
+    color: #4cd7f6;
+  }
+  .position-card.selected {
+    background-color: rgba(76, 215, 246, 0.05);
+  }
+</style>
+
+<script>
+  type State = {
+    step: number;
+    position: string;
+    mode: string;
+    priorities: string[];
+  };
+
+  function getInitialState(): State {
+    const params = new URLSearchParams(window.location.search);
+    const position = params.get('position') ?? '';
+    const mode = params.get('mode') ?? '';
+    const priorities = (params.get('priorities') ?? params.get('priority') ?? '')
+      .split(/[,+]|\s+/)
+      .map((p) => p.trim().toLowerCase())
+      .filter((p) => p.length > 0);
+
+    const validPositions = ['PG', 'SG', 'SF', 'PF', 'C'];
+    const validModes = ['Rec', 'Park', 'MyCareer'];
+
+    const normalizedPosition = validPositions.includes(position.toUpperCase()) ? position.toUpperCase() : '';
+    const normalizedMode = validModes.includes(mode.charAt(0).toUpperCase() + mode.slice(1).toLowerCase()) ? mode.charAt(0).toUpperCase() + mode.slice(1).toLowerCase() : '';
+
+    const step = normalizedPosition && normalizedMode && priorities.length > 0
+      ? 4
+      : normalizedPosition && normalizedMode
+        ? 3
+        : normalizedPosition
+          ? 2
+          : 1;
+
+    return {
+      step,
+      position: normalizedPosition,
+      mode: normalizedMode,
+      priorities,
+    };
+  }
+
+  const state: State = getInitialState();
+
+  const version = document.querySelector('main')?.dataset.version ?? '2k27';
+  const API_BASE = `/api/v1/${version}`;
+
+  function $(sel: string) {
+    return document.querySelector(sel);
+  }
+
+  function escapeHtml(str: string) {
+    return str.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+  }
+
+  function slugify(str: string) {
+    return str.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+
+  function updateProgress() {
+    const widths = ['33%', '66%', '100%'];
+    const labels = ['Step 1 of 3', 'Step 2 of 3', 'Step 3 of 3'];
+    const percents = ['33%', '66%', '100%'];
+
+    const bar = $('#progress-bar') as HTMLElement;
+    if (bar) bar.style.width = widths[state.step - 1] ?? '0%';
+
+    const label = $('#step-label');
+    if (label) label.textContent = labels[state.step - 1] ?? '';
+
+    const percent = $('#step-percent');
+    if (percent) percent.textContent = percents[state.step - 1] ?? '';
+
+    document.querySelectorAll('.step-section').forEach((el, idx) => {
+      el.classList.toggle('hidden', idx + 1 !== state.step);
+    });
+
+    const backBtn = $('#back-btn') as HTMLButtonElement;
+    if (backBtn) backBtn.disabled = state.step === 1;
+
+    updateContinueButton();
+  }
+
+  function canContinue() {
+    if (state.step === 1) return !!state.position;
+    if (state.step === 2) return !!state.mode;
+    if (state.step === 3) return state.priorities.length > 0;
+    return false;
+  }
+
+  function updateContinueButton() {
+    const btn = $('#continue-btn') as HTMLButtonElement;
+    if (!btn) return;
+    btn.disabled = !canContinue();
+
+    if (state.step === 4 || (state.step === 3 && state.priorities.length > 0)) {
+      btn.innerHTML = `See My Build Direction <span class="material-symbols-outlined text-base">arrow_forward</span>`;
+    } else {
+      btn.innerHTML = `Continue <span class="material-symbols-outlined text-base">arrow_forward</span>`;
+    }
+  }
+
+  function updatePositionCards() {
+    document.querySelectorAll('.position-card').forEach((el) => {
+      const selected = el.getAttribute('data-value') === state.position;
+      el.classList.toggle('selected', selected);
+      const check = el.querySelector('.check-icon');
+      if (check) {
+        check.classList.toggle('opacity-0', !selected);
+        check.classList.toggle('opacity-100', selected);
+        check.classList.toggle('text-primary', selected);
+      }
+    });
+  }
+
+  function updateModeCards() {
+    document.querySelectorAll('.mode-card').forEach((el) => {
+      const selected = el.getAttribute('data-value') === state.mode;
+      el.classList.toggle('selected', selected);
+      const icon = el.querySelector('.icon-container');
+      if (icon) icon.classList.toggle('text-primary', selected);
+    });
+  }
+
+  function updatePriorityCards() {
+    const counter = $('#selection-counter');
+    if (counter) counter.textContent = `${state.priorities.length} of 2 selected`;
+
+    document.querySelectorAll('.priority-card').forEach((el) => {
+      const value = el.getAttribute('data-value') ?? '';
+      const selected = state.priorities.includes(value);
+      el.classList.toggle('selected', selected);
+    });
+  }
+
+  function setPosition(value: string) {
+    state.position = value;
+    state.mode = '';
+    state.priorities = [];
+    updatePositionCards();
+    state.step = 2;
+    updateProgress();
+  }
+
+  function setMode(value: string) {
+    state.mode = value;
+    state.priorities = [];
+    updateModeCards();
+    state.step = 3;
+    updateProgress();
+  }
+
+  function togglePriority(value: string) {
+    const idx = state.priorities.indexOf(value);
+    if (idx >= 0) {
+      state.priorities.splice(idx, 1);
+    } else if (state.priorities.length < 2) {
+      state.priorities.push(value);
+    } else {
+      const grid = $('#priority-grid');
+      grid?.classList.add('animate-pulse');
+      setTimeout(() => grid?.classList.remove('animate-pulse'), 300);
+    }
+    updatePriorityCards();
+    updateContinueButton();
+  }
+
+  function goBack() {
+    if (state.step > 1) {
+      state.step--;
+      updateProgress();
+    }
+  }
+
+  function goForward() {
+    if (!canContinue()) return;
+    if (state.step < 3) {
+      state.step++;
+      updateProgress();
+    } else {
+      fetchRecommendation();
+    }
+  }
+
+  function statusClass(confidence: string) {
+    switch (confidence) {
+      case 'high': return 'bg-success-bg text-success border-success-border';
+      case 'medium': return 'bg-warning-bg text-warning border-warning-border';
+      case 'low': return 'bg-error/10 text-error border-error/40';
+      default: return 'bg-warning-bg text-warning border-warning-border';
+    }
+  }
+
+  function track(event: string, properties: Record<string, unknown> = {}) {
+    const sessionId = localStorage.getItem('2kbs-session') ?? crypto.randomUUID();
+    localStorage.setItem('2kbs-session', sessionId);
+    fetch('/api/v1/analytics/events', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        event_name: event,
+        session_id: sessionId,
+        game_version: version,
+        page_path: '/nba-2k27/planner',
+        card_id: properties.card_id ?? null,
+        properties,
+      }),
+    }).catch(() => {});
+  }
+
+  function renderResult(data: any) {
+    const container = $('#result');
+    if (!container) return;
+
+    const resultType = data.result_type;
+    const matchType = data.match_type;
+
+    if (resultType === 'RESELECT_POSITION') {
+      container.innerHTML = `
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-8 text-center">
+          <span class="material-symbols-outlined text-4xl text-tertiary mb-4 block">error_outline</span>
+          <h2 class="font-headline text-2xl text-on-surface mb-2">Pick a position first</h2>
+          <p class="text-on-surface-variant mb-6">${escapeHtml(data.message)}</p>
+          <button type="button" class="btn-primary" id="try-again-btn">Back to position</button>
+        </div>
+      `;
+      container.querySelector('#try-again-btn')?.addEventListener('click', () => location.reload());
+      return;
+    }
+
+    if (resultType === 'NO_MATCH') {
+      container.innerHTML = `
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-8 text-center">
+          <span class="material-symbols-outlined text-4xl text-on-surface-variant mb-4 block">search_off</span>
+          <h2 class="font-headline text-2xl text-on-surface mb-2">We don't have an exact match for this combination yet.</h2>
+          <p class="text-on-surface-variant mb-6">We're still researching this scenario.</p>
+          <button type="button" class="btn-primary" id="no-match-try-again">Try Again</button>
+        </div>
+      `;
+      track('no_match_viewed', { position: state.position, mode: state.mode, priorities: state.priorities });
+      container.querySelector('#no-match-try-again')?.addEventListener('click', () => {
+        track('no_match_action', { action: 'try_again', position: state.position, mode: state.mode, priorities: state.priorities });
+        location.reload();
+      });
+      return;
+    }
+
+    if (resultType === 'EVIDENCE_WARNING') {
+      const card = data.card;
+      container.innerHTML = `
+        <div class="bg-surface-container border border-tertiary/50 rounded-lg p-8 text-center">
+          <span class="material-symbols-outlined text-4xl text-tertiary mb-4 block">warning</span>
+          <h2 class="font-headline text-2xl text-on-surface mb-2">Evidence is currently inconsistent.</h2>
+          <p class="text-on-surface-variant mb-6">We found a related direction, but current sources don't agree yet.</p>
+          <a href="/nba-2k27/builds/${slugify(card.direction)}" class="btn-primary">See supporting evidence</a>
+        </div>
+      `;
+      track('planner_completed', {
+        position: state.position,
+        mode: state.mode,
+        priorities: state.priorities,
+        result_type: 'EVIDENCE_WARNING',
+        match_type: matchType,
+        matched_card_id: card.code,
+        fallback_used: !!data.fallback_used,
+      });
+      return;
+    }
+
+    if (resultType === 'EXACT_RECOMMENDATION' || resultType === 'CLOSEST_DIRECTION') {
+      const card = data.card;
+      const isClosest = resultType === 'CLOSEST_DIRECTION';
+      const title = isClosest ? 'Closest Direction' : 'Recommended Direction';
+      const subtitle = isClosest
+        ? `<div class="bg-tertiary-container/10 border border-tertiary/30 rounded-lg p-4 mb-6"><p class="text-sm text-on-surface-variant">${escapeHtml(data.copy.body)}</p></div>`
+        : '<div class="bg-success-container/10 border border-success/30 rounded-lg p-4 mb-6"><p class="text-sm text-on-surface-variant">Your selections match this researched direction.</p></div>';
+
+      const strengths = (card.strengths ?? [])
+        .map((s: string) => `<li class="flex items-start gap-2"><span class="material-symbols-outlined text-success text-base mt-0.5">check</span><span class="text-on-surface">${escapeHtml(s)}</span></li>`)
+        .join('');
+      const tradeOffs = (card.trade_offs ?? [])
+        .map((t: string) => `<li class="flex items-start gap-2"><span class="material-symbols-outlined text-tertiary text-base mt-0.5">warning</span><span class="text-on-surface-variant">${escapeHtml(t)}</span></li>`)
+        .join('');
+
+      const evidenceCta = `<a href="/nba-2k27/builds/${slugify(card.direction)}" class="btn-primary w-full text-center block" id="view-evidence-btn">${isClosest ? 'Explore this direction' : 'View full guide'}</a>`;
+      const tryAgainBtn = `<button type="button" class="btn-secondary w-full" id="try-again-btn">Try Another Build</button>`;
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <div class="bg-surface-container-low border border-outline-variant rounded-lg p-6 md:p-8">
+              <div class="flex items-center gap-2 mb-4">
+                <span class="font-label-caps ${isClosest ? 'text-tertiary' : 'text-success'} tracking-widest uppercase">${escapeHtml(title)}</span>
+                <span class="text-outline-variant">•</span>
+                <span class="font-data-mono text-on-surface-variant">${escapeHtml(card.position)} · ${escapeHtml(card.mode)} · ${escapeHtml(state.priorities.join(' + '))}</span>
+              </div>
+              <h2 class="font-headline text-4xl text-on-surface mb-3">${escapeHtml(card.direction)}</h2>
+              <p class="text-lg text-on-surface-variant mb-6">${escapeHtml(card.who_is_it_for)}</p>
+
+              <div class="flex flex-wrap gap-3 mb-6">
+                <span class="font-label-caps px-3 py-1.5 rounded border ${statusClass(card.confidence)}">${escapeHtml(card.confidence)} CONFIDENCE</span>
+                <span class="font-label-caps text-on-surface-variant bg-surface-container-high px-3 py-1.5 rounded border border-outline-variant">${card.verification_status}</span>
+                <a href="/nba-2k27/builds/${slugify(card.direction)}" class="font-label-caps text-primary hover:text-primary-fixed transition-colors flex items-center gap-1">
+                  View full guide
+                  <span class="material-symbols-outlined text-base">open_in_new</span>
+                </a>
+              </div>
+
+              ${subtitle}
+
+              <div class="grid md:grid-cols-2 gap-6 border-t border-outline-variant pt-6">
+                <div>
+                  <h3 class="font-label-caps text-on-surface mb-3 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-success">add_circle</span>
+                    STRENGTHS
+                  </h3>
+                  <ul class="space-y-2">${strengths}</ul>
+                </div>
+                <div>
+                  <h3 class="font-label-caps text-tertiary mb-3 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-tertiary">remove_circle</span>
+                    TRADE-OFFS
+                  </h3>
+                  <ul class="space-y-2">${tradeOffs}</ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <div class="bg-surface-container-low border border-outline-variant rounded-lg p-6 h-full flex flex-col">
+              <h3 class="font-headline text-lg text-on-surface mb-4 flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">policy</span>
+                WHAT NEXT?
+              </h3>
+              <p class="text-sm text-on-surface-variant mb-4">${isClosest ? 'This is a reference direction, not an exact recommendation.' : 'Review the trade-offs and evidence before committing.'}</p>
+              <div class="mt-auto flex flex-col gap-3">
+                ${evidenceCta}
+                ${tryAgainBtn}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      track('planner_completed', {
+        position: state.position,
+        mode: state.mode,
+        priorities: state.priorities,
+        result_type: resultType,
+        match_type: matchType,
+        matched_card_id: card.code,
+        fallback_used: !!data.fallback_used,
+      });
+
+      if (isClosest) {
+        track('closest_direction_viewed', {
+          card_id: card.code,
+          input: { position: state.position, mode: state.mode, priorities: state.priorities },
+          match_type: matchType,
+        });
+      }
+
+      container.querySelector('#view-evidence-btn')?.addEventListener('click', () => {
+        track('closest_direction_action', {
+          action: 'explore_direction',
+          card_id: card.code,
+          result_type: resultType,
+        });
+      });
+
+      container.querySelector('#try-again-btn')?.addEventListener('click', () => {
+        if (isClosest) {
+          track('closest_direction_action', { action: 'try_again', card_id: card.code });
+        }
+        location.reload();
+      });
+    } else {
+      container.innerHTML = `<div class="text-on-surface-variant">Unexpected result type.</div>`;
+    }
+
+    container.classList.remove('hidden');
+    document.querySelectorAll('.step-section').forEach((el) => el.classList.add('hidden'));
+    const nav = $('.flex.justify-between');
+    if (nav) nav.classList.add('hidden');
+
+    const label = $('#step-label');
+    if (label) label.textContent = 'Result';
+    const percent = $('#step-percent');
+    if (percent) percent.textContent = '100%';
+    const bar = $('#progress-bar') as HTMLElement;
+    if (bar) bar.style.width = '100%';
+  }
+
+  async function fetchRecommendation() {
+    const btn = $('#continue-btn') as HTMLButtonElement | null;
+    if (btn) {
+      btn.disabled = true;
+      btn.innerHTML = `<span class="material-symbols-outlined text-base animate-spin">refresh</span> Finding...`;
+    }
+
+    try {
+      const res = await fetch(`${API_BASE}/planner/recommend`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          game_version: version,
+          position: state.position,
+          mode: state.mode,
+          priorities: state.priorities,
+        }),
+      });
+      const json = await res.json();
+      if (!json.success) throw new Error(json.error?.message ?? 'Unknown error');
+      renderResult(json.data);
+    } catch (err) {
+      const container = $('#result');
+      if (container) {
+        container.classList.remove('hidden');
+        container.innerHTML = `
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-8 text-center">
+            <span class="material-symbols-outlined text-4xl text-tertiary mb-4 block">error_outline</span>
+            <h2 class="font-headline text-2xl text-on-surface mb-2">Something went wrong</h2>
+            <p class="text-on-surface-variant">${escapeHtml((err as Error).message)}</p>
+          </div>
+        `;
+      }
+    }
+  }
+
+  function init() {
+    document.querySelectorAll('.position-card').forEach((el) => {
+      el.addEventListener('click', () => setPosition(el.getAttribute('data-value') ?? ''));
+    });
+
+    document.querySelectorAll('.mode-card').forEach((el) => {
+      el.addEventListener('click', () => setMode(el.getAttribute('data-value') ?? ''));
+    });
+
+    document.querySelectorAll('.priority-card').forEach((el) => {
+      el.addEventListener('click', () => togglePriority(el.getAttribute('data-value') ?? ''));
+    });
+
+    $('#back-btn')?.addEventListener('click', goBack);
+    $('#continue-btn')?.addEventListener('click', goForward);
+
+    updatePositionCards();
+    updateModeCards();
+    updatePriorityCards();
+
+    if (state.step === 4) {
+      const container = $('#result');
+      if (container) {
+        container.innerHTML = `
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-8 text-center">
+            <span class="material-symbols-outlined text-4xl text-primary mb-4 block animate-spin">refresh</span>
+            <h2 class="font-headline text-2xl text-on-surface mb-2">Finding your direction...</h2>
+          </div>
+        `;
+        container.classList.remove('hidden');
+      }
+      document.querySelectorAll('.step-section').forEach((el) => el.classList.add('hidden'));
+      const nav = $('.flex.justify-between');
+      if (nav) nav.classList.add('hidden');
+      const label = $('#step-label');
+      if (label) label.textContent = 'Result';
+      const percent = $('#step-percent');
+      if (percent) percent.textContent = '100%';
+      const bar = $('#progress-bar') as HTMLElement;
+      if (bar) bar.style.width = '100%';
+      setTimeout(fetchRecommendation, 0);
+    } else {
+      updateProgress();
+    }
+  }
+
+  init();
+</script>

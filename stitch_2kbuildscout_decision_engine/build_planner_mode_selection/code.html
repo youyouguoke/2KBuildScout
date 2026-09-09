@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>2KBuildScout - Build Planner - Step 2</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#00687a",
+                        "surface-container-lowest": "#090f11",
+                        "on-secondary": "#3c0091",
+                        "primary-fixed": "#acedff",
+                        "on-tertiary-fixed-variant": "#6a3b00",
+                        "inverse-surface": "#dee3e6",
+                        "surface-container": "#1b2122",
+                        "surface-container-high": "#252b2d",
+                        "secondary-fixed": "#e9ddff",
+                        "on-background": "#dee3e6",
+                        "on-primary": "#003640",
+                        "on-primary-fixed": "#001f26",
+                        "tertiary-fixed-dim": "#ffb873",
+                        "on-error": "#690005",
+                        "on-tertiary": "#4b2800",
+                        "secondary-fixed-dim": "#d0bcff",
+                        "primary": "#4cd7f6",
+                        "tertiary-container": "#e89337",
+                        "on-secondary-fixed-variant": "#5516be",
+                        "on-secondary-container": "#c4abff",
+                        "surface-container-low": "#171d1e",
+                        "background": "#0e1416",
+                        "error-container": "#93000a",
+                        "secondary": "#d0bcff",
+                        "on-primary-fixed-variant": "#004e5c",
+                        "primary-fixed-dim": "#4cd7f6",
+                        "tertiary": "#ffb873",
+                        "tertiary-fixed": "#ffdcbf",
+                        "outline-variant": "#3d494c",
+                        "on-surface": "#dee3e6",
+                        "on-tertiary-fixed": "#2d1600",
+                        "error": "#ffb4ab",
+                        "surface-variant": "#303638",
+                        "on-secondary-fixed": "#23005c",
+                        "surface-container-highest": "#303638",
+                        "primary-container": "#06b6d4",
+                        "on-error-container": "#ffdad6",
+                        "surface": "#0e1416",
+                        "on-tertiary-container": "#5b3200",
+                        "surface-bright": "#343a3c",
+                        "secondary-container": "#571bc1",
+                        "inverse-on-surface": "#2b3133",
+                        "surface-tint": "#4cd7f6",
+                        "surface-dim": "#0e1416",
+                        "on-surface-variant": "#bcc9cd",
+                        "on-primary-container": "#00424f",
+                        "outline": "#869397"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xs": "4px",
+                        "container-max": "1280px",
+                        "lg": "24px",
+                        "gutter": "20px",
+                        "md": "16px",
+                        "xl": "40px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "data-mono": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "headline-xl": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "headline-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "data-mono": ["14px", { "lineHeight": "1", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "headline-xl": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["20px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0e1416;
+            color: #dee3e6;
+        }
+        
+        .mode-card {
+            transition: all 0.3s ease;
+        }
+        
+        .mode-card:hover {
+            border-color: #4cd7f6;
+            box-shadow: 0 0 16px rgba(76, 215, 246, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .mode-card.selected {
+            border-color: #4cd7f6;
+            background-color: rgba(76, 215, 246, 0.05);
+            box-shadow: 0 0 24px rgba(76, 215, 246, 0.3);
+        }
+
+        .mode-card.selected .card-icon-container {
+            color: #4cd7f6;
+        }
+
+        .progress-glow {
+            box-shadow: 0 0 8px #4cd7f6;
+        }
+    </style>
+</head>
+<body class="bg-background min-h-screen flex flex-col antialiased">
+<!-- TopNavBar Navigation (JSON Anchor) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-lg py-md max-w-container-max mx-auto bg-background dark:bg-background border-b border-outline-variant dark:border-outline-variant">
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary tracking-tighter">
+            2KBuildScout
+        </div>
+<nav class="hidden md:flex items-center gap-lg">
+<a class="font-label-caps text-label-caps text-primary font-bold border-b-2 border-primary pb-1" href="#">Build Planner</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant font-medium hover:text-primary transition-colors hover:text-primary-fixed-dim duration-200" href="#">Build Directions</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant font-medium hover:text-primary transition-colors hover:text-primary-fixed-dim duration-200" href="#">Guides</a>
+</nav>
+<button class="font-label-caps text-label-caps bg-primary text-on-primary px-4 py-2 rounded font-bold hover:bg-primary-fixed-dim transition-colors focus:outline-none focus:ring-2 focus:ring-primary">
+            Start Planner
+        </button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-32 pb-24 px-md md:px-lg max-w-4xl mx-auto w-full flex flex-col justify-center">
+<!-- Progress Indicator -->
+<div class="mb-12 w-full max-w-2xl mx-auto text-center">
+<div class="flex justify-between items-center mb-sm font-label-caps text-label-caps text-on-surface-variant">
+<span>PLANNING</span>
+<span>Step 2 of 3</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden flex">
+<div class="h-full bg-primary progress-glow rounded-full" style="width: 66%;"></div>
+</div>
+</div>
+<!-- Section Header -->
+<div class="text-center mb-xl">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background mb-sm">
+                Where will you play most?
+            </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Different modes reward different build priorities.
+            </p>
+</div>
+<!-- Mode Selection Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md md:gap-lg mb-xl">
+<!-- REC Card -->
+<button class="mode-card group bg-surface-container rounded-lg p-lg border border-outline-variant text-left focus:outline-none focus:ring-2 focus:ring-primary flex flex-col gap-md relative overflow-hidden" onclick="selectCard(this)">
+<div class="absolute inset-0 bg-gradient-to-br from-surface-container to-surface-container-high opacity-50 z-0"></div>
+<div class="relative z-10 flex items-start gap-md">
+<div class="card-icon-container bg-surface p-sm rounded text-on-surface-variant group-hover:text-primary transition-colors border border-surface-highest">
+<span class="material-symbols-outlined" data-icon="sports_basketball" style="font-variation-settings: 'FILL' 1;">sports_basketball</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-background mb-xs">REC</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">5v5 team play</p>
+</div>
+</div>
+</button>
+<!-- PARK Card -->
+<button class="mode-card group bg-surface-container rounded-lg p-lg border border-outline-variant text-left focus:outline-none focus:ring-2 focus:ring-primary flex flex-col gap-md relative overflow-hidden" onclick="selectCard(this)">
+<div class="absolute inset-0 bg-gradient-to-br from-surface-container to-surface-container-high opacity-50 z-0"></div>
+<div class="relative z-10 flex items-start gap-md">
+<div class="card-icon-container bg-surface p-sm rounded text-on-surface-variant group-hover:text-primary transition-colors border border-surface-highest">
+<span class="material-symbols-outlined" data-icon="groups" style="font-variation-settings: 'FILL' 1;">groups</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-background mb-xs">PARK</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">3v3 / small-sided play</p>
+</div>
+</div>
+</button>
+<!-- MYCAREER Card -->
+<button class="mode-card group bg-surface-container rounded-lg p-lg border border-outline-variant text-left focus:outline-none focus:ring-2 focus:ring-primary flex flex-col gap-md relative overflow-hidden" onclick="selectCard(this)">
+<div class="absolute inset-0 bg-gradient-to-br from-surface-container to-surface-container-high opacity-50 z-0"></div>
+<div class="relative z-10 flex items-start gap-md">
+<div class="card-icon-container bg-surface p-sm rounded text-on-surface-variant group-hover:text-primary transition-colors border border-surface-highest">
+<span class="material-symbols-outlined" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-background mb-xs">MYCAREER</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Solo / progression</p>
+</div>
+</div>
+</button>
+<!-- Not Sure Card -->
+<button class="mode-card group bg-surface-container rounded-lg p-lg border border-outline-variant text-left focus:outline-none focus:ring-2 focus:ring-primary flex flex-col gap-md relative overflow-hidden" onclick="selectCard(this)">
+<div class="absolute inset-0 bg-gradient-to-br from-surface-container to-surface-container-high opacity-50 z-0"></div>
+<div class="relative z-10 flex items-start gap-md">
+<div class="card-icon-container bg-surface p-sm rounded text-on-surface-variant group-hover:text-primary transition-colors border border-surface-highest">
+<span class="material-symbols-outlined" data-icon="shuffle" style="font-variation-settings: 'FILL' 0;">shuffle</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-background mb-xs">Not sure</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">I play different modes</p>
+</div>
+</div>
+</button>
+</div>
+</main>
+<!-- Bottom Navigation Canvas -->
+<div class="fixed bottom-0 left-0 w-full bg-surface-container-lowest border-t border-outline-variant p-md md:p-lg z-40">
+<div class="max-w-container-max mx-auto flex justify-between items-center">
+<button class="font-label-caps text-label-caps px-md py-sm rounded border border-outline-variant text-on-surface hover:text-primary hover:border-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary">
+                Back
+            </button>
+<button class="font-label-caps text-label-caps bg-primary text-on-primary px-xl py-sm rounded font-bold hover:bg-primary-fixed-dim transition-colors focus:outline-none focus:ring-2 focus:ring-primary shadow-[0_0_12px_rgba(76,215,246,0.2)]">
+                Continue
+            </button>
+</div>
+</div>
+<script>
+        // Simple logic to toggle selection state on cards
+        function selectCard(clickedCard) {
+            // Remove 'selected' class from all cards
+            const cards = document.querySelectorAll('.mode-card');
+            cards.forEach(card => card.classList.remove('selected'));
+            
+            // Add 'selected' class to the clicked card
+            clickedCard.classList.add('selected');
+        }
+    </script>
+</body></html>

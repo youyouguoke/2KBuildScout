@@ -1,0 +1,32 @@
+{
+  "name": "2kbuildscout-web",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "cf:typegen": "wrangler types",
+    "db:create": "wrangler d1 create 2kbuildscout-db || true",
+    "db:local": "wrangler d1 execute 2kbuildscout-db --local --file=../db/schema.sql && wrangler d1 execute 2kbuildscout-db --local --file=../db/seed.sql",
+    "db:seed": "wrangler d1 execute 2kbuildscout-db --local --file=../db/seed.sql",
+    "deploy": "astro build && wrangler pages deploy dist"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^12.0.0",
+    "astro": "^5.0.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/sitemap": "^3.7.3",
+    "@cloudflare/workers-types": "^5.0.0",
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/better-sqlite3": "^9.6.0",
+    "better-sqlite3": "^13.0.3",
+    "typescript": "^5.6.0",
+    "vitest": "^4.1.11",
+    "wrangler": "^4.0.0"
+  }
+}

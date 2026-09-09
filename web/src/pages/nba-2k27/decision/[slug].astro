@@ -1,0 +1,164 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { decisionGuides, getGuide, OFFICIAL_BUILDER_NOTE } from '../../../data/decision-guides';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return decisionGuides.map((g) => ({ params: { slug: g.slug } }));
+}
+
+const { slug } = Astro.params;
+const guide = getGuide(slug ?? '');
+if (!guide) {
+  return Astro.redirect('/nba-2k27/decision/');
+}
+
+const canonical = `https://2kbuildscout.com/nba-2k27/decision/${guide.slug}`;
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: guide.faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `Build directions relevant to: ${guide.h1}`,
+  itemListElement: guide.directions.map((d, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: d.name,
+    description: d.angle,
+    url: `https://2kbuildscout.com/nba-2k27/builds/${d.slug}`,
+  })),
+};
+
+const plannerHref = guide.plannerPreset.position
+  ? `/nba-2k27/planner?position=${guide.plannerPreset.position}&mode=${guide.plannerPreset.mode}&priorities=${encodeURIComponent(guide.plannerPreset.priorities)}`
+  : '/nba-2k27/planner';
+---
+
+<Layout title={guide.title} description={guide.description}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(itemListSchema)} />
+  <main class="max-w-[1280px] mx-auto px-5 md:px-6 py-16 md:py-24">
+    <!-- Hero -->
+    <section class="max-w-3xl mb-14">
+      <p class="font-label-caps text-primary text-xs mb-3 tracking-widest uppercase">Decision Guide</p>
+      <h1 class="font-headline text-3xl md:text-5xl text-on-surface mb-5">{guide.h1}</h1>
+      <p class="text-lg text-on-surface-variant leading-relaxed">{guide.intro}</p>
+    </section>
+
+    <!-- Decision sections -->
+    <div class="max-w-3xl flex flex-col gap-12 mb-16">
+      {guide.sections.map((section) => (
+        <section>
+          <h2 class="font-headline text-xl md:text-2xl text-on-surface mb-4">{section.heading}</h2>
+          {section.paragraphs?.map((p) => (
+            <p class="text-on-surface-variant leading-relaxed mb-3">{p}</p>
+          ))}
+          {section.bullets && (
+            <ul class="space-y-3 mt-2">
+              {section.bullets.map((b) => (
+                <li class="bg-surface-container border border-outline-variant rounded-lg p-4">
+                  <p class="font-data-mono text-sm text-on-surface mb-1">{b.label}</p>
+                  <p class="text-sm text-on-surface-variant leading-relaxed">{b.body}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
+    </div>
+
+    <!-- Directions involved -->
+    <section class="mb-16">
+      <h2 class="font-headline text-xl md:text-2xl text-on-surface mb-6">The directions involved</h2>
+      <div class="grid md:grid-cols-2 gap-4">
+        {guide.directions.map((d) => (
+          <a
+            href={`/nba-2k27/builds/${d.slug}`}
+            class="group bg-surface-container border border-outline-variant rounded-lg p-5 card-border hover:border-primary transition-colors"
+          >
+            <div class="flex items-center justify-between gap-3 mb-2">
+              <h3 class="font-headline text-lg text-on-surface group-hover:text-primary transition-colors">{d.name}</h3>
+              <span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">arrow_forward</span>
+            </div>
+            <p class="text-sm text-on-surface-variant leading-relaxed">{d.angle}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Decision points -->
+    {guide.decisionPoints.length > 0 && (
+      <section class="mb-16">
+        <h2 class="font-headline text-xl md:text-2xl text-on-surface mb-6">How to decide</h2>
+        <div class="flex flex-col gap-4">
+          {guide.decisionPoints.map((dp) => (
+            <div class="bg-surface-container-high border border-outline-variant rounded-lg p-5">
+              <p class="font-data-mono text-sm text-primary mb-2">Q — {dp.question}</p>
+              <p class="text-sm text-on-surface-variant leading-relaxed">{dp.guidance}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Planner CTA -->
+    <section class="bg-surface-container border border-outline-variant rounded-lg p-8 md:p-12 text-center relative overflow-hidden mb-16">
+      <div class="absolute right-0 top-0 opacity-5 pointer-events-none">
+        <span class="material-symbols-outlined text-[250px]">route</span>
+      </div>
+      <div class="relative z-10">
+        <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-3">Answer it in the Planner</h2>
+        <p class="text-on-surface-variant mb-8 max-w-xl mx-auto">
+          Three questions — position, mode, priorities — and you get a research-backed direction with its trade-offs spelled out.
+        </p>
+        <a href={plannerHref} class="btn-primary inline-flex items-center gap-2 text-base px-8 py-4">
+          {guide.plannerPreset.position ? `Try: ${guide.plannerPreset.position} · ${guide.plannerPreset.mode} · ${guide.plannerPreset.priorities.replace('+', ' + ')}` : 'Start Build Planner'}
+          <span class="material-symbols-outlined text-base">arrow_forward</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Method note -->
+    <section class="max-w-3xl mb-16">
+      <div class="border border-outline-variant rounded-lg p-5 bg-surface-container-lowest">
+        <p class="font-label-caps text-[10px] text-on-surface-variant mb-2 flex items-center gap-1 tracking-widest uppercase">
+          <span class="material-symbols-outlined text-sm">fact_check</span>
+          Sources &amp; method
+        </p>
+        <p class="text-xs text-on-surface-variant leading-relaxed">{OFFICIAL_BUILDER_NOTE}</p>
+      </div>
+    </section>
+
+    <!-- Related guides -->
+    {guide.relatedGuides.length > 0 && (
+      <section>
+        <h2 class="font-headline text-xl text-on-surface mb-6">Related decision guides</h2>
+        <div class="grid md:grid-cols-3 gap-4">
+          {guide.relatedGuides.map((rs) => {
+            const rg = getGuide(rs);
+            if (!rg) return null;
+            return (
+              <a
+                href={`/nba-2k27/decision/${rg.slug}`}
+                class="group bg-surface-container border border-outline-variant rounded-lg p-4 card-border hover:border-primary transition-colors"
+              >
+                <h3 class="font-headline text-base text-on-surface group-hover:text-primary transition-colors mb-1">{rg.h1}</h3>
+                <p class="text-xs text-on-surface-variant line-clamp-2">{rg.description}</p>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    )}
+  </main>
+</Layout>

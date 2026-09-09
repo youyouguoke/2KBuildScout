@@ -1,0 +1,75 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { decisionGuides } from '../../../data/decision-guides';
+
+export const prerender = true;
+
+const title = 'NBA 2K27 Decision Guides — Build Choices by Playstyle | 2KBuildScout';
+const description =
+  'Decision-first NBA 2K27 guides: Guard vs Wing, Shooting vs Defense, Scoring vs Playmaking, and the best build direction for Rec. Every guide ends in a concrete recommendation, not a list of builds.';
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'NBA 2K27 Build Decision Guides',
+  itemListElement: decisionGuides.map((g, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: g.h1,
+    description: g.description,
+    url: `https://2kbuildscout.com/nba-2k27/decision/${g.slug}`,
+  })),
+};
+---
+
+<Layout title={title} description={description}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(itemListSchema)} />
+  <main class="max-w-[1280px] mx-auto px-5 md:px-6 py-16 md:py-24">
+    <section class="text-center max-w-3xl mx-auto mb-16">
+      <h1 class="font-headline text-3xl md:text-5xl text-on-surface mb-6">NBA 2K27 Decision Guides</h1>
+      <p class="text-lg text-on-surface-variant mb-8">
+        Not "what are the builds" — <em>which build should you choose, and why</em>. Each guide works through a real
+        decision, shows what each direction gives up, and ends at the Planner.
+      </p>
+      <a href="/nba-2k27/planner" class="btn-primary inline-flex items-center gap-2">
+        Skip the reading — Start Planner
+        <span class="material-symbols-outlined text-base">arrow_forward</span>
+      </a>
+    </section>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {decisionGuides.map((g) => (
+        <a
+          href={`/nba-2k27/decision/${g.slug}`}
+          class="group bg-surface-container border border-outline-variant rounded-lg p-5 card-border flex flex-col gap-3 hover:border-primary transition-colors"
+        >
+          <h2 class="font-headline text-lg text-on-surface group-hover:text-primary transition-colors">{g.h1}</h2>
+          <p class="text-sm text-on-surface-variant leading-relaxed flex-grow">{g.description}</p>
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t border-outline-variant">
+            {g.directions.map((d) => (
+              <span class="text-[10px] font-label-caps px-2 py-0.5 rounded border border-outline-variant text-on-surface-variant">
+                {d.name}
+              </span>
+            ))}
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <section class="mt-16 bg-surface-container border border-outline-variant rounded-lg p-8 md:p-12 text-center relative overflow-hidden">
+      <div class="absolute right-0 top-0 opacity-5 pointer-events-none">
+        <span class="material-symbols-outlined text-[250px]">route</span>
+      </div>
+      <div class="relative z-10">
+        <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-3">Already know your playstyle?</h2>
+        <p class="text-on-surface-variant mb-8 max-w-xl mx-auto">
+          Go straight to the four research-backed build directions — each with verified mechanics, our interpretation, and honest trade-offs.
+        </p>
+        <a href="/nba-2k27/directions" class="btn-secondary inline-flex items-center gap-2 text-base px-8 py-4">
+          Browse Build Directions
+          <span class="material-symbols-outlined text-base">arrow_forward</span>
+        </a>
+      </div>
+    </section>
+  </main>
+</Layout>

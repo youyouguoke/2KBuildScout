@@ -1,0 +1,188 @@
+---
+import '../styles/global.css';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  noindex?: boolean;
+}
+
+const { 
+  title = "2KBuildScout", 
+  description = "NBA 2K Build Decision Tool",
+  ogImage = "/og-default.png",
+  noindex = false,
+} = Astro.props;
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonical = new URL(path, 'https://2kbuildscout.com').href;
+const siteName = '2KBuildScout';
+
+const nav = [
+  { href: '/nba-2k27/', label: 'NBA 2K27' },
+  { href: '/nba-2k27/directions', label: 'Build Directions' },
+  { href: '/nba-2k27/decision/', label: 'Decision Guides' },
+  { href: '/nba-2k27/planner', label: 'Build Planner' },
+  { href: '/nba-2k27/guides', label: 'Guides' },
+];
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: '2KBuildScout',
+  url: 'https://2kbuildscout.com',
+  logo: 'https://2kbuildscout.com/logo.png',
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: '2KBuildScout',
+  url: 'https://2kbuildscout.com',
+  description: 'Find NBA 2K build directions based on your position, mode, and playstyle priorities.',
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: 'https://2kbuildscout.com/nba-2k27/planner?position={position}&mode={mode}',
+    'query-input': 'required name=position',
+  },
+};
+---
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0e1416" />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:image" content={new URL(ogImage, 'https://2kbuildscout.com').href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(ogImage, 'https://2kbuildscout.com').href} />
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+
+    <slot name="head" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YF8Z7G79M4"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-YF8Z7G79M4');
+    </script>
+
+    <!-- Plausible Analytics -->
+    <script defer data-domain="2kbuildscout.com" src="https://plausible.shipsolo.io/js/script.js"></script>
+  </head>
+  <body class="bg-bg text-on-bg font-body-md min-h-screen flex flex-col antialiased">
+    <header class="fixed top-0 w-full z-50 bg-bg border-b border-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-5 md:px-6 h-16 flex items-center justify-between">
+        <a href="/" class="font-headline-md text-xl font-bold text-primary tracking-tighter">
+          2KBuildScout
+        </a>
+        <nav class="hidden md:flex items-center gap-6">
+          {nav.map((item) => {
+            const isActive = path === item.href || path.startsWith(item.href + '/');
+            return (
+              <a
+                href={item.href}
+                class={isActive ? 'nav-link-active' : 'nav-link'}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+          <a href="/about" class={path === '/about' ? 'nav-link-active' : 'nav-link'}>About</a>
+        </nav>
+        <a
+          href="/nba-2k27/planner"
+          class="btn-primary text-sm px-4 py-2"
+        >
+          Start Planner
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-grow pt-16">
+      <slot />
+    </main>
+
+    <footer class="bg-surface-container-lowest border-t border-outline-variant mt-auto">
+      <div class="max-w-[1280px] mx-auto px-5 md:px-6 py-8 md:py-12">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6">
+          <!-- Brand -->
+          <div class="md:col-span-4 flex flex-col items-center md:items-start gap-2">
+            <span class="font-headline-md text-xl font-bold text-primary tracking-tighter">2KBuildScout</span>
+            <p class="text-sm text-on-surface-variant leading-relaxed">Build decisions based on how you play.</p>
+          </div>
+
+          <!-- Nav -->
+          <div class="md:col-span-5 flex flex-col items-center md:items-start gap-3">
+            <span class="text-xs font-label-caps text-on-surface-variant/60 tracking-widest uppercase">Product</span>
+            <nav class="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 text-sm">
+              <a href="/nba-2k27/directions" class="text-on-surface-variant hover:text-primary transition-colors">Build Directions</a>
+              <a href="/nba-2k27/decision/" class="text-on-surface-variant hover:text-primary transition-colors">Decision Guides</a>
+              <a href="/nba-2k27/planner" class="text-on-surface-variant hover:text-primary transition-colors">Build Planner</a>
+              <a href="/nba-2k27/guides" class="text-on-surface-variant hover:text-primary transition-colors">Guides</a>
+              <a href="/about" class="text-on-surface-variant hover:text-primary transition-colors">About</a>
+            </nav>
+          </div>
+
+          <!-- Legal -->
+          <div class="md:col-span-3 flex flex-col items-center md:items-start gap-3">
+            <span class="text-xs font-label-caps text-on-surface-variant/60 tracking-widest uppercase">Legal</span>
+            <nav class="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 text-sm">
+              <a href="/privacy" class="text-on-surface-variant hover:text-primary transition-colors">Privacy</a>
+              <a href="/terms" class="text-on-surface-variant hover:text-primary transition-colors">Terms</a>
+            </nav>
+          </div>
+        </div>
+
+        <div class="mt-8 md:mt-10 pt-6 border-t border-outline-variant/50 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-on-surface-variant">
+          <span>© 2026 2KBuildScout</span>
+          <a href="https://hoopervault.com" target="_blank" rel="noopener" class="flex items-center gap-1.5 hover:text-primary transition-colors group">
+            <span class="font-label-caps text-xs text-on-surface-variant/60 tracking-widest uppercase">Friend link</span>
+            <span class="text-primary font-data-mono group-hover:underline">HooperVault</span>
+            <span class="material-symbols-outlined text-base">open_in_new</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+    <script is:inline>
+      (function() {
+        var s = document.createElement('script');
+        s.src = 'https://feedback-hub.youyouguoke.workers.dev/widget.js';
+        s.setAttribute('data-site-id', '2kbuildscout');
+        s.defer = true;
+        document.body.appendChild(s);
+      })();
+    </script>
+  </body>
+</html>

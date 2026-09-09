@@ -1,0 +1,329 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getVersionId, findAdjacentDirections, slugifyDirection } from '../../lib/planner';
+
+export const prerender = false;
+
+const env = (Astro.locals as any).runtime?.env ?? (Astro.locals as any).env;
+const version = '2k27';
+let directions: Awaited<ReturnType<typeof findAdjacentDirections>> = [];
+
+if (env?.DB) {
+  const versionId = await getVersionId(env.DB, version);
+  if (versionId) {
+    directions = await findAdjacentDirections(env.DB, versionId, {
+      position: '',
+      mode: '',
+      priorities: [],
+    });
+  }
+}
+
+const title = 'NBA 2K27 Builds & Builder Guide | 2KBuildScout';
+const description = 'Explore NBA 2K27 builds, the MyPLAYER Builder, and build directions for Rec and Park. Use the 2KBuildScout Planner to find a direction based on how you play.';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'What is the NBA 2K27 Builder?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'The NBA 2K27 MyPLAYER Builder is the in-game tool for creating and customizing your MyPLAYER.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What is the best NBA 2K27 build?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: "There isn't one build that is best for every player. The right direction depends on your position, game mode, and priorities.",
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Where can I make a NBA 2K27 build?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Use the official NBA 2K27 Builder to create your MyPLAYER. 2KBuildScout can help you decide on a direction before you start.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What is the best build for Rec?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'It depends on your role and priorities. Use the Planner to narrow down a direction rather than relying on a universal "best" build.',
+      },
+    },
+  ],
+};
+
+function statusClass(confidence: string) {
+  switch (confidence) {
+    case 'high': return 'bg-success-bg text-success border-success-border';
+    case 'medium': return 'bg-warning-bg text-warning border-warning-border';
+    case 'low': return 'bg-error/10 text-error border-error/40';
+    default: return 'bg-warning-bg text-warning border-warning-border';
+  }
+}
+---
+
+<Layout title={title} description={description}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqSchema)} />
+  <main class="flex flex-col">
+    <!-- Hero -->
+    <section class="max-w-[1280px] mx-auto px-5 md:px-6 w-full py-16 md:py-24 text-center">
+      <div class="max-w-3xl mx-auto">
+        <div class="font-label-caps text-on-surface-variant mb-3 tracking-widest uppercase">NBA 2K27</div>
+        <h1 class="font-headline text-3xl md:text-5xl text-on-surface mb-6">
+          NBA 2K27 Builds & Builder
+        </h1>
+        <p class="text-lg text-on-surface-variant mb-8 max-w-2xl mx-auto">
+          Explore NBA 2K27 build directions, learn how the MyPLAYER Builder works, and find a direction that fits how you actually play.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="/nba-2k27/planner" class="btn-primary text-base px-8 py-4 inline-flex items-center gap-2">
+            Start Build Planner
+            <span class="material-symbols-outlined text-lg">arrow_forward</span>
+          </a>
+          <a href="/nba-2k27/directions" class="btn-secondary text-base px-8 py-4 inline-flex items-center gap-2">
+            Explore Build Directions
+            <span class="material-symbols-outlined text-lg">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Entry -->
+    <section class="max-w-[1280px] mx-auto px-5 md:px-6 w-full pb-16">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="/nba-2k27/planner" class="group bg-surface-container border border-outline-variant rounded-lg p-5 hover:border-primary transition-all duration-200">
+          <span class="material-symbols-outlined text-primary text-3xl mb-3 block">route</span>
+          <h3 class="font-headline text-lg text-on-surface mb-1 group-hover:text-primary transition-colors">Build Planner</h3>
+          <p class="text-sm text-on-surface-variant mb-3">Find your build direction</p>
+          <span class="text-primary text-sm font-data-mono flex items-center gap-1">Start <span class="material-symbols-outlined text-base">arrow_forward</span></span>
+        </a>
+        <a href="/nba-2k27/directions" class="group bg-surface-container border border-outline-variant rounded-lg p-5 hover:border-primary transition-all duration-200">
+          <span class="material-symbols-outlined text-primary text-3xl mb-3 block">explore</span>
+          <h3 class="font-headline text-lg text-on-surface mb-1 group-hover:text-primary transition-colors">Build Directions</h3>
+          <p class="text-sm text-on-surface-variant mb-3">Explore researched directions</p>
+          <span class="text-primary text-sm font-data-mono flex items-center gap-1">Browse <span class="material-symbols-outlined text-base">arrow_forward</span></span>
+        </a>
+        <a href="/nba-2k27/builder" class="group bg-surface-container border border-outline-variant rounded-lg p-5 hover:border-primary transition-all duration-200">
+          <span class="material-symbols-outlined text-primary text-3xl mb-3 block">build</span>
+          <h3 class="font-headline text-lg text-on-surface mb-1 group-hover:text-primary transition-colors">NBA 2K27 Builder</h3>
+          <p class="text-sm text-on-surface-variant mb-3">Learn how the Builder works</p>
+          <span class="text-primary text-sm font-data-mono flex items-center gap-1">Read guide <span class="material-symbols-outlined text-base">arrow_forward</span></span>
+        </a>
+        <a href="/nba-2k27/builder-app" class="group bg-surface-container border border-outline-variant rounded-lg p-5 hover:border-primary transition-all duration-200">
+          <span class="material-symbols-outlined text-primary text-3xl mb-3 block">phone_android</span>
+          <h3 class="font-headline text-lg text-on-surface mb-1 group-hover:text-primary transition-colors">NBA 2K HQ App</h3>
+          <p class="text-sm text-on-surface-variant mb-3">Builder & upload guide</p>
+          <span class="text-primary text-sm font-data-mono flex items-center gap-1">Learn more <span class="material-symbols-outlined text-base">arrow_forward</span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- What is Builder -->
+    <section class="max-w-[1280px] mx-auto px-5 md:px-6 w-full py-16 border-t border-outline-variant">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-4">What Is the NBA 2K27 MyPLAYER Builder?</h2>
+          <p class="text-on-surface-variant mb-4 leading-relaxed">
+            The NBA 2K27 MyPLAYER Builder is the in-game tool used to create and customize your MyPLAYER. It lets you shape your player around the attributes, physical profile, badges, and other systems available in NBA 2K27.
+          </p>
+          <p class="text-on-surface-variant mb-6 leading-relaxed">
+            Before spending VC or committing to a build, use the 2KBuildScout Planner to think through your preferred playstyle and build direction.
+          </p>
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-4">
+            <p class="text-sm text-on-surface-variant italic">
+              The official Builder lets you build. 2KBuildScout helps you decide what to build.
+            </p>
+          </div>
+        </div>
+        <div class="bg-surface-container-high border border-outline-variant rounded-lg p-6">
+          <h3 class="font-label-caps text-on-surface mb-4 tracking-widest uppercase">Builder vs. 2KBuildScout</h3>
+          <div class="space-y-4">
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-primary mt-0.5">sports_basketball</span>
+              <div>
+                <p class="font-data-mono text-on-surface text-sm">NBA 2K27 Builder</p>
+                <p class="text-sm text-on-surface-variant">Builds the player in the game.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-primary mt-0.5">route</span>
+              <div>
+                <p class="font-data-mono text-on-surface text-sm">2KBuildScout</p>
+                <p class="text-sm text-on-surface-variant">Helps decide the direction before you build.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Choose -->
+    <section class="max-w-[1280px] mx-auto px-5 md:px-6 w-full py-16 border-t border-outline-variant">
+      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-4 text-center">How to Choose a NBA 2K27 Build</h2>
+      <p class="text-on-surface-variant text-center mb-12 max-w-2xl mx-auto">Start with how you play, not a list of attribute ratings.</p>
+
+      <div class="grid md:grid-cols-3 gap-6 mb-12">
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-6">
+          <div class="font-headline text-3xl text-primary mb-3">01</div>
+          <h3 class="font-headline text-lg mb-2">Choose your role</h3>
+          <p class="text-sm text-on-surface-variant mb-4">PG · SG · SF · PF · C</p>
+          <p class="text-sm text-on-surface-variant">Your position shapes what your build can realistically do.</p>
+        </div>
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-6">
+          <div class="font-headline text-3xl text-primary mb-3">02</div>
+          <h3 class="font-headline text-lg mb-2">Think about how you play</h3>
+          <p class="text-sm text-on-surface-variant mb-4">Rec · Park · MyCAREER</p>
+          <p class="text-sm text-on-surface-variant">Different modes reward different priorities.</p>
+        </div>
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-6">
+          <div class="font-headline text-3xl text-primary mb-3">03</div>
+          <h3 class="font-headline text-lg mb-2">Decide what matters most</h3>
+          <p class="text-sm text-on-surface-variant mb-4">Shooting · Defense · Playmaking · Finishing · Rebounding</p>
+          <p class="text-sm text-on-surface-variant">Every choice creates a trade-off.</p>
+        </div>
+      </div>
+
+      <div class="bg-surface-container border border-outline-variant rounded-lg p-8 text-center">
+        <p class="font-label-caps text-on-surface-variant mb-3 tracking-widest uppercase">The result</p>
+        <p class="font-headline text-xl text-on-surface mb-6">Position + Mode + Priority → Build Direction</p>
+        <a href="/nba-2k27/planner" class="btn-primary text-base px-8 py-4 inline-flex items-center gap-2">
+          Start Build Planner
+          <span class="material-symbols-outlined text-lg">arrow_forward</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Build Decision -->
+    <section class="max-w-[1280px] mx-auto px-5 md:px-6 w-full py-16 border-t border-outline-variant">
+      <div class="max-w-3xl mx-auto text-center mb-12">
+        <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-4">Don't Start With Attributes. Start With Your Role.</h2>
+        <p class="text-on-surface-variant leading-relaxed">
+          A build isn't just a collection of ratings. The same position can be built around very different priorities. Every choice creates a trade-off.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-3xl mx-auto mb-10">
+        {['Shooting', 'Playmaking', 'Defense', 'Finishing', 'Rebounding', 'Ball Handling'].map((p) => (
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-4 text-center">
+            <span class="font-data-mono text-on-surface">{p}</span>
+          </div>
+        ))}
+      </div>
+      <div class="text-center">
+        <a href="/nba-2k27/planner" class="btn-secondary text-base px-8 py-4 inline-flex items-center gap-2">
+          Find Your Direction
+          <span class="material-symbols-outlined text-lg">arrow_forward</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Build Directions -->
+    <section class="max-w-[1280px] mx-auto px-5 md:px-6 w-full py-16 border-t border-outline-variant">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="font-headline text-2xl md:text-3xl text-on-surface">NBA 2K27 Build Directions</h2>
+        <a href="/nba-2k27/directions" class="text-primary hover:text-primary-fixed text-sm font-data-mono flex items-center gap-1">
+          View all
+          <span class="material-symbols-outlined text-base">arrow_forward</span>
+        </a>
+      </div>
+
+      {directions.length === 0 ? (
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-10 text-center">
+          <p class="text-on-surface-variant">No research-backed directions available yet. Check back soon.</p>
+        </div>
+      ) : (
+        <div class="grid md:grid-cols-2 gap-4">
+          {directions.map((card) => (
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-5 hover:border-primary transition-all duration-200">
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div>
+                  <h3 class="font-headline text-lg text-on-surface mb-1">{card.direction}</h3>
+                  <p class="text-sm text-on-surface-variant font-data-mono">{card.position} · {card.mode}</p>
+                </div>
+                <span class={`text-[10px] font-label-caps px-2 py-1 rounded border ${statusClass(card.confidence)}`}>
+                  {card.confidence}
+                </span>
+              </div>
+              <p class="text-sm text-on-surface-variant mb-4 line-clamp-2">{card.who_is_it_for}</p>
+              <a
+                href={`/nba-2k27/builds/${slugifyDirection(card.direction)}`}
+                class="text-primary hover:text-primary-fixed text-sm font-data-mono flex items-center gap-1"
+              >
+                Explore direction
+                <span class="material-symbols-outlined text-base">arrow_forward</span>
+              </a>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
+
+    <!-- Builder App -->
+    <section class="max-w-[1280px] mx-auto px-5 md:px-6 w-full py-16 border-t border-outline-variant">
+      <div class="bg-surface-container border border-outline-variant rounded-lg p-8 md:p-12">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-4">NBA 2K27 Builder App</h2>
+            <p class="text-on-surface-variant mb-4 leading-relaxed">
+              Learn how NBA 2K27's Builder experience works through NBA 2K HQ, where applicable, including how to access your build workflow and related features.
+            </p>
+            <a href="/nba-2k27/builder-app" class="btn-secondary text-base px-6 py-3 inline-flex items-center gap-2">
+              Read the Builder App Guide
+              <span class="material-symbols-outlined text-lg">arrow_forward</span>
+            </a>
+          </div>
+          <div class="bg-surface-container-high border border-outline-variant rounded-lg p-6">
+            <span class="material-symbols-outlined text-primary text-5xl mb-4 block">phone_android</span>
+            <p class="text-sm text-on-surface-variant">
+              Content based on verified flows. We do not claim access to unreleased or unverified app features.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="max-w-[1280px] mx-auto px-5 md:px-6 w-full py-16 border-t border-outline-variant">
+      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-8 text-center">Frequently Asked Questions</h2>
+      <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-6">
+          <h3 class="font-headline text-lg text-on-surface mb-2">What is the NBA 2K27 Builder?</h3>
+          <p class="text-sm text-on-surface-variant">The NBA 2K27 MyPLAYER Builder is the in-game tool for creating and customizing your MyPLAYER.</p>
+        </div>
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-6">
+          <h3 class="font-headline text-lg text-on-surface mb-2">What is the best NBA 2K27 build?</h3>
+          <p class="text-sm text-on-surface-variant">There isn't one build that is best for every player. The right direction depends on your position, game mode, and priorities.</p>
+        </div>
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-6">
+          <h3 class="font-headline text-lg text-on-surface mb-2">Where can I make a NBA 2K27 build?</h3>
+          <p class="text-sm text-on-surface-variant">Use the official NBA 2K27 Builder to create your MyPLAYER. 2KBuildScout can help you decide on a direction before you start.</p>
+        </div>
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-6">
+          <h3 class="font-headline text-lg text-on-surface mb-2">What is the best build for Rec?</h3>
+          <p class="text-sm text-on-surface-variant">It depends on your role and priorities. Use the Planner to narrow down a direction rather than relying on a universal "best" build.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Resources -->
+    <section class="max-w-[1280px] mx-auto px-5 md:px-6 w-full py-16 border-t border-outline-variant">
+      <h2 class="font-headline text-2xl text-on-surface mb-6 text-center">NBA 2K27 Resources</h2>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/nba-2k27/planner" class="btn-secondary text-sm px-5 py-3">Build Planner</a>
+        <a href="/nba-2k27/directions" class="btn-secondary text-sm px-5 py-3">Build Directions</a>
+        <a href="/nba-2k27/builder" class="btn-secondary text-sm px-5 py-3">NBA 2K27 Builder</a>
+        <a href="/nba-2k27/builder-app" class="btn-secondary text-sm px-5 py-3">NBA 2K27 Builder App</a>
+        <a href="/nba-2k27/guides" class="btn-secondary text-sm px-5 py-3">NBA 2K27 Guides</a>
+        <a href="/about" class="btn-secondary text-sm px-5 py-3">Methodology</a>
+      </div>
+    </section>
+  </main>
+</Layout>

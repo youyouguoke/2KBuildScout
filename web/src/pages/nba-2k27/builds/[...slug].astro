@@ -1,0 +1,366 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { getVersionId, getCardBySlug, getEvidenceForCard, getCardPriorities, getInsightsForCard, slugifyDirection } from '../../../lib/planner';
+import { getGuide } from '../../../data/decision-guides';
+
+export const prerender = false;
+
+const OFFICIAL_SOURCE_URL = 'https://newsroom.2k.com/news/nbar-2k27-myplayer-builder-introduces-female-myplayers-badge-tokens-and-the-all-new-synergy-system';
+
+// Which decision guides to surface per direction ("Still deciding?" cross-links)
+const RELATED_GUIDES = {
+  'two-way-wing': ['guard-vs-wing', 'shooting-vs-defense', 'best-build-direction-for-rec'],
+  'defensive-anchor': ['shooting-vs-defense', 'best-build-direction-for-rec', 'best-build-direction-for-solo-rec'],
+  'scoring-playmaker': ['scoring-vs-playmaking', 'guard-vs-wing', 'which-build-direction-fits-you'],
+  'shot-creating-guard': ['guard-vs-wing', 'scoring-vs-playmaking', 'which-build-direction-fits-you'],
+};
+
+const UNCERTAIN_STATEMENT =
+  'Exact attribute thresholds, badge requirements, animation requirements, and optimal attribute distributions may change as more NBA 2K27 testing data becomes available. We do not publish numbers we cannot trace to a verifiable source.';
+
+const env = (Astro.locals as any).runtime?.env ?? (Astro.locals as any).env;
+const version = '2k27';
+const { slug } = Astro.params;
+
+let card: Awaited<ReturnType<typeof getCardBySlug>> = null;
+let evidence: Awaited<ReturnType<typeof getEvidenceForCard>> = [];
+let insights: Awaited<ReturnType<typeof getInsightsForCard>> = [];
+let priorities: Awaited<ReturnType<typeof getCardPriorities>> = [];
+
+if (env?.DB && slug) {
+  const versionId = await getVersionId(env.DB, version);
+  if (versionId) {
+    card = await getCardBySlug(env.DB, versionId, slug);
+    if (card) {
+      [evidence, insights, priorities] = await Promise.all([
+        getEvidenceForCard(env.DB, card.id),
+        getInsightsForCard(env.DB, card.id),
+        getCardPriorities(env.DB, card.id),
+      ]);
+    }
+  }
+}
+
+if (!card) {
+  return Astro.redirect('/nba-2k27/directions');
+}
+
+const strengths = JSON.parse(card.strengths_json) as string[];
+const tradeOffs = JSON.parse(card.trade_offs_json) as string[];
+const cardSlug = slugifyDirection(card.direction);
+
+const officialEvidence = evidence.filter((e) => e.evidence_type === 'official');
+const communityEvidence = evidence.filter((e) => e.evidence_type !== 'official');
+
+const title = `${card.direction} — NBA 2K27 Build Direction | 2KBuildScout`;
+const description = `${card.who_is_it_for} Strengths, trade-offs, verified NBA 2K27 builder mechanics, and supporting evidence.`;
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'NBA 2K27', item: 'https://2kbuildscout.com/nba-2k27/' },
+    { '@type': 'ListItem', position: 2, name: 'Build Directions', item: 'https://2kbuildscout.com/nba-2k27/directions' },
+    { '@type': 'ListItem', position: 3, name: card.direction },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: `Is ${card.direction} a good build direction in NBA 2K27?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `${card.who_is_it_for} It is a research-backed direction with ${evidence.length} cited source${evidence.length === 1 ? '' : 's'}; confidence is currently ${card.confidence}.`,
+      },
+    },
+    {
+      '@type': 'Question',
+      name: `What are the trade-offs of ${card.direction}?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: tradeOffs.slice(0, 3).join(' ') + ' Exact attribute thresholds remain pending more testing data.',
+      },
+    },
+  ],
+};
+
+function typeLabel(t: string) {
+  switch (t) {
+    case 'official': return 'Official';
+    case 'creator': return 'Creator';
+    case 'community': return 'Community';
+    case 'editorial': return 'Editorial';
+    case 'testing': return 'Testing';
+    case 'tool': return 'Tool';
+    default: return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+}
+
+function typeClass(t: string) {
+  switch (t) {
+    case 'official': return 'text-primary border-primary/40 bg-primary/10';
+    case 'creator': return 'text-tertiary border-tertiary/40 bg-tertiary/10';
+    case 'tool': return 'text-on-surface-variant border-outline-variant bg-surface-container-high';
+    default: return 'text-on-surface-variant border-outline-variant bg-surface-container-high';
+  }
+}
+
+function strengthClass(s: string) {
+  switch (s) {
+    case 'high': return 'text-success border-success/40 bg-success/10';
+    case 'medium': return 'text-warning border-warning/40 bg-warning/10';
+    case 'low': return 'text-error border-error/40 bg-error/10';
+    default: return 'text-on-surface-variant border-outline-variant bg-surface-container-high';
+  }
+}
+
+function confidenceChip(c: string) {
+  switch (c) {
+    case 'high': return 'bg-success-bg text-success border-success-border';
+    case 'medium': return 'bg-warning-bg text-warning border-warning-border';
+    case 'low': return 'bg-error/10 text-error border-error/40';
+    default: return 'bg-warning-bg text-warning border-warning-border';
+  }
+}
+
+const relatedGuideSlugs = RELATED_GUIDES[cardSlug] ?? ['which-build-direction-fits-you'];
+const relatedGuides = relatedGuideSlugs.map((s) => getGuide(s)).filter((g): g is NonNullable<typeof g> => Boolean(g));
+
+const priorityList = priorities.map((p) => p.display_name);
+const priorityParams = priorities.map((p) => p.code.replace(/_/g, '+')).join(',');
+const plannerHref = `/nba-2k27/planner?position=${card.position.toUpperCase()}&mode=${card.mode.charAt(0).toUpperCase() + card.mode.slice(1)}&priorities=${encodeURIComponent(priorityParams)}`;
+---
+
+<Layout title={title} description={description}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(breadcrumbSchema)} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqSchema)} />
+
+  <main class="max-w-[1280px] mx-auto px-5 md:px-6 py-10 md:py-16">
+    <!-- Breadcrumb -->
+    <nav class="text-sm text-on-surface-variant mb-8 flex items-center gap-2 font-data-mono">
+      <a href="/nba-2k27/" class="hover:text-primary">NBA 2K27</a>
+      <span>/</span>
+      <a href="/nba-2k27/directions" class="hover:text-primary">Build Directions</a>
+      <span>/</span>
+      <span class="text-on-surface">{card.direction}</span>
+    </nav>
+
+    <!-- Hero -->
+    <section class="mb-12">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-5">
+        <div>
+          <h1 class="font-headline text-3xl md:text-5xl text-on-surface mb-3">{card.direction}</h1>
+          <p class="text-on-surface-variant font-data-mono text-sm">
+            {card.position.toUpperCase()} · {card.mode.charAt(0).toUpperCase() + card.mode.slice(1)}
+            {priorityList.length > 0 && <span>{` · Priorities: `}<span class="text-primary">{priorityList.join(' + ')}</span></span>}
+          </p>
+        </div>
+        <div class="flex flex-col items-start md:items-end gap-2">
+          <span class={`text-[10px] font-label-caps px-2 py-1 rounded border ${confidenceChip(card.confidence)}`}>
+            Confidence: {card.confidence}
+          </span>
+          <span class="text-xs text-on-surface-variant font-data-mono">Last reviewed {card.last_verified_at ?? '—'}</span>
+        </div>
+      </div>
+      <p class="text-lg text-on-surface-variant leading-relaxed max-w-3xl">{card.who_is_it_for}</p>
+    </section>
+
+    <!-- ① WHAT WE KNOW — verified facts -->
+    <section class="mb-12">
+      <div class="flex items-center gap-2 mb-5">
+        <span class="material-symbols-outlined text-primary">verified</span>
+        <h2 class="font-headline text-xl md:text-2xl text-on-surface">What We Know</h2>
+        <span class="text-[10px] font-label-caps px-2 py-0.5 rounded border text-primary border-primary/40 bg-primary/10">Official / verified</span>
+      </div>
+      {officialEvidence.length === 0 ? (
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-5">
+          <p class="text-sm text-on-surface-variant">
+            No official sources recorded for this direction yet. The interpretation below is based on community and creator evidence, and is labeled accordingly.
+          </p>
+        </div>
+      ) : (
+        <ul class="flex flex-col gap-3">
+          {officialEvidence.map((ev) => (
+            <li class="bg-surface-container border border-outline-variant rounded-lg p-5">
+              <p class="text-on-surface leading-relaxed mb-2">{ev.evidence_summary}</p>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-data-mono text-on-surface-variant">
+                <span class={`px-2 py-0.5 rounded border ${typeClass(ev.evidence_type)}`}>{typeLabel(ev.evidence_type)}</span>
+                <span>{ev.source_name}</span>
+                {ev.published_at && <span>{`Published ${ev.published_at}`}</span>}
+                {ev.captured_at && <span>{`Verified ${ev.captured_at}`}</span>}
+                <a href={ev.source_url} target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-primary hover:underline">
+                  Source <span class="material-symbols-outlined text-xs">open_in_new</span>
+                </a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+
+    <!-- ② WHAT WE INFER — 2KBuildScout interpretations -->
+    {insights.length > 0 && (
+      <section class="mb-12">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="material-symbols-outlined text-tertiary">psychology</span>
+          <h2 class="font-headline text-xl md:text-2xl text-on-surface">What We Infer</h2>
+          <span class="text-[10px] font-label-caps px-2 py-0.5 rounded border text-tertiary border-tertiary/40 bg-tertiary/10">2KBuildScout interpretation</span>
+        </div>
+        <p class="text-sm text-on-surface-variant mb-5 max-w-3xl">
+          These are our readings of the verified mechanics above — not official 2K statements. Each one names the fact it is based on, so you can judge the reasoning yourself.
+        </p>
+        <div class="flex flex-col gap-4">
+          {insights.map((ins) => (
+            <article class="border border-outline-variant rounded-lg overflow-hidden">
+              <!-- The fact -->
+              <div class="bg-surface-container-lowest px-5 py-3 border-b border-outline-variant flex items-start gap-3">
+                <span class="material-symbols-outlined text-primary text-lg mt-0.5">fact_check</span>
+                <div>
+                  <p class="font-label-caps text-[10px] text-primary mb-1 tracking-widest uppercase">Verified fact</p>
+                  <p class="text-sm text-on-surface-variant leading-relaxed">{ins.claim}</p>
+                </div>
+              </div>
+              <!-- The interpretation -->
+              <div class="bg-surface-container px-5 py-4 flex items-start gap-3">
+                <span class="material-symbols-outlined text-tertiary text-lg mt-0.5">psychology</span>
+                <div class="flex-grow">
+                  <p class="font-label-caps text-[10px] text-tertiary mb-1 tracking-widest uppercase">What we think it means</p>
+                  <p class="text-on-surface leading-relaxed">{ins.interpretation}</p>
+                </div>
+                <span class={`text-[10px] font-label-caps px-2 py-1 rounded border shrink-0 ${confidenceChip(ins.confidence)}`}>
+                  {ins.confidence}
+                </span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Trade-offs -->
+    <section class="mb-12">
+      <h2 class="font-headline text-xl md:text-2xl text-on-surface mb-5">Trade-offs</h2>
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-5">
+          <p class="font-label-caps text-on-surface mb-3 flex items-center gap-1 text-[10px] tracking-widest uppercase">
+            <span class="material-symbols-outlined text-success text-sm">add_circle</span>
+            Strengths
+          </p>
+          <ul class="space-y-2">
+            {strengths.map((s) => (
+              <li class="flex items-start gap-2 text-sm text-on-surface-variant">
+                <span class="material-symbols-outlined text-success text-base mt-0.5">check</span>
+                <span>{s}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-5">
+          <p class="font-label-caps text-tertiary mb-3 flex items-center gap-1 text-[10px] tracking-widest uppercase">
+            <span class="material-symbols-outlined text-tertiary text-sm">remove_circle</span>
+            Trade-offs
+          </p>
+          <ul class="space-y-2">
+            {tradeOffs.map((t) => (
+              <li class="flex items-start gap-2 text-sm text-on-surface-variant">
+                <span class="material-symbols-outlined text-tertiary text-base mt-0.5">warning</span>
+                <span>{t}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ③ WHAT IS STILL UNCERTAIN -->
+    <section class="mb-12">
+      <div class="flex items-center gap-2 mb-5">
+        <span class="material-symbols-outlined text-warning">help</span>
+        <h2 class="font-headline text-xl md:text-2xl text-on-surface">What Is Still Uncertain</h2>
+      </div>
+      <div class="bg-surface-container border border-warning/30 rounded-lg p-5">
+        <p class="text-sm text-on-surface-variant leading-relaxed mb-3">{UNCERTAIN_STATEMENT}</p>
+        {card.notes && (
+          <p class="text-sm text-on-surface-variant leading-relaxed border-t border-outline-variant pt-3 font-data-mono">{card.notes}</p>
+        )}
+      </div>
+    </section>
+
+    <!-- Full evidence list -->
+    <section class="mb-12">
+      <div class="flex items-center gap-2 mb-5">
+        <span class="material-symbols-outlined text-on-surface">policy</span>
+        <h2 class="font-headline text-xl md:text-2xl text-on-surface">Supporting Evidence</h2>
+        <span class="text-xs font-data-mono text-on-surface-variant">{evidence.length} source{evidence.length === 1 ? '' : 's'}</span>
+      </div>
+      <ul class="flex flex-col gap-3">
+        {evidence.map((ev) => (
+          <li class="bg-surface-container border border-outline-variant rounded-lg p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-data-mono">
+                <span class={`px-2 py-0.5 rounded border ${typeClass(ev.evidence_type)}`}>{typeLabel(ev.evidence_type)}</span>
+                <span class="text-on-surface">{ev.source_name}</span>
+                {ev.is_independent ? (
+                  <span class="text-on-surface-variant">· independent</span>
+                ) : (
+                  <span class="text-on-surface-variant">· not independent</span>
+                )}
+              </div>
+              <span class={`text-[10px] font-label-caps px-2 py-0.5 rounded border ${strengthClass(ev.evidence_strength)}`}>
+                {ev.evidence_strength}
+              </span>
+            </div>
+            <p class="text-sm text-on-surface-variant leading-relaxed mb-2">{ev.evidence_summary}</p>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-data-mono text-on-surface-variant">
+              {ev.published_at && <span>Published {ev.published_at}</span>}
+              {ev.captured_at && <span>Retrieved {ev.captured_at}</span>}
+              {ev.source_ref && <span>Ref {ev.source_ref}</span>}
+              <a href={ev.source_url} target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-primary hover:underline">
+                View source <span class="material-symbols-outlined text-xs">open_in_new</span>
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Planner CTA -->
+    <section class="mb-12 bg-surface-container border border-outline-variant rounded-lg p-8 md:p-12 text-center relative overflow-hidden">
+      <div class="absolute right-0 top-0 opacity-5 pointer-events-none">
+        <span class="material-symbols-outlined text-[250px]">route</span>
+      </div>
+      <div class="relative z-10">
+        <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-3">Try the Planner with this direction</h2>
+        <p class="text-on-surface-variant mb-8 max-w-xl mx-auto">
+          See how {card.direction} ranks against the other directions for your exact position, mode, and priorities.
+        </p>
+        <a href={plannerHref} class="btn-primary inline-flex items-center gap-2 text-base px-8 py-4">
+          Open in Planner
+          <span class="material-symbols-outlined text-base">arrow_forward</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Still deciding? — decision guide cross-links -->
+    {relatedGuides.length > 0 && (
+      <section>
+        <h2 class="font-headline text-xl text-on-surface mb-5">Still deciding?</h2>
+        <div class="grid md:grid-cols-3 gap-4">
+          {relatedGuides.map((g) => (
+            <a
+              href={`/nba-2k27/decision/${g.slug}`}
+              class="group bg-surface-container border border-outline-variant rounded-lg p-4 card-border hover:border-primary transition-colors"
+            >
+              <h3 class="font-headline text-base text-on-surface group-hover:text-primary transition-colors mb-1">{g.h1}</h3>
+              <p class="text-xs text-on-surface-variant line-clamp-2">{g.description}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </main>
+</Layout>

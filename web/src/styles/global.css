@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0e1416;
+  --color-surface: #0e1416;
+  --color-surface-container: #1b2122;
+  --color-surface-container-high: #252b2d;
+  --color-surface-container-highest: #303638;
+  --color-surface-container-low: #171d1e;
+  --color-surface-container-lowest: #090f11;
+  --color-surface-dim: #0e1416;
+  --color-surface-bright: #343a3c;
+  --color-surface-variant: #303638;
+
+  --color-on-bg: #dee3e6;
+  --color-on-surface: #dee3e6;
+  --color-on-surface-variant: #bcc9cd;
+
+  --color-primary: #4cd7f6;
+  --color-primary-container: #06b6d4;
+  --color-primary-fixed: #acedff;
+  --color-primary-fixed-dim: #4cd7f6;
+  --color-on-primary: #003640;
+  --color-on-primary-fixed: #001f26;
+
+  --color-secondary: #d0bcff;
+  --color-secondary-container: #571bc1;
+  --color-secondary-fixed: #e9ddff;
+  --color-on-secondary: #3c0091;
+  --color-on-secondary-container: #c4abff;
+
+  --color-tertiary: #ffb873;
+  --color-tertiary-container: #e89337;
+  --color-tertiary-fixed: #ffdcbf;
+  --color-on-tertiary: #4b2800;
+  --color-on-tertiary-container: #5b3200;
+
+  --color-outline: #869397;
+  --color-outline-variant: #3d494c;
+
+  --color-error: #ffb4ab;
+  --color-error-container: #93000a;
+  --color-on-error: #690005;
+
+  --color-success: #4ade80;
+  --color-success-border: #166534;
+  --color-success-bg: rgba(5, 46, 22, 0.3);
+  --color-warning: #facc15;
+  --color-warning-border: #78350f;
+  --color-warning-bg: rgba(69, 26, 3, 0.3);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0e1416;
+  color: #dee3e6;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6, .font-geist {
+  font-family: 'Geist', 'Inter', system-ui, sans-serif;
+}
+
+.font-headline {
+  font-family: 'Geist', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.font-label-caps {
+  font-family: 'Geist', 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.font-data-mono {
+  font-family: 'Geist', 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 500;
+}
+
+.section-label {
+  font-family: 'Geist', 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #bcc9cd;
+}
+
+.step-card {
+  background-color: #1b2122;
+  border: 1px solid #3d494c;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  text-align: left;
+}
+
+.step-card:hover {
+  border-color: #4cd7f6;
+  box-shadow: 0 0 16px rgba(76, 215, 246, 0.15);
+}
+
+.step-card.selected {
+  border-color: #4cd7f6;
+  background-color: rgba(76, 215, 246, 0.05);
+  box-shadow: 0 0 16px rgba(76, 215, 246, 0.2);
+}
+
+.priority-card {
+  background-color: #1b2122;
+  border: 1px solid #3d494c;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  text-align: left;
+}
+
+.priority-card:hover {
+  background-color: #252b2d;
+}
+
+.priority-card.selected {
+  border-color: #4cd7f6;
+  background-color: rgba(76, 215, 246, 0.05);
+  box-shadow: 0 0 16px rgba(76, 215, 246, 0.15);
+}
+
+.priority-card.selected .icon-container {
+  color: #4cd7f6;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #4cd7f6;
+  color: #003640;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-family: 'Geist', 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #4cd7f6;
+  box-shadow: 0 0 16px rgba(76, 215, 246, 0.3);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: #4cd7f6;
+  border: 1px solid #4cd7f6;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-family: 'Geist', 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background-color: rgba(76, 215, 246, 0.1);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: #dee3e6;
+  border: 1px solid #3d494c;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-family: 'Geist', 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+  border-color: #4cd7f6;
+  color: #4cd7f6;
+}
+
+.card-border {
+  border: 1px solid #3d494c;
+  transition: all 0.3s ease;
+}
+
+.card-border:hover {
+  border-color: #4cd7f6;
+  box-shadow: 0 0 16px rgba(76, 215, 246, 0.15);
+}
+
+.glow-primary {
+  box-shadow: 0 0 16px rgba(76, 215, 246, 0.2);
+}
+
+.nav-link {
+  font-family: 'Geist', 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #bcc9cd;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: #4cd7f6;
+}
+
+.nav-link-active {
+  font-family: 'Geist', 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #4cd7f6;
+  font-weight: 700;
+  border-bottom: 2px solid #4cd7f6;
+  padding-bottom: 0.25rem;
+}
+
+/* Material Symbols Outlined */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}

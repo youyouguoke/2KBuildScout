@@ -1,0 +1,554 @@
+// 2KBuildScout Decision Guides — V2.0 Track B (Day 6 Decision SEO)
+// Rules: decision intent only, no unverified numbers, every guide funnels
+// Search Intent → Decision Question → Directions → Trade-offs → Planner.
+
+export interface DecisionGuideSection {
+  heading: string;
+  paragraphs?: string[];
+  bullets?: { label: string; body: string }[];
+}
+
+export interface DecisionGuideDirectionRef {
+  name: string;
+  slug: string;
+  angle: string;
+}
+
+export interface DecisionGuideFaq {
+  q: string;
+  a: string;
+}
+
+export interface DecisionGuide {
+  slug: string;
+  title: string; // <title> + og
+  description: string;
+  h1: string;
+  intro: string;
+  sections: DecisionGuideSection[];
+  directions: DecisionGuideDirectionRef[];
+  decisionPoints: { question: string; guidance: string }[];
+  plannerPreset: { position: string; mode: string; priorities: string };
+  faq: DecisionGuideFaq[];
+  relatedGuides: string[];
+}
+
+export const OFFICIAL_BUILDER_NOTE =
+  'Direction mechanics on 2KBuildScout are grounded in the official NBA 2K27 MyPLAYER Builder announcement (August 18, 2026). Exact attribute thresholds, badge requirements, and animation requirements remain pending until more hands-on testing data is available.';
+
+export const decisionGuides: DecisionGuide[] = [
+  {
+    slug: 'best-build-direction-for-rec',
+    title: 'Best NBA 2K27 Build Direction for Rec — 2KBuildScout',
+    description:
+      'Which NBA 2K27 build direction delivers the most value in Rec? Compare Two-Way Wing, Defensive Anchor, and Scoring Playmaker by team fit, trade-offs, and evidence.',
+    h1: 'Best NBA 2K27 Build Direction for Rec',
+    intro:
+      'Rec is a 5-on-5 mode with random teammates, constant switching, and real screen defense. The build that wins Rec is rarely the one with the highest individual ceiling — it is the one whose strengths still work when the lineup around you is a mess.',
+    sections: [
+      {
+        heading: 'Why Rec changes the decision',
+        paragraphs: [
+          'In Park or iso modes, a shot creator can win games alone. In Rec, spacing, screen navigation, rebounding, and off-ball defense decide most possessions. That rewards builds whose value does not depend on having the ball or on teammates covering for them.',
+          'NBA 2K27’s six-discipline builder makes this explicit: you cannot max everything, so Rec pushes you toward the disciplines that translate regardless of teammates — defense, rebounding, and reliable catch-and-shoot scoring.',
+        ],
+      },
+      {
+        heading: 'The three Rec contenders',
+        bullets: [
+          {
+            label: 'Two-Way Wing (SF)',
+            body: 'The most lineup-proof direction in Rec. Shooting keeps the floor spaced, defense and physicals let you switch across assignments. You will not top any single category, but you fit every lineup you land in.',
+          },
+          {
+            label: 'Defensive Anchor (C)',
+            body: 'Controls the two things random teammates most often fail at: rim protection and defensive rebounding. Your value shows up on every defensive possession, with or without the ball.',
+          },
+          {
+            label: 'Scoring Playmaker (PG)',
+            body: 'The right pick if you want the offense to run through you. You carry creation and scoring, but in solo Rec you are trusting four strangers to use what you create — and to cover for your lighter defensive investment.',
+          },
+        ],
+      },
+      {
+        heading: 'What to give up',
+        paragraphs: [
+          'Shot-Creating Guard is a Park-first direction. Its self-created offense is real, but in Rec the defensive cost gets exposed over 5-on-5 possessions, and its value drops sharply when teammates do not space or screen for you.',
+        ],
+      },
+    ],
+    directions: [
+      {
+        name: 'Two-Way Wing',
+        slug: 'two-way-wing',
+        angle: 'Best overall team fit — works in any random lineup.',
+      },
+      {
+        name: 'Defensive Anchor',
+        slug: 'defensive-anchor',
+        angle: 'Highest guaranteed value — defense and rebounding translate every possession.',
+      },
+      {
+        name: 'Scoring Playmaker',
+        slug: 'scoring-playmaker',
+        angle: 'Best if you insist the offense runs through you.',
+      },
+    ],
+    decisionPoints: [
+      {
+        question: 'Do you want the ball in your hands every possession?',
+        guidance:
+          'Yes → Scoring Playmaker. No → keep reading.',
+      },
+      {
+        question: 'Are you willing to score less to guarantee impact?',
+        guidance:
+          'Yes → Defensive Anchor. You will touch the ball less, but you will decide more possessions.',
+      },
+      {
+        question: 'Do you want one build that never feels wrong?',
+        guidance:
+          'Yes → Two-Way Wing. It is the compromise direction, and in Rec that is a compliment.',
+      },
+    ],
+    plannerPreset: { position: 'SF', mode: 'Rec', priorities: 'Defense+Shooting' },
+    faq: [
+      {
+        q: 'What is the best build direction for Rec in NBA 2K27?',
+        a: 'For most players, Two-Way Wing is the strongest Rec direction because shooting and defense both translate in random lineups. Defensive Anchor is the safest high-impact pick, and Scoring Playmaker is best if you want to run the offense.',
+      },
+      {
+        q: 'Is Shot-Creating Guard good for Rec?',
+        a: 'It can work with a coordinated team, but it is a Park-first direction. In solo Rec its defensive cost is hard to cover, so we only recommend it if you accept that trade-off consciously.',
+      },
+      {
+        q: 'Does the best Rec direction change after launch patches?',
+        a: 'The decision logic — translate value, team fit, trade-offs — stays stable. Exact attribute thresholds may shift as more testing data becomes available, which we track on each direction page.',
+      },
+    ],
+    relatedGuides: [
+      'best-build-direction-for-solo-rec',
+      'shooting-vs-defense',
+      'which-build-direction-fits-you',
+    ],
+  },
+
+  {
+    slug: 'best-build-direction-for-solo-rec',
+    title: 'Best NBA 2K27 Build Direction for Solo Rec — 2KBuildScout',
+    description:
+      'Solo queue Rec in NBA 2K27 punishes ball-dominant builds. Compare which build directions still deliver value with random teammates.',
+    h1: 'Best NBA 2K27 Build Direction for Solo Rec',
+    intro:
+      'Solo Rec is the harshest environment in NBA 2K27 for build decisions: no communication, random skill levels, and nobody obligated to pass you the ball. The right question is not "what build is strongest?" — it is "what build still works when my teammates ignore me?"',
+    sections: [
+      {
+        heading: 'What translates in solo queue',
+        bullets: [
+          {
+            label: 'Defense',
+            body: 'You control your own closeouts, switches, and contests. It never depends on teammates.',
+          },
+          {
+            label: 'Rebounding',
+            body: 'Every missed shot is a possession available to whoever positions best — that can be you every time.',
+          },
+          {
+            label: 'Catch-and-shoot scoring',
+            body: 'Useful on almost every offensive possession, whether or not the offense is designed for you.',
+          },
+        ],
+      },
+      {
+        heading: 'What does not translate',
+        bullets: [
+          {
+            label: 'Ball-dominant creation',
+            body: 'You need the ball, the teammates need to space, and someone has to screen. All three are out of your control in solo queue.',
+          },
+          {
+            label: 'Low-defense offense-first builds',
+            body: 'Nobody is covering for you. Every defensive possession with a light defender is a possession you donate.',
+          },
+        ],
+      },
+      {
+        heading: 'The ranking for solo Rec',
+        paragraphs: [
+          'Two-Way Wing is the best solo Rec direction for most players: shooting and defense both work without any coordination. Defensive Anchor is the choice if you accept a low-usage offensive role in exchange for dominating possessions on the glass and at the rim. Scoring Playmaker only makes sense in solo queue if you genuinely trust your handle and decision-making to carry four strangers — it is the highest-variance pick.',
+        ],
+      },
+    ],
+    directions: [
+      {
+        name: 'Two-Way Wing',
+        slug: 'two-way-wing',
+        angle: 'Default solo Rec pick — value with zero coordination required.',
+      },
+      {
+        name: 'Defensive Anchor',
+        slug: 'defensive-anchor',
+        angle: 'Maximum guaranteed impact if you accept fewer offensive touches.',
+      },
+      {
+        name: 'Scoring Playmaker',
+        slug: 'scoring-playmaker',
+        angle: 'High variance — great if your creation is elite, punishing if it is not.',
+      },
+    ],
+    decisionPoints: [
+      {
+        question: 'How often do you get the ball in your current solo games?',
+        guidance:
+          'If the honest answer is "when I bring it up myself", build for the possessions you can control — defense and rebounding.',
+      },
+      {
+        question: 'Would you rather lose scoring or lose defense?',
+        guidance:
+          'In solo queue, losing defense loses games quietly. Most solo players should pick the direction that keeps their defense honest.',
+      },
+    ],
+    plannerPreset: { position: 'SF', mode: 'Rec', priorities: 'Defense+Shooting' },
+    faq: [
+      {
+        q: 'Is Two-Way Wing good for solo Rec?',
+        a: 'Yes — it is our default solo Rec recommendation. Its shooting and defensive value does not depend on teammates, so it performs consistently in random lineups.',
+      },
+      {
+        q: 'Should I make a scoring build for solo Rec?',
+        a: 'Only if your shot creation is genuinely your strongest skill. Otherwise you are spending most of the game watching teammates miss while your defensive liabilities cost you points.',
+      },
+    ],
+    relatedGuides: [
+      'best-build-direction-for-rec',
+      'shooting-vs-defense',
+      'which-build-direction-fits-you',
+    ],
+  },
+
+  {
+    slug: 'guard-vs-wing',
+    title: 'NBA 2K27 Guard vs Wing: Which Build Direction Fits You? — 2KBuildScout',
+    description:
+      'Guard or wing in NBA 2K27? Compare ball dominance, defensive assignments, and resource shape across the four build directions.',
+    h1: 'NBA 2K27 Guard vs Wing',
+    intro:
+      'The guard-versus-wing decision is really three decisions stacked together: who controls the ball, who you guard, and how thinly your build budget spreads. Answer those and the direction picks itself.',
+    sections: [
+      {
+        heading: 'Decision 1 — Who runs the offense?',
+        paragraphs: [
+          'Guards (Point Guard, Shooting Guard) are natural candidates to bring the ball up and initiate. If you want that job, your direction lives on the guard side: Scoring Playmaker if you also want to score, Shot-Creating Guard if your own shot is the whole point.',
+          'Wings do not need the ball to matter. A Small Forward direction like Two-Way Wing contributes through spacing, cutting, and defense — value that exists even when the guard dominates touches.',
+        ],
+      },
+      {
+        heading: 'Decision 2 — What do you want to defend?',
+        bullets: [
+          {
+            label: 'Point of attack (guards)',
+            body: 'You take the ball handler full court. Demanding, visible, and punishing if your defensive investment is light — which is exactly where offense-first guard directions pay a cost.',
+          },
+          {
+            label: 'Switch everything (wings)',
+            body: 'You slide across two or three positions depending on the action. The Two-Way Wing is built for this: enough defense and physicals to switch, enough shooting to stay on the floor.',
+          },
+        ],
+      },
+      {
+        heading: 'Decision 3 — How do you want your budget to feel?',
+        paragraphs: [
+          'NBA 2K27’s six-discipline system means every build is a budget. Guard directions concentrate that budget into creation attributes — offense feels elite, defense feels thin. Wing directions spread it — nothing feels elite, everything feels adequate. Neither is wrong; they are different answers to the same constraint.',
+        ],
+      },
+    ],
+    directions: [
+      {
+        name: 'Scoring Playmaker',
+        slug: 'scoring-playmaker',
+        angle: 'Guard side — you run the offense and score. Expect a complex, dual-responsibility budget.',
+      },
+      {
+        name: 'Shot-Creating Guard',
+        slug: 'shot-creating-guard',
+        angle: 'Guard side — your own shot is the offense. Park-first, highest creation ceiling.',
+      },
+      {
+        name: 'Two-Way Wing',
+        slug: 'two-way-wing',
+        angle: 'Wing side — contributes everywhere, depends on nobody. The lineup-proof compromise.',
+      },
+    ],
+    decisionPoints: [
+      {
+        question: 'Do you get genuinely annoyed when a teammate brings the ball up?',
+        guidance: 'Yes → you are a guard. No → wing life will make you happier.',
+      },
+      {
+        question: 'Would you rather be the best player on offense, or never the worst player on the floor?',
+        guidance: 'Best on offense → guard directions. Never the worst → Two-Way Wing.',
+      },
+    ],
+    plannerPreset: { position: 'PG', mode: 'Rec', priorities: 'Shooting+Playmaking' },
+    faq: [
+      {
+        q: 'Is guard or wing better in NBA 2K27?',
+        a: 'Neither is universally better. Guards control the offense but concentrate their budget into creation, leaving defense thin. Wings spread the budget and fit every lineup, but no single attribute reaches elite level.',
+      },
+      {
+        q: 'What is the difference between Scoring Playmaker and Shot-Creating Guard?',
+        a: 'Scoring Playmaker carries creation and scoring together — it is a dual-responsibility guard. Shot-Creating Guard is focused purely on generating its own shot and is best suited to Park and isolation settings.',
+      },
+    ],
+    relatedGuides: ['scoring-vs-playmaking', 'shooting-vs-defense', 'best-build-direction-for-rec'],
+  },
+
+  {
+    slug: 'shooting-vs-defense',
+    title: 'NBA 2K27 Shooting vs Defense: Picking Your First Priority — 2KBuildScout',
+    description:
+      'Shooting or defense as your first NBA 2K27 build priority? How the six-discipline system forces the trade-off, and which directions handle it.',
+    h1: 'NBA 2K27 Shooting vs Defense',
+    intro:
+      'Shooting and defense are the two priorities that never feel wasted — and the two that most directly compete for the same budget. The six-discipline NBA 2K27 builder does not let you max both without giving up nearly everything else, so this trade-off is structural, not a mistake in your build.',
+    sections: [
+      {
+        heading: 'What each priority buys you',
+        bullets: [
+          {
+            label: 'Shooting first',
+            body: 'Spacing for every lineup you join, off-ball value without needing touches, and the easiest scoring role to fill on random teams.',
+          },
+          {
+            label: 'Defense first',
+            body: 'Control over every defensive possession, the ability to switch without hiding, and value that never depends on teammates.',
+          },
+        ],
+      },
+      {
+        heading: 'What each priority costs',
+        bullets: [
+          {
+            label: 'Shooting-heavy',
+            body: 'You donate defensive possessions. In solo queue, nobody covers for you, and the cost shows up every game.',
+          },
+          {
+            label: 'Defense-heavy',
+            body: 'You live off second chances and set plays. If your team cannot score, your defense keeps games close but cannot close them.',
+          },
+        ],
+      },
+      {
+        heading: 'The third option: refuse to choose',
+        paragraphs: [
+          'Two-Way Wing is the direction for players who want both at a moderate level. The trade-off is honest: no elite shooting, no elite defense — but no glaring hole either. In Rec, that profile ages better than either extreme.',
+        ],
+      },
+    ],
+    directions: [
+      {
+        name: 'Two-Way Wing',
+        slug: 'two-way-wing',
+        angle: 'The "both, moderately" answer — defense + shooting without an elite version of either.',
+      },
+      {
+        name: 'Defensive Anchor',
+        slug: 'defensive-anchor',
+        angle: 'Defense taken to its logical conclusion — the paint belongs to you.',
+      },
+      {
+        name: 'Shot-Creating Guard',
+        slug: 'shot-creating-guard',
+        angle: 'The shooting-first extreme — creation and scoring at the price of defense.',
+      },
+    ],
+    decisionPoints: [
+      {
+        question: 'Do you mostly play with a set group or with randoms?',
+        guidance:
+          'Randoms → lean defense, because it is the only thing fully in your control. Set group → you can afford to lean shooting and let your teammates carry the defensive scheme.',
+      },
+      {
+        question: 'Which losses annoy you more — getting scored on, or scoring too little?',
+        guidance:
+          'Getting scored on → defense-first direction. Scoring too little → shooting-first, and accept the defensive work that remains.',
+      },
+    ],
+    plannerPreset: { position: 'SF', mode: 'Rec', priorities: 'Defense+Shooting' },
+    faq: [
+      {
+        q: 'Can a build be good at both shooting and defense in NBA 2K27?',
+        a: 'Moderately, yes — that is exactly the Two-Way Wing direction. Elite at both is not realistic under the six-discipline budget without sacrificing everything else.',
+      },
+      {
+        q: 'Which matters more in Rec, shooting or defense?',
+        a: 'Defense translates more reliably in random lineups because it is fully within your control. Shooting is still valuable everywhere, but it depends more on teammates creating good looks.',
+      },
+    ],
+    relatedGuides: [
+      'best-build-direction-for-solo-rec',
+      'guard-vs-wing',
+      'best-build-direction-for-rec',
+    ],
+  },
+
+  {
+    slug: 'scoring-vs-playmaking',
+    title: 'NBA 2K27 Scoring vs Playmaking: Choosing Your Guard Identity — 2KBuildScout',
+    description:
+      'Finish plays or create them? How to choose between scoring and playmaking priorities for your NBA 2K27 guard build.',
+    h1: 'NBA 2K27 Scoring vs Playmaking',
+    intro:
+      'Every guard build eventually faces this question: are you the one who ends possessions, or the one who sets them up? NBA 2K27 lets you blur the line — but blurring it is itself a decision with a real cost.',
+    sections: [
+      {
+        heading: 'Scoring-first: the Shot-Creating Guard path',
+        paragraphs: [
+          'If your instinct is to hunt your own shot off the dribble, the scoring-first path is the Shot-Creating Guard. Its budget concentrates on the attributes that generate self-created offense: ball handling, shooting, and the creation tools to separate. The honest cost: little left for defense, and a role that shrinks when teammates stop feeding you.',
+        ],
+      },
+      {
+        heading: 'Playmaking-first: the organizer path',
+        paragraphs: [
+          'If your instinct is to read the whole floor — who is open, when the double comes, where the weak side is — you are a playmaker first. The NBA 2K27 builder supports this through the Playmaking discipline and Badge Loadouts that let you shift your badge emphasis toward facilitation before tip-off.',
+        ],
+      },
+      {
+        heading: 'Both: the Scoring Playmaker compromise',
+        paragraphs: [
+          'The Scoring Playmaker direction carries scoring and creation together. It is the most complex budget of the four directions — dual offensive responsibility means the attributes and badges must cover two jobs, and defense is usually what pays for it. Choose this only if you genuinely do both at a high level, not because you cannot decide.',
+        ],
+      },
+    ],
+    directions: [
+      {
+        name: 'Shot-Creating Guard',
+        slug: 'shot-creating-guard',
+        angle: 'Scoring-first — self-created offense is the whole identity. Park-first profile.',
+      },
+      {
+        name: 'Scoring Playmaker',
+        slug: 'scoring-playmaker',
+        angle: 'Both — dual offensive responsibility with the defense budget paying the difference.',
+      },
+    ],
+    decisionPoints: [
+      {
+        question: 'When a play breaks down, what do you do?',
+        guidance:
+          'Create a shot for myself → Shot-Creating Guard. Create a shot for someone else → playmaking-first.',
+      },
+      {
+        question: 'Are you willing to guard the other team\'s primary handler?',
+        guidance:
+          'If yes, the Scoring Playmaker\'s thinner defense budget is workable. If no, think carefully before carrying dual offensive responsibility.',
+      },
+    ],
+    plannerPreset: { position: 'PG', mode: 'Rec', priorities: 'Shooting+Playmaking' },
+    faq: [
+      {
+        q: 'Is Scoring Playmaker better than Shot-Creating Guard?',
+        a: 'Not better — different. Scoring Playmaker covers creation and scoring but pays for it with a complex budget and lighter defense. Shot-Creating Guard maximizes self-created offense and accepts a narrower role.',
+      },
+      {
+        q: 'Can I be a playmaker who does not score?',
+        a: 'You can emphasize facilitation, but the four-direction model rewards guards who at least keep their shooting honest — defenses that ignore you make playmaking harder for everyone.',
+      },
+    ],
+    relatedGuides: ['guard-vs-wing', 'best-build-direction-for-rec', 'which-build-direction-fits-you'],
+  },
+
+  {
+    slug: 'which-build-direction-fits-you',
+    title: 'Which NBA 2K27 Build Direction Fits You? — 2KBuildScout',
+    description:
+      'Four questions to find your NBA 2K27 build direction: Two-Way Wing, Defensive Anchor, Scoring Playmaker, or Shot-Creating Guard.',
+    h1: 'Which NBA 2K27 Build Direction Fits You?',
+    intro:
+      'NBA 2K27 gives you six disciplines, 53 badges, and a budget that refuses to let you have everything. The four build directions we research each answer a different playstyle honestly — including what they give up. Answer these four questions and your direction is usually obvious.',
+    sections: [
+      {
+        heading: 'Question 1 — Where does your value come from when you do not score?',
+        bullets: [
+          { label: 'Defense and positioning', body: '→ You lean Defensive Anchor or Two-Way Wing.' },
+          { label: 'Setting up teammates', body: '→ You lean Scoring Playmaker.' },
+          { label: 'Gravity and spacing', body: '→ You lean Shot-Creating Guard or Two-Way Wing.' },
+        ],
+      },
+      {
+        heading: 'Question 2 — How much do you need the ball?',
+        bullets: [
+          { label: 'Every possession', body: '→ Guard directions: Scoring Playmaker or Shot-Creating Guard.' },
+          { label: 'I am fine off-ball', body: '→ Two-Way Wing. It contributes without touches.' },
+          { label: 'I want the ball on defense only', body: '→ Defensive Anchor. Your touches come from rebounds.' },
+        ],
+      },
+      {
+        heading: 'Question 3 — Which trade-off can you actually live with?',
+        paragraphs: [
+          'Every direction has one. Two-Way Wing: nothing elite. Defensive Anchor: limited offense. Scoring Playmaker: thin defense. Shot-Creating Guard: a narrow, ball-dependent role. The right direction is the one whose trade-off annoys you least — because you will live with it for the whole year.',
+        ],
+      },
+      {
+        heading: 'Question 4 — What mode do you actually play?',
+        paragraphs: [
+          'Rec rewards translation and team fit; Park rewards self-creation. A direction that is wrong for your main mode will feel wrong no matter how good it looks on paper. Our guides on the best Rec directions break this down in detail.',
+        ],
+      },
+    ],
+    directions: [
+      {
+        name: 'Two-Way Wing',
+        slug: 'two-way-wing',
+        angle: 'For players who want to matter on every possession without needing the ball.',
+      },
+      {
+        name: 'Defensive Anchor',
+        slug: 'defensive-anchor',
+        angle: 'For players who want the paint, the glass, and the game\'s hardest job.',
+      },
+      {
+        name: 'Scoring Playmaker',
+        slug: 'scoring-playmaker',
+        angle: 'For players who genuinely do both — create and score — at a high level.',
+      },
+      {
+        name: 'Shot-Creating Guard',
+        slug: 'shot-creating-guard',
+        angle: 'For players whose own shot is the offense, especially in Park.',
+      },
+    ],
+    decisionPoints: [
+      {
+        question: 'Still split between two?',
+        guidance:
+          'Take the one whose trade-off you can name from memory. If you can recite what a direction gives up, you understand it well enough to build it.',
+      },
+    ],
+    plannerPreset: { position: '', mode: '', priorities: '' },
+    faq: [
+      {
+        q: 'How many build directions does 2KBuildScout cover?',
+        a: 'Four research-backed directions for NBA 2K27: Two-Way Wing, Defensive Anchor, Scoring Playmaker, and Shot-Creating Guard. Each has documented strengths, trade-offs, and evidence.',
+      },
+      {
+        q: 'Can I change my build direction later?',
+        a: 'A direction is a decision framework, not a locked build. You can make a new MyPLAYER at any time — the point is knowing what trade-offs you are choosing before you spend the budget.',
+      },
+      {
+        q: 'Where do these directions come from?',
+        a: 'Each direction combines verified official NBA 2K27 builder mechanics with independent creator sources, and clearly separates verified facts from our interpretations. See any direction page for the full evidence list.',
+      },
+    ],
+    relatedGuides: [
+      'best-build-direction-for-rec',
+      'guard-vs-wing',
+      'shooting-vs-defense',
+      'scoring-vs-playmaking',
+    ],
+  },
+];
+
+export function getGuide(slug: string): DecisionGuide | undefined {
+  return decisionGuides.find((g) => g.slug === slug);
+}

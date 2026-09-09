@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>2KBuildScout - Build Planner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#00687a",
+                        "surface-container-lowest": "#090f11",
+                        "on-secondary": "#3c0091",
+                        "primary-fixed": "#acedff",
+                        "on-tertiary-fixed-variant": "#6a3b00",
+                        "inverse-surface": "#dee3e6",
+                        "surface-container": "#1b2122",
+                        "surface-container-high": "#252b2d",
+                        "secondary-fixed": "#e9ddff",
+                        "on-background": "#dee3e6",
+                        "on-primary": "#003640",
+                        "on-primary-fixed": "#001f26",
+                        "tertiary-fixed-dim": "#ffb873",
+                        "on-error": "#690005",
+                        "on-tertiary": "#4b2800",
+                        "secondary-fixed-dim": "#d0bcff",
+                        "primary": "#4cd7f6",
+                        "tertiary-container": "#e89337",
+                        "on-secondary-fixed-variant": "#5516be",
+                        "on-secondary-container": "#c4abff",
+                        "surface-container-low": "#171d1e",
+                        "background": "#0e1416",
+                        "error-container": "#93000a",
+                        "secondary": "#d0bcff",
+                        "on-primary-fixed-variant": "#004e5c",
+                        "primary-fixed-dim": "#4cd7f6",
+                        "tertiary": "#ffb873",
+                        "tertiary-fixed": "#ffdcbf",
+                        "outline-variant": "#3d494c",
+                        "on-surface": "#dee3e6",
+                        "on-tertiary-fixed": "#2d1600",
+                        "error": "#ffb4ab",
+                        "surface-variant": "#303638",
+                        "on-secondary-fixed": "#23005c",
+                        "surface-container-highest": "#303638",
+                        "primary-container": "#06b6d4",
+                        "on-error-container": "#ffdad6",
+                        "surface": "#0e1416",
+                        "on-tertiary-container": "#5b3200",
+                        "surface-bright": "#343a3c",
+                        "secondary-container": "#571bc1",
+                        "inverse-on-surface": "#2b3133",
+                        "surface-tint": "#4cd7f6",
+                        "surface-dim": "#0e1416",
+                        "on-surface-variant": "#bcc9cd",
+                        "on-primary-container": "#00424f",
+                        "outline": "#869397"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xs": "4px",
+                        "container-max": "1280px",
+                        "lg": "24px",
+                        "gutter": "20px",
+                        "md": "16px",
+                        "xl": "40px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "data-mono": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "headline-xl": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "headline-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "data-mono": ["14px", { "lineHeight": "1", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "headline-xl": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["20px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        .glow-hover:hover {
+            box-shadow: 0 0 16px rgba(76, 215, 246, 0.2);
+            border-color: theme('colors.primary');
+        }
+        .glow-selected {
+            box-shadow: 0 0 16px rgba(76, 215, 246, 0.2);
+            border-color: theme('colors.primary');
+        }
+        .bg-pattern {
+            background-image: radial-gradient(circle at 2px 2px, theme('colors.surface-variant') 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-body-md bg-pattern">
+<!-- TopNavBar (Shared Component) -->
+<header class="bg-background dark:bg-background docked full-width top-0 border-b border-outline-variant dark:border-outline-variant flat no shadows fixed top-0 w-full z-50 flex justify-between items-center px-lg py-md max-w-container-max mx-auto">
+<div class="flex items-center gap-md">
+<a class="font-headline-md text-headline-md font-bold text-primary dark:text-primary tracking-tighter hover:text-primary-fixed-dim transition-all duration-200" href="#">2KBuildScout</a>
+</div>
+<nav class="hidden md:flex items-center gap-lg">
+<a aria-current="page" class="text-primary font-bold border-b-2 border-primary pb-1 font-label-caps text-label-caps hover:text-primary-fixed-dim transition-all duration-200" href="#">Build Planner</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-label-caps text-label-caps hover:text-primary-fixed-dim transition-all duration-200" href="#">Build Directions</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-label-caps text-label-caps hover:text-primary-fixed-dim transition-all duration-200" href="#">Guides</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="hidden md:block bg-primary text-on-primary font-label-caps text-label-caps px-md py-sm rounded hover:bg-primary-fixed-dim transition-colors">Start Planner</button>
+<button aria-label="Menu" class="md:hidden text-on-surface hover:text-primary">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-[88px] pb-xl px-md md:px-lg max-w-container-max mx-auto w-full flex flex-col items-center justify-center">
+<div class="w-full max-w-[800px] mb-lg flex flex-col items-center text-center space-y-md mt-xl">
+<!-- Breadcrumbs -->
+<div class="text-on-surface-variant font-label-caps text-label-caps flex items-center gap-sm">
+<span>NBA 2K27</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-primary">Build Planner</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full max-w-md mt-sm">
+<div class="flex justify-between font-data-mono text-data-mono text-on-surface-variant mb-xs">
+<span>Step 1 of 3</span>
+<span>33%</span>
+</div>
+<div class="w-full h-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 33%;"></div>
+</div>
+</div>
+<!-- Header Text -->
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mt-lg">What position do you expect to play?</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">Pick the position you expect to use most often. You can change this later.</p>
+</div>
+<!-- Position Grid -->
+<div class="w-full max-w-[900px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Card PG -->
+<button class="position-card relative bg-surface border border-outline-variant rounded-lg p-lg flex flex-col items-start text-left transition-all duration-200 glow-hover group focus:outline-none focus:ring-2 focus:ring-primary">
+<div class="font-headline-xl text-headline-xl text-primary font-bold mb-xs">PG</div>
+<div class="font-headline-md text-headline-md text-on-surface mb-sm">Point Guard</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Primary ball handler and playmaker.</p>
+<div class="absolute top-md right-md text-outline-variant group-hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</div>
+</button>
+<!-- Card SG -->
+<button class="position-card relative bg-surface border border-outline-variant rounded-lg p-lg flex flex-col items-start text-left transition-all duration-200 glow-hover group focus:outline-none focus:ring-2 focus:ring-primary">
+<div class="font-headline-xl text-headline-xl text-primary font-bold mb-xs">SG</div>
+<div class="font-headline-md text-headline-md text-on-surface mb-sm">Shooting Guard</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Perimeter scorer and secondary creator.</p>
+<div class="absolute top-md right-md text-outline-variant group-hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</div>
+</button>
+<!-- Card SF -->
+<button class="position-card relative bg-surface border border-outline-variant rounded-lg p-lg flex flex-col items-start text-left transition-all duration-200 glow-hover group focus:outline-none focus:ring-2 focus:ring-primary">
+<div class="font-headline-xl text-headline-xl text-primary font-bold mb-xs">SF</div>
+<div class="font-headline-md text-headline-md text-on-surface mb-sm">Small Forward</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Versatile wing player on both ends.</p>
+<div class="absolute top-md right-md text-outline-variant group-hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</div>
+</button>
+<!-- Card PF -->
+<button class="position-card relative bg-surface border border-outline-variant rounded-lg p-lg flex flex-col items-start text-left transition-all duration-200 glow-hover group focus:outline-none focus:ring-2 focus:ring-primary">
+<div class="font-headline-xl text-headline-xl text-primary font-bold mb-xs">PF</div>
+<div class="font-headline-md text-headline-md text-on-surface mb-sm">Power Forward</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Inside-out threat and rebounder.</p>
+<div class="absolute top-md right-md text-outline-variant group-hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</div>
+</button>
+<!-- Card C -->
+<button class="position-card relative bg-surface border border-outline-variant rounded-lg p-lg flex flex-col items-start text-left transition-all duration-200 glow-hover group focus:outline-none focus:ring-2 focus:ring-primary">
+<div class="font-headline-xl text-headline-xl text-primary font-bold mb-xs">C</div>
+<div class="font-headline-md text-headline-md text-on-surface mb-sm">Center</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Paint anchor, rim protector, and screener.</p>
+<div class="absolute top-md right-md text-outline-variant group-hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</div>
+</button>
+<!-- Card Not Sure -->
+<button class="position-card relative bg-surface border border-outline-variant rounded-lg p-lg flex flex-col items-start text-left transition-all duration-200 glow-hover group focus:outline-none focus:ring-2 focus:ring-primary items-center justify-center border-dashed">
+<span class="material-symbols-outlined text-headline-xl text-on-surface-variant mb-xs" data-icon="help_center">help_center</span>
+<div class="font-headline-md text-headline-md text-on-surface mb-sm text-center">I haven't decided yet</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-center">We'll help you figure it out.</p>
+</button>
+</div>
+<!-- Navigation Actions -->
+<div class="w-full max-w-[900px] mt-xl flex justify-between items-center pt-md border-t border-outline-variant">
+<button class="px-lg py-sm border border-primary text-primary rounded font-label-caps text-label-caps hover:bg-primary/10 transition-colors focus:outline-none focus:ring-2 focus:ring-primary">Back</button>
+<button class="px-lg py-sm bg-primary text-on-primary rounded font-label-caps text-label-caps hover:bg-primary-fixed-dim transition-colors focus:outline-none focus:ring-2 focus:ring-primary flex items-center gap-xs">Continue <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span></button>
+</div>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest full-width border-t border-outline-variant dark:border-outline-variant flat no shadows w-full py-xl px-lg flex flex-col md:flex-row justify-between items-center gap-md max-w-container-max mx-auto mt-auto">
+<div class="flex flex-col items-center md:items-start gap-sm">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary">2KBuildScout</span>
+<span class="font-body-md text-body-md text-on-surface-variant text-sm">© 2024 2KBuildScout. All rights reserved. Precision gaming utility.</span>
+</div>
+<nav class="flex flex-wrap justify-center gap-md font-label-caps text-label-caps">
+<a class="text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary" href="#">NBA 2K27</a>
+<a class="text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary" href="#">Build Planner</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary" href="#">Build Directions</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary" href="#">Guides</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary" href="#">About</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary" href="#">Methodology</a>
+</nav>
+</footer>
+<script>
+        // Simple script to handle card selection visual logic
+        const cards = document.querySelectorAll('.position-card');
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                // Remove selected class from all
+                cards.forEach(c => {
+                    c.classList.remove('glow-selected', 'border-primary');
+                    c.classList.add('border-outline-variant');
+                    const icon = c.querySelector('.material-symbols-outlined.opacity-100');
+                    if (icon) {
+                        icon.parentElement.classList.remove('opacity-100');
+                        icon.parentElement.classList.add('opacity-0');
+                        icon.parentElement.classList.remove('text-primary');
+                    }
+                });
+                
+                // Add selected class to clicked
+                card.classList.add('glow-selected', 'border-primary');
+                card.classList.remove('border-outline-variant');
+                const checkIcon = card.querySelector('.absolute.top-md.right-md');
+                if (checkIcon) {
+                    checkIcon.classList.remove('opacity-0');
+                    checkIcon.classList.add('opacity-100', 'text-primary');
+                }
+            });
+        });
+    </script>
+</body></html>

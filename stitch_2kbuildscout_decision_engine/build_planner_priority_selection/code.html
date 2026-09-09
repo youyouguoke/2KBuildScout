@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>2KBuildScout - Build Planner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-primary": "#00687a",
+                      "surface-container-lowest": "#090f11",
+                      "on-secondary": "#3c0091",
+                      "primary-fixed": "#acedff",
+                      "on-tertiary-fixed-variant": "#6a3b00",
+                      "inverse-surface": "#dee3e6",
+                      "surface-container": "#1b2122",
+                      "surface-container-high": "#252b2d",
+                      "secondary-fixed": "#e9ddff",
+                      "on-background": "#dee3e6",
+                      "on-primary": "#003640",
+                      "on-primary-fixed": "#001f26",
+                      "tertiary-fixed-dim": "#ffb873",
+                      "on-error": "#690005",
+                      "on-tertiary": "#4b2800",
+                      "secondary-fixed-dim": "#d0bcff",
+                      "primary": "#4cd7f6",
+                      "tertiary-container": "#e89337",
+                      "on-secondary-fixed-variant": "#5516be",
+                      "on-secondary-container": "#c4abff",
+                      "surface-container-low": "#171d1e",
+                      "background": "#0e1416",
+                      "error-container": "#93000a",
+                      "secondary": "#d0bcff",
+                      "on-primary-fixed-variant": "#004e5c",
+                      "primary-fixed-dim": "#4cd7f6",
+                      "tertiary": "#ffb873",
+                      "tertiary-fixed": "#ffdcbf",
+                      "outline-variant": "#3d494c",
+                      "on-surface": "#dee3e6",
+                      "on-tertiary-fixed": "#2d1600",
+                      "error": "#ffb4ab",
+                      "surface-variant": "#303638",
+                      "on-secondary-fixed": "#23005c",
+                      "surface-container-highest": "#303638",
+                      "primary-container": "#06b6d4",
+                      "on-error-container": "#ffdad6",
+                      "surface": "#0e1416",
+                      "on-tertiary-container": "#5b3200",
+                      "surface-bright": "#343a3c",
+                      "secondary-container": "#571bc1",
+                      "inverse-on-surface": "#2b3133",
+                      "surface-tint": "#4cd7f6",
+                      "surface-dim": "#0e1416",
+                      "on-surface-variant": "#bcc9cd",
+                      "on-primary-container": "#00424f",
+                      "outline": "#869397"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "base": "4px",
+                      "xs": "4px",
+                      "container-max": "1280px",
+                      "lg": "24px",
+                      "gutter": "20px",
+                      "md": "16px",
+                      "xl": "40px",
+                      "sm": "8px"
+              },
+              "fontFamily": {
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "data-mono": [
+                              "Geist"
+                      ],
+                      "headline-lg-mobile": [
+                              "Geist"
+                      ],
+                      "label-caps": [
+                              "Geist"
+                      ],
+                      "headline-xl": [
+                              "Geist"
+                      ],
+                      "headline-lg": [
+                              "Geist"
+                      ],
+                      "headline-md": [
+                              "Geist"
+                      ]
+              },
+              "fontSize": {
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "data-mono": [
+                              "14px",
+                              {
+                                      "lineHeight": "1",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-xl": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        
+        .priority-option {
+            transition: all 0.2s ease-in-out;
+        }
+        
+        .priority-option.selected {
+            border-color: theme('colors.primary');
+            background-color: rgba(76, 215, 246, 0.05); /* Soft primary tint */
+            box-shadow: 0 0 16px rgba(76, 215, 246, 0.15); /* Soft outer glow */
+        }
+        
+        .priority-option.selected .icon-container {
+            color: theme('colors.primary');
+        }
+        
+        .priority-option:not(.selected):hover {
+            border-color: theme('colors.outline');
+            background-color: theme('colors.surface-container-high');
+        }
+        
+        .glow-button {
+            transition: all 0.2s ease;
+        }
+        
+        .glow-button:hover:not(:disabled) {
+            box-shadow: 0 0 16px rgba(76, 215, 246, 0.3);
+        }
+        
+        .glow-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar (Shared Component) - Suppressed because this is a transactional flow (Build Planner step) -->
+<main class="flex-grow flex items-center justify-center p-md md:p-lg relative z-10 overflow-hidden">
+<!-- Abstract Background Elements -->
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-primary/5 blur-[120px] pointer-events-none"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[30%] h-[30%] rounded-full bg-secondary/5 blur-[100px] pointer-events-none"></div>
+<div class="w-full max-w-2xl bg-surface border border-outline-variant rounded-xl p-lg md:p-xl shadow-2xl relative">
+<!-- Header Section -->
+<div class="mb-lg">
+<div class="flex items-center justify-between mb-sm">
+<span class="font-label-caps text-label-caps text-primary tracking-widest uppercase">Step 3 of 3</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant" id="selection-counter">0 of 2 selected</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden mb-lg">
+<div class="h-full bg-primary w-full relative">
+<div class="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-r from-transparent to-white/50 blur-[2px]"></div>
+</div>
+</div>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-xs">What matters most to you?</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Choose up to two priorities to focus your build.</p>
+</div>
+<!-- Options Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md mb-xl" id="priority-options">
+<!-- Option: Shooting -->
+<button class="priority-option flex items-start gap-md p-md bg-surface-container border border-outline-variant rounded-lg text-left group" data-priority="shooting" type="button">
+<div class="icon-container mt-1 text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">sports_basketball</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs group-hover:text-primary transition-colors">Shooting</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Create reliable scoring opportunities.</p>
+</div>
+</button>
+<!-- Option: Playmaking -->
+<button class="priority-option flex items-start gap-md p-md bg-surface-container border border-outline-variant rounded-lg text-left group" data-priority="playmaking" type="button">
+<div class="icon-container mt-1 text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">hub</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs group-hover:text-primary transition-colors">Playmaking</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Create shots and opportunities for teammates.</p>
+</div>
+</button>
+<!-- Option: Defense -->
+<button class="priority-option flex items-start gap-md p-md bg-surface-container border border-outline-variant rounded-lg text-left group" data-priority="defense" type="button">
+<div class="icon-container mt-1 text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">shield</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs group-hover:text-primary transition-colors">Defense</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Stay in front and make an impact without the ball.</p>
+</div>
+</button>
+<!-- Option: Finishing -->
+<button class="priority-option flex items-start gap-md p-md bg-surface-container border border-outline-variant rounded-lg text-left group" data-priority="finishing" type="button">
+<div class="icon-container mt-1 text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">flight_takeoff</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs group-hover:text-primary transition-colors">Finishing</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Attack the rim and score inside.</p>
+</div>
+</button>
+<!-- Option: Rebounding -->
+<button class="priority-option flex items-start gap-md p-md bg-surface-container border border-outline-variant rounded-lg text-left group md:col-span-2 md:w-1/2 md:justify-self-center" data-priority="rebounding" type="button">
+<div class="icon-container mt-1 text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">keyboard_double_arrow_up</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs group-hover:text-primary transition-colors">Rebounding</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Control possessions and create second chances.</p>
+</div>
+</button>
+</div>
+<!-- Footer Actions -->
+<div class="flex flex-col-reverse md:flex-row gap-md justify-between items-center border-t border-outline-variant pt-lg">
+<button class="w-full md:w-auto px-lg py-md border border-primary text-primary font-headline-md text-headline-md rounded hover:bg-primary/10 transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background" type="button">
+                    Back
+                </button>
+<button class="glow-button w-full md:w-auto px-xl py-md bg-primary text-[#000000] font-headline-md text-headline-md rounded font-bold hover:bg-primary-fixed-dim focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed" disabled="" id="cta-button" type="button">
+                    See My Build Direction
+                </button>
+</div>
+<p class="text-center font-label-caps text-label-caps text-on-surface-variant mt-lg opacity-70">
+                Recommendations are directional, not guarantees.
+            </p>
+</div>
+</main>
+<!-- Footer (Shared Component) - Suppressed because this is a transactional flow -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const options = document.querySelectorAll('.priority-option');
+            const counter = document.getElementById('selection-counter');
+            const ctaButton = document.getElementById('cta-button');
+            const MAX_SELECTIONS = 2;
+            let selectedCount = 0;
+
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    const isSelected = this.classList.contains('selected');
+
+                    if (isSelected) {
+                        this.classList.remove('selected');
+                        selectedCount--;
+                    } else {
+                        if (selectedCount < MAX_SELECTIONS) {
+                            this.classList.add('selected');
+                            selectedCount++;
+                        } else {
+                            // Provide subtle visual feedback that max is reached if trying to select a 3rd
+                            const container = document.getElementById('priority-options');
+                            container.classList.add('animate-pulse');
+                            setTimeout(() => container.classList.remove('animate-pulse'), 300);
+                        }
+                    }
+
+                    // Update UI State
+                    counter.textContent = `${selectedCount} of ${MAX_SELECTIONS} selected`;
+                    counter.classList.toggle('text-primary', selectedCount === MAX_SELECTIONS);
+                    
+                    // Enable/Disable CTA (require at least 1 selection, but UI implies up to 2. Let's require at least 1)
+                    if (selectedCount > 0) {
+                        ctaButton.disabled = false;
+                    } else {
+                        ctaButton.disabled = true;
+                    }
+                });
+            });
+        });
+    </script>
+</body></html>

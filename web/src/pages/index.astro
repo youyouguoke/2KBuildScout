@@ -1,0 +1,195 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const priorities = [
+  { icon: 'sports_basketball', label: 'Shooting' },
+  { icon: 'hub', label: 'Playmaking' },
+  { icon: 'shield', label: 'Defense' },
+  { icon: 'flight_takeoff', label: 'Finishing' },
+  { icon: 'keyboard_double_arrow_up', label: 'Rebounding' },
+];
+
+const features = [
+  { icon: 'architecture', title: 'Decision-first', desc: 'Start with how you play, not a giant list of builds.' },
+  { icon: 'balance', title: 'Trade-offs included', desc: 'Every direction explains what you gain — and what you give up.' },
+  { icon: 'fact_check', title: 'Evidence-aware', desc: 'We separate verified information from early or uncertain findings.' },
+];
+
+const title = '2KBuildScout — NBA 2K27 Build Decisions, Made Simpler';
+const description = 'Find an NBA 2K27 build direction based on your position, mode, and playstyle. Research-backed build recommendations with trade-offs and evidence.';
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'Find your NBA 2K27 build direction',
+  description: 'Answer three questions in the 2KBuildScout Build Planner to get a research-backed build direction with strengths and trade-offs.',
+  totalTime: 'PT2M',
+  step: [
+    {
+      '@type': 'HowToStep',
+      name: 'Choose your position',
+      text: 'Pick the position you expect to play most often, such as Point Guard, Shooting Guard, Small Forward, Power Forward, or Center.',
+    },
+    {
+      '@type': 'HowToStep',
+      name: 'Choose your mode',
+      text: 'Select whether you mostly play Rec, Park, or MyCareer. Different modes reward different build priorities.',
+    },
+    {
+      '@type': 'HowToStep',
+      name: 'Set your priorities',
+      text: 'Choose up to two priorities like Shooting, Playmaking, Ball Handling, Defense, Finishing, or Rebounding.',
+    },
+  ],
+};
+
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: '2KBuildScout Build Planner',
+  applicationCategory: 'SportsApplication',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  operatingSystem: 'Any',
+  description: 'Free NBA 2K27 build direction planner that matches your position, mode, and playstyle priorities to research-backed recommendations.',
+};
+---
+
+<Layout title={title} description={description}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(howToSchema)} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(softwareSchema)} />
+  <main class="flex flex-col">
+    <!-- Hero -->
+    <section class="relative w-full py-24 md:py-32 flex flex-col items-center text-center px-5 md:px-6 overflow-hidden">
+      <div class="absolute inset-0 pointer-events-none flex items-center justify-center opacity-20">
+        <div class="w-96 h-96 bg-primary blur-[128px] rounded-full"></div>
+      </div>
+      <div class="relative z-10 max-w-3xl">
+        <h1 class="font-headline text-4xl md:text-6xl text-on-surface mb-6">
+          Build smarter. Know the trade-offs.
+        </h1>
+        <p class="text-lg md:text-xl text-on-surface-variant max-w-2xl mx-auto mb-8">
+          Find a build direction based on how you actually play — not just a list of popular builds.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="/nba-2k27/planner" class="btn-primary text-base px-8 py-4">
+            Start Build Planner
+          </a>
+          <a href="/nba-2k27/directions" class="btn-secondary text-base px-8 py-4">
+            Explore Build Directions
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Priority Preview -->
+    <section class="max-w-[1280px] mx-auto px-5 md:px-6 w-full pb-20">
+      <h2 class="font-headline text-2xl text-center mb-10">What matters most to you?</h2>
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-10">
+        {priorities.map((p) => (
+          <a
+            href="/nba-2k27/planner"
+            class="bg-surface-container border border-outline-variant rounded-lg p-4 text-center hover:border-primary transition-all duration-200 group"
+          >
+            <span class="material-symbols-outlined text-primary text-3xl mb-2 group-hover:scale-110 transition-transform block">{p.icon}</span>
+            <div class="font-data-mono">{p.label}</div>
+          </a>
+        ))}
+      </div>
+
+      <!-- Example Card -->
+      <div class="max-w-3xl mx-auto bg-surface-container border border-outline-variant rounded-lg p-6 md:p-8 relative overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at top right, rgba(76, 215, 246, 0.05), transparent 50%);"></div>
+        <div class="relative z-10">
+          <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">
+            <div>
+              <h3 class="font-headline text-xl text-primary mb-1">Two-Way Wing</h3>
+              <p class="text-on-surface-variant">Built for players who want reliable shooting without giving up defensive versatility.</p>
+            </div>
+            <div class="flex flex-col gap-2 text-right">
+              <span class="font-label-caps text-on-surface-variant bg-surface-container-high px-3 py-1.5 rounded border border-outline-variant text-[10px]">Community + Creator</span>
+              <span class="font-label-caps text-on-surface-variant bg-surface-container-high px-3 py-1.5 rounded border border-outline-variant text-[10px]">Confidence: Medium-High</span>
+            </div>
+          </div>
+          <div class="grid md:grid-cols-2 gap-6 border-t border-outline-variant pt-6">
+            <div>
+              <h4 class="font-label-caps text-on-surface mb-3 flex items-center gap-2">
+                <span class="material-symbols-outlined text-success text-base">add_circle</span>
+                Strengths
+              </h4>
+              <ul class="space-y-2 text-on-surface-variant text-sm">
+                <li class="flex items-start gap-2"><span class="material-symbols-outlined text-success text-base mt-0.5">check</span> Versatile defense</li>
+                <li class="flex items-start gap-2"><span class="material-symbols-outlined text-success text-base mt-0.5">check</span> Reliable shooting</li>
+                <li class="flex items-start gap-2"><span class="material-symbols-outlined text-success text-base mt-0.5">check</span> Strong team fit</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-label-caps text-tertiary mb-3 flex items-center gap-2">
+                <span class="material-symbols-outlined text-tertiary text-base">remove_circle</span>
+                Trade-offs
+              </h4>
+              <ul class="space-y-2 text-on-surface-variant text-sm">
+                <li class="flex items-start gap-2"><span class="material-symbols-outlined text-tertiary text-base mt-0.5">warning</span> Less specialized</li>
+                <li class="flex items-start gap-2"><span class="material-symbols-outlined text-tertiary text-base mt-0.5">warning</span> Requires balanced attribute allocation</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why 2KBuildScout -->
+    <section class="max-w-[1280px] mx-auto px-5 md:px-6 w-full py-20 border-t border-outline-variant">
+      <h2 class="font-headline text-2xl text-center mb-10">Why 2KBuildScout?</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        {features.map((f) => (
+          <div class="bg-surface-container-high border border-outline-variant p-6 rounded-lg hover:border-primary transition-colors">
+            <span class="material-symbols-outlined text-primary text-4xl mb-4 block">{f.icon}</span>
+            <h3 class="font-headline text-lg mb-2">{f.title}</h3>
+            <p class="text-on-surface-variant text-sm">{f.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Workflow -->
+    <section class="max-w-[1280px] mx-auto px-5 md:px-6 w-full py-20 border-t border-outline-variant">
+      <div class="bg-surface-container border border-outline-variant rounded-lg p-8 md:p-12 relative overflow-hidden">
+        <div class="absolute right-0 top-0 opacity-10 pointer-events-none">
+          <span class="material-symbols-outlined text-[300px]">route</span>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 relative z-10">
+          <div>
+            <div class="font-headline text-3xl text-primary mb-2">01</div>
+            <h4 class="font-label-caps text-on-surface">Tell us how you play</h4>
+          </div>
+          <div>
+            <div class="font-headline text-3xl text-primary mb-2">02</div>
+            <h4 class="font-label-caps text-on-surface">Get a build direction</h4>
+          </div>
+          <div>
+            <div class="font-headline text-3xl text-primary mb-2">03</div>
+            <h4 class="font-label-caps text-on-surface">Understand the trade-offs</h4>
+          </div>
+          <div>
+            <div class="font-headline text-3xl text-primary mb-2">04</div>
+            <h4 class="font-label-caps text-on-surface">Explore supporting evidence</h4>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="max-w-[1280px] mx-auto px-5 md:px-6 w-full py-20 text-center border-t border-outline-variant">
+      <h2 class="font-headline text-2xl mb-4">Ready to build?</h2>
+      <p class="text-on-surface-variant mb-8 max-w-xl mx-auto">No login. No AI guesswork. Just answers based on your playstyle.</p>
+      <a href="/nba-2k27/planner" class="btn-primary text-base px-8 py-4 inline-flex items-center gap-2">
+        Start Planner
+        <span class="material-symbols-outlined text-lg">arrow_forward</span>
+      </a>
+    </section>
+  </main>
+</Layout>
