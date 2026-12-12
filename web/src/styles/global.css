@@ -260,6 +260,13 @@ h1, h2, h3, h4, h5, h6, .font-geist {
   padding-bottom: 0.25rem;
 }
 
+/* Dark scheme contrast guard: low-opacity muted text must stay readable
+   (raises text-on-surface-variant/50 and /60 to full opacity tokens) */
+html.dark .text-on-surface-variant\/60,
+html.dark .text-on-surface-variant\/50 {
+  color: #bcc9cd;
+}
+
 /* Material Symbols Outlined */
 .material-symbols-outlined {
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
