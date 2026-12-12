@@ -290,4 +290,24 @@ const softwareSchema = {
       </a>
     </section>
   </main>
+  <script>
+    // Support /?position=point-guard|center: forward the preset to the planner links.
+    (() => {
+      const POSITION_PRESETS: Record<string, string> = {
+        'point-guard': 'PG',
+        center: 'C',
+      };
+      try {
+        const raw = new URLSearchParams(window.location.search).get('position');
+        if (!raw) return;
+        const mapped = POSITION_PRESETS[raw.toLowerCase()];
+        if (!mapped) return;
+        document.querySelectorAll('a[href="/nba-2k27/planner"]').forEach((a) => {
+          a.setAttribute('href', `/nba-2k27/planner?position=${encodeURIComponent(mapped)}`);
+        });
+      } catch {
+        /* invalid or unavailable URL state: keep default behavior */
+      }
+    })();
+  </script>
 </Layout>
