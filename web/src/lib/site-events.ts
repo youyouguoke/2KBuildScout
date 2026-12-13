@@ -1,6 +1,6 @@
 // Shipsite events: the one helper that reports the plan's key events.
 // Browser side: track(name, props) POSTs {name, path, props, sid} to the site's
-// own Worker at /api/_site/events. Server side: insertSiteEvent writes the row.
+// own Worker at /api/shipsite/events. Server side: insertSiteEvent writes the row.
 
 export interface SiteEventRow {
   name: string;
@@ -9,7 +9,7 @@ export interface SiteEventRow {
   sid?: string;
 }
 
-const ENDPOINT = '/api/_site/events';
+const ENDPOINT = '/api/shipsite/events';
 
 export function eventId(): string {
   const bytes = new Uint8Array(8);
