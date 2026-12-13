@@ -9,7 +9,7 @@ export interface SiteEventRow {
   sid?: string;
 }
 
-const ENDPOINT = '/api/shipsite/events';
+const ENDPOINT = '/api/_site/events';
 
 export function eventId(): string {
   const bytes = new Uint8Array(8);
@@ -60,12 +60,8 @@ export async function insertSiteEvent(
       event.sid ?? ''
     )
     .run();
-  // Keep 90 days.
-  await db
-    .prepare(
-      "DELETE FROM shipsite_events WHERE occurred_at < datetime('now', '-90 days')"
-    )
-    .run();
+  // Insert only: the 90-day cleanup is a separate operation requiring
+  // explicit owner authorization; never a side effect of an event insert.
 }
 
 type Props = Record<string, string | number | boolean>;
@@ -73,6 +69,13 @@ type Props = Record<string, string | number | boolean>;
 /** Report a key event: page_view, task_start, task_complete, task_error, export. */
 export function track(name: string, props: Props = {}): void {
   if (typeof window === 'undefined') return;
+  // Clarity: one event per step, then the funnel step tag (production only).
+  const w = window as unknown as Record<string, unknown>;
+  if (typeof w.clarity === 'function') {
+    const clarity = w.clarity as (...args: unknown[]) => void;
+    clarity('event', name);
+    clarity('set', 'funnel_step', name);
+  }
   const payload = JSON.stringify({
     name,
     path: window.location.pathname,
