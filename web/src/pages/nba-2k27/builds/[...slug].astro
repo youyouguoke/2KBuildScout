@@ -133,6 +133,71 @@ const relatedGuides = relatedGuideSlugs.map((s) => getGuide(s)).filter((g): g is
 const priorityList = priorities.map((p) => p.display_name);
 const priorityParams = priorities.map((p) => p.code.replace(/_/g, '+')).join(',');
 const plannerHref = `/nba-2k27/planner?position=${card.position.toUpperCase()}&mode=${card.mode.charAt(0).toUpperCase() + card.mode.slice(1)}&priorities=${encodeURIComponent(priorityParams)}`;
+
+// Direction-unique editorial content, shown only on the matching build page.
+const DIRECTION_GUIDES: Record<string, { intro: string; sections: { heading: string; paragraphs: string[]; bullets?: { label: string; body: string }[]; cta?: { href: string; label: string; note: string } }[] }> = {
+  'shot-creating-guard': {
+    intro:
+      'This guide covers only what is unique to the shot creating guard direction in NBA 2K27 — where it splits from the Scoring Playmaker, when it is the right pick, and the costs you accept. Everything else on this page (verified facts, evidence, uncertainty) applies to all directions.',
+    sections: [
+      {
+        heading: '它与得分组织者的真正分界',
+        paragraphs: [
+          '得分组织者（Scoring Playmaker）是双职责方向：既创造机会给自己，也给别人，进攻预算要同时覆盖两份工作。Shot creating guard 是单职责方向——它存在的意义就是为自己创造出手，全部预算集中在运球、投篮和摆脱防守所需的工具上。',
+          '判断标准很简单：战术跑挂了的时候，你的第一反应是“给自己造一个出手”还是“给别人造一个出手”。前者选本方向，后者去得分组织者。这就是 shot creating guard build 2k27 与组织者之间唯一重要的分界，其余差别都由此派生。',
+        ],
+      },
+      {
+        heading: '什么时候选它',
+        bullets: [
+          { label: '你主打 Park / 3v3', body: '小场地、少传导，自创出手就是最硬的通货，这正是本方向的主场。' },
+          { label: '你的强项是持球摆脱', body: '急停、后撤、变向创造空间——你的手感本身就是进攻体系。' },
+          { label: '你接受角色变窄', body: '你不打算承担组织或防守核心的职责，愿意用角色宽度换单点高度。' },
+        ],
+      },
+      {
+        heading: '它独有的代价',
+        bullets: [
+          { label: '防守预算几乎清零', body: '在 5v5 Rec 里，对位后卫会持续针对你，且没有人替你补防。' },
+          { label: '极度依赖球权', body: '队友不给你球的夜晚，你的价值会明显缩水——这是 shot creator build 2k27 结构性的代价，不是打得不好。' },
+          { label: '不参与团队进攻组织', body: '挡拆、空切、二次传导这些价值你基本不提供，阵容需要别人来补。' },
+        ],
+      },
+      {
+        heading: '工具预设怎么填',
+        paragraphs: [
+          '按该方向预设工具（Build Planner）时，建议这样填：位置选 SG（主控时也可选 PG），模式选 Park，优先级选 Shooting + Ball Handling。这样工具会直接把本方向作为推荐结果返回，并展示它在你所选组合下的 strengths 与 trade-offs。',
+        ],
+        cta: {
+          href: '/nba-2k27/planner?position=SG&mode=Park&priorities=Shooting%2BBall%2BHandling',
+          label: '按本方向预设打开工具',
+          note: '打开后工具会直接载入 shot creating guard 的推荐结果，无需重新作答。',
+        },
+      },
+      {
+        heading: '常见问题',
+        bullets: [
+          { label: '它能打 Rec 吗？', body: '能，但是逆风局。5v5 里防守代价会被持续放大，除非固定车队明确接受你的角色，否则 Rec 更建议看双能锋线或防守锚点。' },
+          { label: '它和组织者能互相替代吗？', body: '不能。一个是自创出手最大化，一个是创造+得分双职责，预算形状完全不同。混淆两者是选错方向的最常见原因。' },
+          { label: '具体属性阈值是多少？', body: '本页不发布无法溯源的数字。可验证的官方机制见上方 What We Know，阈值会随测试数据更新。' },
+        ],
+      },
+      {
+        heading: '回到工具验证',
+        paragraphs: [
+          '读完取舍后，最可靠的下一步是回到工具验证：用上面的预设链接打开 Planner，确认返回的推荐方向确实是本方向，并对照它列出的 trade-offs 与本文一致。如果你在工具里反复被导向其他方向，说明你的真实优先级不是自创出手——那也是一次有价值的验证。',
+        ],
+        cta: {
+          href: '/nba-2k27/planner?position=SG&mode=Park&priorities=Shooting%2BBall%2BHandling',
+          label: '回到工具验证这个方向',
+          note: '工具免费使用，结果仅作方向性参考，不构成保证。',
+        },
+      },
+    ],
+  },
+};
+
+const directionGuide = DIRECTION_GUIDES[cardSlug];
 ---
 
 <Layout title={title} description={description}>
