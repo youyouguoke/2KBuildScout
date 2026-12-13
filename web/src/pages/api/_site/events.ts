@@ -4,7 +4,6 @@ import { insertSiteEvent } from '@/lib/site-events';
 
 export const prerender = false;
 
-// Astro decodes %5F to _, so this file serves POST /api/_site/events.
 // Only the Worker's own code writes these; a browser report of them is no payment.
 const WORKER_ONLY = ['purchase', 'refund', 'checkout_started', 'checkout_completed'];
 
