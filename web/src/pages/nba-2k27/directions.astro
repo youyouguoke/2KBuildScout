@@ -60,6 +60,114 @@ const itemListSchema = {
       </a>
     </section>
 
+    <!-- Guide hub: what each direction solves -->
+    <section class="mb-16">
+      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-4">每个方向一句话解决什么</h2>
+      <p class="text-on-surface-variant mb-6 max-w-3xl">
+        These are our researched nba 2k27 directions — each one solves a different problem, and each one honestly gives something up.
+      </p>
+      <div class="grid md:grid-cols-2 gap-4">
+        {[
+          { slug: 'shot-creating-guard', name: 'Shot-Creating Guard', line: 'For players whose own shot is the offense — self-created scoring in Park and iso settings, at the cost of defense.', guide: 'scoring-vs-playmaking' },
+          { slug: 'scoring-playmaker', name: 'Scoring Playmaker', line: 'For guards who genuinely do both — create and score — with a complex budget and lighter defense paying for it.', guide: 'best-build-direction-for-rec' },
+          { slug: 'two-way-wing', name: 'Two-Way Wing', line: 'The lineup-proof compromise — shooting and defense without needing the ball, with nothing elite.', guide: 'shooting-vs-defense' },
+          { slug: 'defensive-anchor', name: 'Defensive Anchor', line: 'Own the paint and the glass — maximum guaranteed impact if you accept fewer offensive touches.', guide: 'best-build-direction-for-solo-rec' },
+        ].map((d) => (
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-5 card-border">
+            <h3 class="font-headline text-base text-on-surface mb-1">
+              <a href={`/nba-2k27/builds/${d.slug}`} class="hover:text-primary transition-colors">{d.name}</a>
+            </h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed mb-3">{d.line}</p>
+            <a href={`/nba-2k27/decision/${d.guide}`} class="text-primary text-xs font-data-mono hover:underline flex items-center gap-1">
+              <span>Read the decision</span>
+              <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </a>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-4">按打法对号</h2>
+      <p class="text-on-surface-variant mb-6 max-w-3xl">
+        Match the way you actually play to the build directions 2k27 supports — then verify the trade-off before you commit.
+      </p>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {[
+          { play: 'I hunt my own shot off the dribble', pick: 'Shot-Creating Guard', href: '/nba-2k27/decision/scoring-vs-playmaking' },
+          { play: 'I run the offense and score', pick: 'Scoring Playmaker', href: '/nba-2k27/decision/best-build-direction-for-rec' },
+          { play: 'I want to matter without the ball', pick: 'Two-Way Wing', href: '/nba-2k27/decision/guard-vs-wing' },
+          { play: 'I want the paint and the glass', pick: 'Defensive Anchor', href: '/nba-2k27/decision/best-build-direction-for-solo-rec' },
+          { play: 'I mostly queue solo Rec', pick: 'Translation-first directions', href: '/nba-2k27/decision/best-build-direction-for-solo-rec' },
+          { play: 'I cannot decide between two', pick: 'Which direction fits you', href: '/nba-2k27/decision/which-build-direction-fits-you' },
+        ].map((row) => (
+          <a href={row.href} class="group bg-surface-container border border-outline-variant rounded-lg p-4 card-border hover:border-primary transition-colors flex flex-col gap-1">
+            <span class="text-xs text-on-surface-variant">{row.play}</span>
+            <span class="font-headline text-sm text-primary group-hover:underline">→ {row.pick}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-4">下一步去哪：对比与决策</h2>
+      <p class="text-on-surface-variant mb-6 max-w-3xl">
+        Still split? Work through the comparisons first — each guide ends in a concrete recommendation, not a list of builds. The full set of 2k27 build directions comparisons lives on the
+        <a href="/nba-2k27/decision/" class="text-primary hover:underline">Decision Guides</a> page.
+      </p>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {[
+          { slug: 'guard-vs-wing', h: 'Guard vs Wing', d: 'Who controls the ball, who you guard, and how thin your budget spreads.' },
+          { slug: 'shooting-vs-defense', h: 'Shooting vs Defense', d: 'The structural trade-off the six-discipline builder forces on everyone.' },
+          { slug: 'scoring-vs-playmaking', h: 'Scoring vs Playmaking', d: 'Finish plays or create them — choosing your guard identity.' },
+          { slug: 'which-build-direction-fits-you', h: 'Which Direction Fits You?', d: 'Four questions that narrow four directions to one.' },
+          { slug: 'best-build-direction-for-rec', h: 'Best Direction for Rec', d: 'Team fit and translation in 5-on-5 with random teammates.' },
+          { slug: 'best-build-direction-for-solo-rec', h: 'Best Direction for Solo Rec', d: 'What still works when nobody passes you the ball.' },
+        ].map((g) => (
+          <a
+            href={`/nba-2k27/decision/${g.slug}`}
+            class="group bg-surface-container border border-outline-variant rounded-lg p-5 card-border hover:border-primary transition-colors"
+          >
+            <h3 class="font-headline text-base text-on-surface group-hover:text-primary transition-colors mb-1">{g.h}</h3>
+            <p class="text-xs text-on-surface-variant leading-relaxed">{g.d}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-4">直接用工具试</h2>
+      <p class="text-on-surface-variant mb-6 max-w-3xl">
+        Skip the reading and let the Build Planner match your position, mode, and priorities to a researched direction — it returns the direction with its strengths, trade-offs, and confidence level.
+      </p>
+      <a href="/nba-2k27/planner" class="btn-primary inline-flex items-center gap-2">
+        Start Build Planner
+        <span class="material-symbols-outlined text-base">arrow_forward</span>
+      </a>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-4">常见问题</h2>
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-5 card-border">
+          <h3 class="font-headline text-base text-on-surface mb-1">How many build directions does 2KBuildScout cover?</h3>
+          <p class="text-sm text-on-surface-variant leading-relaxed">Four research-backed directions for NBA 2K27: Two-Way Wing, Defensive Anchor, Scoring Playmaker, and Shot-Creating Guard — each with documented strengths, trade-offs, and evidence.</p>
+        </div>
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-5 card-border">
+          <h3 class="font-headline text-base text-on-surface mb-1">Which direction should I pick?</h3>
+          <p class="text-sm text-on-surface-variant leading-relaxed">The one whose trade-off you can live with for the whole year. If you are unsure, start with the <a href="/nba-2k27/decision/which-build-direction-fits-you" class="text-primary hover:underline">which-fits-you guide</a> or go straight to the <a href="/nba-2k27/planner" class="text-primary hover:underline">Planner</a>.</p>
+        </div>
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-5 card-border">
+          <h3 class="font-headline text-base text-on-surface mb-1">Are these directions official?</h3>
+          <p class="text-sm text-on-surface-variant leading-relaxed">Direction mechanics are grounded in the official NBA 2K27 MyPLAYER Builder announcement and independent sources; we clearly separate verified facts from our interpretations on every direction page.</p>
+        </div>
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-5 card-border">
+          <h3 class="font-headline text-base text-on-surface mb-1">Can I change direction later?</h3>
+          <p class="text-sm text-on-surface-variant leading-relaxed">Yes — a direction is a decision framework, not a locked build. The point is knowing the trade-offs before you spend the budget.</p>
+        </div>
+      </div>
+    </section>
+
     {cards.length === 0 ? (
       <div class="bg-surface-container border border-outline-variant rounded-lg p-10 text-center">
         <span class="material-symbols-outlined text-on-surface-variant text-5xl mb-4 block">hourglass_empty</span>
