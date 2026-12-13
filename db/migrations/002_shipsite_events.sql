@@ -1,5 +1,5 @@
 -- 2KBuildScout — Shipsite measurement events
--- Stores the events POSTed to /api/_site/events and the Worker's own funnel rows.
+-- Stores the events POSTed to /api/shipsite/events and the Worker's own funnel rows.
 -- id is "evt_" (browser events) or "evs_" (Worker-written) + 16 lowercase hex characters.
 
 CREATE TABLE IF NOT EXISTS shipsite_events (
