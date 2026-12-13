@@ -236,7 +236,17 @@ const howToSchema = {
     const validModes = ['Rec', 'Park', 'MyCareer'];
 
     const normalizedPosition = validPositions.includes(position.toUpperCase()) ? position.toUpperCase() : '';
-    const normalizedMode = validModes.includes(mode.charAt(0).toUpperCase() + mode.slice(1).toLowerCase()) ? mode.charAt(0).toUpperCase() + mode.slice(1).toLowerCase() : '';
+
+    // Solo Rec decision guides hand off with a "Solo Rec" mode value; the planner's
+    // mode list only has Rec/Park/MyCareer, so map solo-rec aliases to Rec instead of
+    // discarding the preset and dropping the visitor back at step 1.
+    const modeKey = mode.toLowerCase().replace(/[\s_-]+/g, '');
+    const soloModeAliases = ['solorec', 'solo', 'solorecqueue'];
+    const normalizedMode = soloModeAliases.includes(modeKey)
+      ? 'Rec'
+      : validModes.includes(mode.charAt(0).toUpperCase() + mode.slice(1).toLowerCase())
+        ? mode.charAt(0).toUpperCase() + mode.slice(1).toLowerCase()
+        : '';
 
     const step = normalizedPosition && normalizedMode && priorities.length > 0
       ? 4
