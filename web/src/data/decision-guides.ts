@@ -137,45 +137,95 @@ export const decisionGuides: DecisionGuide[] = [
     slug: 'best-build-direction-for-solo-rec',
     title: 'Best NBA 2K27 Build Direction for Solo Rec — 2KBuildScout',
     description:
-      'Solo queue Rec in NBA 2K27 punishes ball-dominant builds. Compare which build directions still deliver value with random teammates.',
+      'Finding the best build direction for solo rec in NBA 2K27: which parts of a solo rec build 2k27 still work when nobody passes, and how to run the Solo Rec planner preset.',
     h1: 'Best NBA 2K27 Build Direction for Solo Rec',
     intro:
-      'Solo Rec is the harshest environment in NBA 2K27 for build decisions: no communication, random skill levels, and nobody obligated to pass you the ball. The right question is not "what build is strongest?" — it is "what build still works when my teammates ignore me?"',
+      'Solo Rec is the harshest environment in NBA 2K27 for build decisions: no communication, random skill levels, and nobody obligated to pass you the ball. The right question for a 2k27 solo rec build is not "what build is strongest?" — it is "what build still works when my teammates ignore me?" This guide covers only the solo-queue judgements; the shared direction ranking lives on the Rec (squad) guide.',
     sections: [
       {
-        heading: 'What translates in solo queue',
+        heading: 'Solo Rec is a different question',
+        paragraphs: [
+          'The Rec (squad) guide answers "which build direction fits a team?". Solo Rec asks something narrower: which parts of a build remain fully yours when four strangers control the other 80% of the game. If you have not read the shared ranking, start with the Rec (squad) decision guide at /nba-2k27/decision/best-build-direction-for-rec — this page does not repeat it.',
+          'What solo queue changes is the weighting. Value that depends on coordination drops; value you produce alone rises. The rest of this page is about that difference, not about re-ranking the directions.',
+        ],
+      },
+      {
+        heading: 'Run the Solo Rec preset',
+        paragraphs: [
+          'The fastest way to apply this page: open the build planner from the button below with the Solo Rec preset already loaded. It sets the mode to Solo Rec so the recommendation logic assumes random teammates and no communication, then weights priorities toward the skills you control on every possession.',
+          'You can change any of the three inputs — position, mode, priorities — afterwards. The preset is a starting point for a solo rec build, not a locked answer.',
+        ],
+      },
+      {
+        heading: 'Build for the possessions you control',
         bullets: [
           {
             label: 'Defense',
-            body: 'You control your own closeouts, switches, and contests. It never depends on teammates.',
+            body: 'Your closeouts, switches, and contests are yours alone. A solo rec build keeps this honest because nobody else will.',
           },
           {
             label: 'Rebounding',
-            body: 'Every missed shot is a possession available to whoever positions best — that can be you every time.',
+            body: 'Every miss is a loose possession. Positioning and physicals let you claim them without a single teammate\'s help.',
           },
           {
-            label: 'Catch-and-shoot scoring',
-            body: 'Useful on almost every offensive possession, whether or not the offense is designed for you.',
+            label: 'Spacing',
+            body: 'Standing where your defender cannot help is value you create off-ball, every possession, with zero touches required.',
           },
         ],
       },
       {
-        heading: 'What does not translate',
+        heading: 'Defense and rebounding that need no teammate',
+        paragraphs: [
+          'Defensive value is the most teammate-proof currency in a 2k27 solo rec build. A stop is a stop whether your teammates rotate or not, and a defensive rebound ends a possession no matter how chaotic it got. That is why solo queue pushes build budget toward defense and physicals even more than squad Rec does.',
+          'The flip side matters just as much: a light defender donates points every game in solo queue, because no one rotates to cover the gap. Whatever else your solo rec build gives up, giving up defense is the trade-off solo queue punishes hardest.',
+        ],
+      },
+      {
+        heading: 'Catch-and-shoot over creating off the dribble',
+        paragraphs: [
+          'Self-created offense needs three things solo queue rarely provides together: the ball, spacing, and a screen. Catch-and-shoot scoring needs one — a pass you can finish. A solo rec build that shoots reliably off the catch stays useful even when the offense never runs through you.',
+          'This is the single biggest divergence from the squad Rec decision. In a coordinated squad, a primary creator multiplies everyone; in solo queue, creation is the highest-variance investment you can make. If your handle is genuinely elite it can still work — but weight it as a solo decision, not a squad one.',
+        ],
+      },
+      {
+        heading: 'What a solo build gives up',
         bullets: [
           {
-            label: 'Ball-dominant creation',
-            body: 'You need the ball, the teammates need to space, and someone has to screen. All three are out of your control in solo queue.',
+            label: 'Offensive usage',
+            body: 'A teammate-proof build scores less. You live off catch-and-shoot looks, putbacks, and transition rather than designed touches.',
           },
           {
-            label: 'Low-defense offense-first builds',
-            body: 'Nobody is covering for you. Every defensive possession with a light defender is a possession you donate.',
+            label: 'Creation ceiling',
+            body: 'You are not the player who takes the last shot off the dribble. If that matters to you, accept the variance consciously or wait for a squad.',
+          },
+          {
+            label: 'Highlight value',
+            body: 'Defense and rebounding win solo games quietly. Your stat line will look modest even when you decided the game.',
           },
         ],
       },
       {
-        heading: 'The ranking for solo Rec',
+        heading: 'Where the Rec ranking stops applying',
         paragraphs: [
-          'Two-Way Wing is the best solo Rec direction for most players: shooting and defense both work without any coordination. Defensive Anchor is the choice if you accept a low-usage offensive role in exchange for dominating possessions on the glass and at the rim. Scoring Playmaker only makes sense in solo queue if you genuinely trust your handle and decision-making to carry four strangers — it is the highest-variance pick.',
+          'The shared ranking of Two-Way Wing, Defensive Anchor, and Scoring Playmaker was built for squad fit, and you can read it in full on the Rec (squad) decision guide at /nba-2k27/decision/best-build-direction-for-rec. In solo queue the order shifts in one specific way: the creation-heavy direction falls, because its value assumes teammates who space, screen, and finish what you create.',
+          'Everything else from that ranking — why shooting and defense translate, what each direction trades away — still holds here. Solo queue only changes how much you should weight coordination-dependent value.',
+        ],
+      },
+      {
+        heading: 'Questions before you queue solo',
+        bullets: [
+          {
+            label: 'How often do you actually get the ball?',
+            body: 'If the honest answer is "only when I bring it up myself", build for the possessions you control — defense, rebounding, and off-ball spacing.',
+          },
+          {
+            label: 'Would you rather lose scoring or lose defense?',
+            body: 'In solo queue, losing defense loses games quietly. Most solo players should keep their defense honest first.',
+          },
+          {
+            label: 'Is your shot creation elite or just preferred?',
+            body: 'Elite can justify a creation-heavy solo rec build. Preferred cannot — prefer the teammate-proof version and create in Park instead.',
+          },
         ],
       },
     ],
@@ -208,7 +258,7 @@ export const decisionGuides: DecisionGuide[] = [
           'In solo queue, losing defense loses games quietly. Most solo players should pick the direction that keeps their defense honest.',
       },
     ],
-    plannerPreset: { position: 'SF', mode: 'Rec', priorities: 'Defense+Shooting' },
+    plannerPreset: { position: 'SF', mode: 'Solo Rec', priorities: 'Defense+Shooting' },
     faq: [
       {
         q: 'Is Two-Way Wing good for solo Rec?',
