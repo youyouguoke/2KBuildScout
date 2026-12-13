@@ -1,7 +1,9 @@
 ---
-// Production-only analytics tags. Reads the ids from the site's own settings
-// (siteConfig.analyticsTags) and renders nothing visible: one inline script that
-// bootstraps each vendor as ordinary code and appends its script to document.head.
+// Shared analytics bootstrap and the site's one event helper.
+// Reads the ids from the site's own settings (siteConfig.analyticsTags) and
+// renders nothing visible: one inline script that bootstraps each vendor as
+// ordinary code and appends its script to document.head (production only),
+// plus the shared track() helper that every page uses for its events.
 import { siteConfig } from '../lib/site-config';
 
 const tags = siteConfig.analyticsTags;
@@ -83,6 +85,81 @@ const analyticsScript = `
   }
 })();
 `;
+
+// The site's one shared event helper. Every event: pushes to
+// window.__shipsiteEvents, forwards to the loaded platforms (Clarity event +
+// funnel_step for every event) and POSTs to /api/_site/events. Aggregate
+// measurement mode: no sid, nothing kept in the browser.
+const eventsScript = `
+(function () {
+  window.__shipsiteEvents = window.__shipsiteEvents || [];
+
+  function track(name, props) {
+    props = props || {};
+    var event = { name: name, path: window.location.pathname, props: props };
+    event.at = new Date().toISOString();
+    window.__shipsiteEvents.push({ name: name, path: event.path, at: event.at });
+
+    if (window.clarity) {
+      window.clarity("event", name);
+      window.clarity("set", "funnel_step", name);
+    }
+    if (window.gtag) {
+      window.gtag("event", name, props);
+    }
+    if (window.plausible) {
+      window.plausible(name, { props: props });
+    }
+
+    try {
+      var body = JSON.stringify({
+        name: name,
+        path: event.path,
+        props: props,
+        sid: ""
+      });
+      if (navigator.sendBeacon) {
+        var blob = new Blob([body], { type: 'application/json' });
+        if (navigator.sendBeacon('/api/_site/events', blob)) return;
+      }
+      fetch('/api/_site/events', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: body,
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) { /* measurement must never break the page */ }
+  }
+
+  window.track = track;
+
+  // page_view: exactly once per actual page view.
+  if (!window.__shipsitePageViewSent) {
+    window.__shipsitePageViewSent = true;
+    var props = {};
+    var nav = (window.performance && performance.getEntriesByType)
+      ? performance.getEntriesByType('navigation')[0]
+      : null;
+    var referrerHost = '';
+    try {
+      if (document.referrer) {
+        referrerHost = new URL(document.referrer).hostname;
+      }
+    } catch (e) { referrerHost = ''; }
+    if ((!document.referrer || referrerHost !== window.location.hostname)
+        && (!nav || nav.type !== 'reload')) {
+      props.entrance = true;
+      if (referrerHost && referrerHost !== window.location.hostname) {
+        props.referrer = referrerHost;
+      }
+      var utm = new URLSearchParams(window.location.search).get('utm_source');
+      if (utm) props.utm_source = utm;
+    }
+    track('page_view', props);
+  }
+})();
+`;
 ---
 
 {import.meta.env.PROD && configured && <script is:inline set:html={analyticsScript} />}
+<script is:inline set:html={eventsScript} />
