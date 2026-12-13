@@ -7,5 +7,5 @@ pages_build_output_dir = "dist"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "2kbuildscout-db"
+database_name = "2kbuildscout-events"
 database_id = "7300c55a-c926-45c9-836b-99b16e87c33b"
