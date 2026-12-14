@@ -93,6 +93,8 @@ const websiteSchema = {
 
     <!-- Analytics (production builds only, ids from siteConfig.analyticsTags) -->
     <Analytics />
+    <!-- Adsterra Popunder (production only, before </head>) -->
+    <Analytics popunder />
   </head>
   <body class="bg-bg text-on-bg font-body-md min-h-screen flex flex-col antialiased">
     <header class="fixed top-0 w-full z-50 bg-bg border-b border-outline-variant">
@@ -176,5 +178,7 @@ const websiteSchema = {
         document.body.appendChild(s);
       })();
     </script>
+    <!-- Adsterra Social Bar (production only, before </body>) -->
+    <Analytics socialBar />
   </body>
 </html>

@@ -159,7 +159,18 @@ const eventsScript = `
   }
 })();
 `;
+export interface Props {
+  /** Adsterra Popunder tag: render once, before </head>. Production only. */
+  popunder?: boolean;
+  /** Adsterra Social Bar tag: render once, before </body>. Production only. */
+  socialBar?: boolean;
+}
+
+const { popunder = false, socialBar = false } = Astro.props;
 ---
 
-{import.meta.env.PROD && configured && <script is:inline set:html={analyticsScript} />}
-<script is:inline set:html={eventsScript} />
+{popunder && import.meta.env.PROD && <script is:inline data-cfasync="false" src="https://abscloud.org/1/dcc45379bff44318d27ae56396a76cbd"></script>}
+{socialBar && import.meta.env.PROD && <script is:inline data-cfasync="false" src="https://bauval.org/14/1e7628e515cde5350e07f853a004779b"></script>}
+
+{!popunder && !socialBar && import.meta.env.PROD && configured && <script is:inline set:html={analyticsScript} />}
+{!popunder && !socialBar && <script is:inline set:html={eventsScript} />}
