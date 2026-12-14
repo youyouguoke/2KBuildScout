@@ -2,6 +2,14 @@
 import Layout from '../../../layouts/Layout.astro';
 import { getVersionId, getCardBySlug, getEvidenceForCard, getCardPriorities, getInsightsForCard, slugifyDirection } from '../../../lib/planner';
 import { getGuide } from '../../../data/decision-guides';
+import type { BuildContent } from '../../../data/build-content/two-way-lock';
+
+// Per-slug expansion content, rendered only when a matching module exists.
+const buildContentModules = import.meta.glob('../../../data/build-content/*.ts', { eager: true });
+const buildContentFor = (s: string): BuildContent | undefined =>
+  Object.values(buildContentModules)
+    .map((m) => (m as { content?: BuildContent }).content)
+    .find((c) => c?.slug === s);
 
 export const prerender = false;
 
@@ -198,6 +206,7 @@ const DIRECTION_GUIDES: Record<string, { intro: string; sections: { heading: str
 };
 
 const directionGuide = DIRECTION_GUIDES[cardSlug];
+const buildContent = buildContentFor(cardSlug) ?? (slug ? buildContentFor(slug) : undefined);
 ---
 
 <Layout title={title} description={description}>
@@ -300,6 +309,47 @@ const directionGuide = DIRECTION_GUIDES[cardSlug];
                   {ins.confidence}
                 </span>
               </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Per-slug expansion content (web/src/data/build-content/*.ts) -->
+    {buildContent && (
+      <section class="mb-12">
+        <h2 class="font-headline text-xl md:text-2xl text-on-surface mb-3">Deep Dive: {card.direction}</h2>
+        <p class="text-sm text-on-surface-variant leading-relaxed mb-6 max-w-3xl">{buildContent.intro}</p>
+        <div class="flex flex-col gap-6">
+          {buildContent.sections.map((sec) => (
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-5 md:p-6">
+              <h3 class="font-headline text-lg md:text-xl text-on-surface mb-3">{sec.heading}</h3>
+              {sec.paragraphs && (
+                <div class="space-y-3 mb-3">
+                  {sec.paragraphs.map((p) => (
+                    <p class="text-sm text-on-surface-variant leading-relaxed">{p}</p>
+                  ))}
+                </div>
+              )}
+              {sec.bullets && (
+                <ul class="space-y-2">
+                  {sec.bullets.map((b) => (
+                    <li class="flex items-start gap-2 text-sm text-on-surface-variant">
+                      <span class="material-symbols-outlined text-primary text-base mt-0.5">chevron_right</span>
+                      <span><span class="text-on-surface font-medium">{b.label}:</span> {b.body}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {sec.cta && (
+                <div class="mt-4 border-t border-outline-variant pt-4">
+                  <a href={sec.cta.href} class="btn-primary inline-flex items-center gap-2 text-sm px-6 py-3">
+                    {sec.cta.label}
+                    <span class="material-symbols-outlined text-base">arrow_forward</span>
+                  </a>
+                  <p class="text-xs text-on-surface-variant mt-2">{sec.cta.note}</p>
+                </div>
+              )}
             </article>
           ))}
         </div>
