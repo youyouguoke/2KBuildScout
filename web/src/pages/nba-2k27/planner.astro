@@ -225,28 +225,56 @@ const howToSchema = {
 
   function getInitialState(): State {
     const params = new URLSearchParams(window.location.search);
+
+    const normKey = (v: string) => v.toLowerCase().trim().replace(/[\s_-]+/g, '');
+
+    // Accepted aliases for each control; everything else falls back to the
+    // default (unset) state so invalid params never throw or break the flow.
+    const positionAliases: Record<string, string> = {
+      pg: 'PG', pointguard: 'PG',
+      sg: 'SG', shootingguard: 'SG',
+      sf: 'SF', smallforward: 'SF',
+      pf: 'PF', powerforward: 'PF',
+      c: 'C', center: 'C',
+    };
+    const modeAliases: Record<string, string> = {
+      rec: 'Rec',
+      park: 'Park',
+      mycareer: 'MyCareer', myplayer: 'MyCareer',
+      // Team-queue and solo-rec presets route to the Rec/5v5 planner mode; the
+      // mode list only has Rec/Park/MyCareer.
+      squad: 'Rec', proam: 'Rec', solorec: 'Rec', solo: 'Rec', solorecqueue: 'Rec',
+    };
+    const priorityAliases: Record<string, string> = {
+      shooting: 'shooting',
+      playmaking: 'playmaking',
+      ballhandling: 'ball_handling',
+      defense: 'defence',
+      rebounding: 'rebounding', rebound: 'rebounding',
+      finishing: 'finishing',
+    };
+    priorityAliases.defence = 'defense';
+
     const position = params.get('position') ?? '';
+    const normalizedPosition = positionAliases[normKey(position)] ?? '';
+
     const mode = params.get('mode') ?? '';
-    const priorities = (params.get('priorities') ?? params.get('priority') ?? '')
-      .split(/[,+]|\s+/)
-      .map((p) => p.trim().toLowerCase())
-      .filter((p) => p.length > 0);
+    const normalizedMode = modeAliases[normKey(mode)] ?? '';
 
-    const validPositions = ['PG', 'SG', 'SF', 'PF', 'C'];
-    const validModes = ['Rec', 'Park', 'MyCareer'];
-
-    const normalizedPosition = validPositions.includes(position.toUpperCase()) ? position.toUpperCase() : '';
-
-    // Solo Rec decision guides hand off with a "Solo Rec" mode value; the planner's
-    // mode list only has Rec/Park/MyCareer, so map solo-rec aliases to Rec instead of
-    // discarding the preset and dropping the visitor back at step 1.
-    const modeKey = mode.toLowerCase().replace(/[\s_-]+/g, '');
-    const soloModeAliases = ['solorec', 'solo', 'solorecqueue'];
-    const normalizedMode = soloModeAliases.includes(modeKey)
-      ? 'Rec'
-      : validModes.includes(mode.charAt(0).toUpperCase() + mode.slice(1).toLowerCase())
-        ? mode.charAt(0).toUpperCase() + mode.slice(1).toLowerCase()
-        : '';
+    const rawPriorities = [params.get('priority'), params.get('priorities'), params.get('second')]
+      .filter((v): v is string => !!v)
+      .join(',')
+      .split(/[,+]|\s+/);
+    const seen = new Set<string>();
+    const priorities: string[] = [];
+    for (const raw of rawPriorities) {
+      const code = priorityAliases[normKey(raw)];
+      if (code && !seen.has(code)) {
+        seen.add(code);
+        priorities.push(code);
+      }
+      if (priorities.length === 2) break;
+    }
 
     const step = normalizedPosition && normalizedMode && priorities.length > 0
       ? 4
