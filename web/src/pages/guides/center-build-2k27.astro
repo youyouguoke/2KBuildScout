@@ -3,7 +3,10 @@ import Layout from '../../layouts/Layout.astro';
 
 const title = 'Center Build 2K27 — 中锋构建方向与取舍 | 2KBuildScout';
 const description =
-  'NBA 2K27 中锋构建方向：护框、篮板、终结的优先顺序，推荐 Defensive Anchor 方向的强项与取舍，常见问题，并带着中锋预设直接进入构建规划器。';
+  'Center build 2K27 指南：护框、篮板、终结的优先顺序，终结型与空间型的分界，组排和单排下中锋的差别，真实例子，并带中锋预设直接打开构建规划器。';
+
+const plannerHref =
+  '/nba-2k27/planner?position=C&mode=Rec&priority=defense%2Brebounding';
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -11,26 +14,26 @@ const faqSchema = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: '中锋在 NBA 2K27 应该优先什么？',
+      name: 'NBA 2K27 最好的中锋构建是什么？',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: '护框、篮板、终结。这三项都不依赖球权，在随机队友的阵容里每一回合都能兑现。',
+        text: '没有唯一的 best center build 2K27——取决于你常打的模式和队友。组排里护框/篮板的防守锚点价值最高；单排里需要更多自给自足的终结与机动。用规划器的中锋预设按你的组合跑一次最直接。',
       },
     },
     {
       '@type': 'Question',
-      name: 'Defensive Anchor 方向的取舍是什么？',
+      name: '中锋应该选终结型还是空间型？',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: '进攻端角色有限：得分主要来自二次机会和战术安排。你用进攻触球换来防守回合的决定权。',
+        text: '看你的队伍谁投外线。队友空间足够时终结型兑现率最高；队伍外线拥挤时空间型用投篮换进攻参与度，代价是护框与篮板预算变薄。',
       },
     },
     {
       '@type': 'Question',
-      name: '中锋方向适合哪些模式？',
+      name: '方向里包含确切的属性数值吗？',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: '护框与篮板在 Rec 等 5v5 模式里最稳定，因为它们完全由你自己控制；在 Park 里同样可用，但进攻端需要队友配合。',
+        text: '不包含。方向机制基于官方 MyPLAYER Builder 说明；确切的属性阈值、徽章要求仍在等更多实测数据，每个方向页会标注验证状态。',
       },
     },
   ],
@@ -43,21 +46,24 @@ const faqSchema = {
     <!-- 页头 -->
     <section class="text-center max-w-3xl mx-auto mb-16">
       <p class="section-label mb-4">CENTER · NBA 2K27</p>
-      <h1 class="font-headline text-3xl md:text-5xl text-on-surface mb-6">中锋 2K27 构建方向</h1>
+      <h1 class="font-headline text-3xl md:text-5xl text-on-surface mb-6">Center Build 2K27：中锋构建方向与取舍</h1>
       <p class="text-lg text-on-surface-variant">
-        中锋的价值不靠持球。这页帮你把护框、篮板、终结排出优先级，选出一个方向，并看清它要你放弃什么——然后带着中锋预设直接进规划器。
+        中锋的价值不靠持球。这页帮你把护框、篮板、终结排出优先级，分清终结型和空间型，看清组排和单排下的不同取舍——最后带着中锋预设直接进规划器。
       </p>
       <div class="mt-8">
-        <a href="/?position=center" class="btn-primary inline-flex items-center gap-2 text-base px-8 py-4">
-          用中锋预设开始
+        <a href={plannerHref} class="btn-primary inline-flex items-center gap-2 text-base px-8 py-4">
+          带中锋预设打开规划器
           <span class="material-symbols-outlined text-base">arrow_forward</span>
         </a>
       </div>
     </section>
 
-    <!-- 这个位置要优先什么 -->
+    <!-- 1. 中锋先定的三件事 -->
     <section class="mb-16">
-      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-6">这个位置要优先什么</h2>
+      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-6">中锋先定的三件事：护框、篮板、终结</h2>
+      <p class="text-on-surface-variant leading-relaxed mb-6 max-w-3xl">
+        一个 2K27 center build 在分配任何预算之前，先把这三件事的顺序定下来。顺序定了，方向基本就定了——它们都不依赖球权，在随机队友的阵容里每个回合都能兑现。
+      </p>
       <div class="grid md:grid-cols-3 gap-6">
         <div class="bg-surface-container border border-outline-variant rounded-lg p-6">
           <span class="material-symbols-outlined text-primary text-3xl mb-3 block">shield</span>
@@ -83,101 +89,124 @@ const faqSchema = {
       </div>
     </section>
 
-    <!-- 推荐方向与强项 -->
+    <!-- 2. 终结型与空间型的分界 -->
     <section class="mb-16">
-      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-6">推荐方向与强项</h2>
-      <div class="bg-surface-container border border-outline-variant rounded-lg p-6 md:p-8 card-border">
-        <div class="flex items-start justify-between gap-3 mb-4">
-          <div>
-            <h3 class="font-headline text-xl text-on-surface mb-1">Defensive Anchor</h3>
-            <p class="text-sm text-on-surface-variant font-data-mono">C · 防守锚点</p>
-          </div>
-        </div>
-        <p class="text-on-surface-variant text-sm leading-relaxed mb-6">
-          把中锋的职责推到逻辑终点：油漆区、篮板和比赛里最难的活都归你。适合想在防守端决定比赛、并接受低使用率进攻角色的球员。
-        </p>
-        <p class="font-label-caps text-on-surface mb-2 flex items-center gap-1 text-[10px]">
-          <span class="material-symbols-outlined text-success text-sm">add_circle</span>
-          强项
-        </p>
-        <ul class="space-y-2">
-          <li class="flex items-start gap-2 text-sm text-on-surface-variant">
-            <span class="material-symbols-outlined text-success text-base mt-0.5">check</span>
-            <span>护框与防守篮板——随机队友最常失守的两件事，由你兜底。</span>
-          </li>
-          <li class="flex items-start gap-2 text-sm text-on-surface-variant">
-            <span class="material-symbols-outlined text-success text-base mt-0.5">check</span>
-            <span>价值完全不依赖球权：每个防守回合都在场，无论有没有触球。</span>
-          </li>
-          <li class="flex items-start gap-2 text-sm text-on-surface-variant">
-            <span class="material-symbols-outlined text-success text-base mt-0.5">check</span>
-            <span>在 Rec 这类 5v5 模式里是保证价值最高的方向。</span>
-          </li>
-        </ul>
+      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-6">终结型与空间型的分界</h2>
+      <div class="grid md:grid-cols-2 gap-6 mb-6">
+        <article class="bg-surface-container border border-outline-variant rounded-lg p-6 card-border">
+          <h3 class="font-headline text-xl text-on-surface mb-1">终结型（Finishing / 防守锚点）</h3>
+          <p class="text-sm text-on-surface-variant font-data-mono mb-4">篮下兑现 + 禁区控制</p>
+          <ul class="space-y-2">
+            <li class="flex items-start gap-2 text-sm text-on-surface-variant">
+              <span class="material-symbols-outlined text-success text-base mt-0.5">check</span>
+              <span>预算集中在内线防守、力量、篮板和近框终结——每一项都不需要队友配合。</span>
+            </li>
+            <li class="flex items-start gap-2 text-sm text-on-surface-variant">
+              <span class="material-symbols-outlined text-success text-base mt-0.5">check</span>
+              <span>补篮、挡拆顺下和站位得分，是最稳的 nba 2k27 center 得分来源。</span>
+            </li>
+          </ul>
+        </article>
+        <article class="bg-surface-container border border-outline-variant rounded-lg p-6 card-border">
+          <h3 class="font-headline text-xl text-on-surface mb-1">空间型（Stretch / 空间防守者）</h3>
+          <p class="text-sm text-on-surface-variant font-data-mono mb-4">外线威胁 + 机动换防</p>
+          <ul class="space-y-2">
+            <li class="flex items-start gap-2 text-sm text-on-surface-variant">
+              <span class="material-symbols-outlined text-success text-base mt-0.5">check</span>
+              <span>投篮把对方中锋拉出禁区，为队友的突破腾出整个油漆区。</span>
+            </li>
+            <li class="flex items-start gap-2 text-sm text-on-surface-variant">
+              <span class="material-symbols-outlined text-success text-base mt-0.5">check</span>
+              <span>机动性足以在换防中留在对方外线面前，防守端被点名更少。</span>
+            </li>
+          </ul>
+        </article>
       </div>
-    </section>
-
-    <!-- 取舍 -->
-    <section class="mb-16">
-      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-6">取舍</h2>
       <div class="bg-surface-container border border-outline-variant rounded-lg p-6 md:p-8">
         <p class="font-label-caps text-tertiary mb-2 flex items-center gap-1 text-[10px]">
           <span class="material-symbols-outlined text-tertiary text-sm">remove_circle</span>
-          你要放弃的
+          分界线在哪
         </p>
-        <ul class="space-y-2">
-          <li class="flex items-start gap-2 text-sm text-on-surface-variant">
-            <span class="material-symbols-outlined text-tertiary text-base mt-0.5">warning</span>
-            <span>进攻角色有限：你的得分主要来自二次机会和战术安排，而不是持球创造。</span>
-          </li>
-          <li class="flex items-start gap-2 text-sm text-on-surface-variant">
-            <span class="material-symbols-outlined text-tertiary text-base mt-0.5">warning</span>
-            <span>触球更少。你用进攻端的参与度，换防守端每个回合的决定权。</span>
-          </li>
-          <li class="flex items-start gap-2 text-sm text-on-surface-variant">
-            <span class="material-symbols-outlined text-tertiary text-base mt-0.5">warning</span>
-            <span>如果球队整体投不进，防守能保持比分接近，但不能替你收下比赛。</span>
-          </li>
-        </ul>
-        <p class="text-sm text-on-surface-variant leading-relaxed mt-6">
-          如果这个取舍让你不舒服——你想要更多进攻参与——可以先去规划器把优先级从「防守/篮板」往「终结」挪一格，看看方向怎么变。
+        <p class="text-sm text-on-surface-variant leading-relaxed">
+          分界只有一个问题：<strong class="text-on-surface">你的队伍谁投外线？</strong>队友空间足够时，终结型的兑现率最高——护框、篮板、终结三项全是硬通货。队伍外线拥挤、对方中锋又不护框时，空间型的投篮能换来进攻参与度，但每一分投篮预算都是从护框和篮板里挪出来的。别两头都要：两头都要的中锋通常两头都不够硬。
         </p>
       </div>
     </section>
 
-    <!-- 常见问题 -->
+    <!-- 3. 组排和单排下中锋的差别 -->
+    <section class="mb-16">
+      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-6">组排和单排下中锋的差别</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-6">
+          <p class="font-label-caps text-primary mb-3">组排（Squad / Rec 5v5）</p>
+          <ul class="space-y-2">
+            <li class="flex items-start gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-success text-base mt-0.5">check</span><span>队友会执行战术、会找空位中锋——掩护和顺下真的有人接应。</span></li>
+            <li class="flex items-start gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-success text-base mt-0.5">check</span><span>防守锚点价值最高：随机队友最常失守的护框与防守篮板，由你兜底。</span></li>
+            <li class="flex items-start gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-success text-base mt-0.5">check</span><span>低使用率不是问题——战术会给你创造二次机会和轻松得分。</span></li>
+          </ul>
+        </div>
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-6">
+          <p class="font-label-caps text-tertiary mb-3">单排（Solo Queue）</p>
+          <ul class="space-y-2">
+            <li class="flex items-start gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-warning text-base mt-0.5">warning</span><span>进攻常常变成五个人各打各的——你等不到战术喂球，触球更少。</span></li>
+            <li class="flex items-start gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-warning text-base mt-0.5">warning</span><span>进攻篮板变成你唯一稳定的自主得分来源，篮板权重实际上还要更高。</span></li>
+            <li class="flex items-start gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-warning text-base mt-0.5">warning</span><span>如果忍受不了低触球，空间型的投篮能让你在乱战里参与进攻——但这是取舍，不是升级。</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 一个真实例子 -->
+    <section class="mb-16">
+      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-6">一个真实例子：中锋 + 组排 + 防守/篮板</h2>
+      <div class="bg-surface-container border border-outline-variant rounded-lg p-6 md:p-8 card-border">
+        <p class="font-data-mono text-on-surface-variant mb-4">C · Rec · Defense + Rebounding → Defensive Anchor</p>
+        <p class="text-on-surface-variant text-sm leading-relaxed mb-4">
+          三人固定队、两个外线队友都能投——把输入设成「中锋 + 组排 + 防守/篮板」，规划器会给出 Defensive Anchor（防守锚点）方向。这个选择在这个场景里几乎不需要犹豫：队友的外线威胁已经解决了空间问题，你的每一分内线防守和篮板预算都直接兑换成胜利。
+        </p>
+        <p class="text-on-surface-variant text-sm leading-relaxed mb-4">
+          实际打起来是这样：防守回合你守最后一线，对方的突破到你这为止；投丢的球大多落你手里，一次防守等于两次机会。进攻回合你掩护、顺下、抢前场板——得分不多，但每个都来自硬碰硬的工作。
+        </p>
+        <p class="text-on-surface-variant text-sm leading-relaxed">
+          <strong class="text-on-surface">要接受的：</strong>使用率低、集锦少。如果打了几场你发现自己更想要球，先别重建——去规划器把第二优先级从「篮板」换成「终结」，看方向怎么变，再决定。
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. 带预设打开规划器 -->
+    <section class="bg-surface-container border border-outline-variant rounded-lg p-8 md:p-12 text-center relative overflow-hidden mb-16">
+      <div class="absolute right-0 top-0 opacity-5 pointer-events-none">
+        <span class="material-symbols-outlined text-[250px]">route</span>
+      </div>
+      <div class="relative z-10">
+        <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-3">带预设打开规划器</h2>
+        <p class="text-on-surface-variant mb-8 max-w-xl mx-auto">
+          中锋位置、Rec 模式、防守 + 篮板两个优先级已经替你选好。打开就是结果：规划器直接跑出你的 2k27 center build 方向、强项与取舍——想换组合再改也只要几秒。
+        </p>
+        <a href={plannerHref} class="btn-primary inline-flex items-center gap-2 text-base px-8 py-4">
+          用中锋预设打开规划器
+          <span class="material-symbols-outlined text-base">arrow_forward</span>
+        </a>
+        <p class="font-label-caps text-on-surface-variant mt-6 opacity-70">规划器与全站使用同一套方向推荐逻辑；推荐是方向性的，不是保证。</p>
+      </div>
+    </section>
+
+    <!-- 6. 常见问题 -->
     <section class="mb-16">
       <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-6">常见问题</h2>
       <div class="space-y-4">
         <div class="bg-surface-container border border-outline-variant rounded-lg p-6">
-          <h3 class="font-headline text-lg text-on-surface mb-2">中锋在 2K27 应该优先什么？</h3>
-          <p class="text-sm text-on-surface-variant leading-relaxed">护框和篮板优先，终结其次。前两项完全由你控制、不依赖队友，是随机阵容里最稳定的兑现点。</p>
+          <h3 class="font-headline text-lg text-on-surface mb-2">NBA 2K27 最好的中锋构建是什么？</h3>
+          <p class="text-sm text-on-surface-variant leading-relaxed">没有唯一的 best center build 2K27——取决于你常打的模式和队友。组排里护框/篮板的防守锚点价值最高；单排里需要更多自给自足的终结与机动。用规划器的中锋预设按你的组合跑一次最直接。</p>
         </div>
         <div class="bg-surface-container border border-outline-variant rounded-lg p-6">
-          <h3 class="font-headline text-lg text-on-surface mb-2">Defensive Anchor 适合哪些模式？</h3>
-          <p class="text-sm text-on-surface-variant leading-relaxed">Rec 等 5v5 模式收益最高，因为防守和篮板在每个回合都发生。Park 里同样可用，但进攻端更依赖队友配合。</p>
+          <h3 class="font-headline text-lg text-on-surface mb-2">中锋应该选终结型还是空间型？</h3>
+          <p class="text-sm text-on-surface-variant leading-relaxed">看你的队伍谁投外线。队友空间足够时终结型兑现率最高；队伍外线拥挤时空间型用投篮换进攻参与度，代价是护框与篮板预算变薄。</p>
         </div>
         <div class="bg-surface-container border border-outline-variant rounded-lg p-6">
           <h3 class="font-headline text-lg text-on-surface mb-2">方向里包含确切的属性数值吗？</h3>
           <p class="text-sm text-on-surface-variant leading-relaxed">不包含。方向机制基于官方 MyPLAYER Builder 说明；确切的属性阈值、徽章要求仍在等更多实测数据，每个方向页会标注验证状态。</p>
         </div>
-      </div>
-    </section>
-
-    <!-- 收口到规划器 -->
-    <section class="bg-surface-container border border-outline-variant rounded-lg p-8 md:p-12 text-center relative overflow-hidden">
-      <div class="absolute right-0 top-0 opacity-5 pointer-events-none">
-        <span class="material-symbols-outlined text-[250px]">route</span>
-      </div>
-      <div class="relative z-10">
-        <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-3">带着中锋预设进规划器</h2>
-        <p class="text-on-surface-variant mb-8 max-w-xl mx-auto">
-          位置已为你选中中锋。再选模式和优先级，规划器会给出你的构建方向、强项与取舍。
-        </p>
-        <a href="/?position=center" class="btn-primary inline-flex items-center gap-2 text-base px-8 py-4">
-          用中锋预设开始
-          <span class="material-symbols-outlined text-base">arrow_forward</span>
-        </a>
       </div>
     </section>
   </main>
