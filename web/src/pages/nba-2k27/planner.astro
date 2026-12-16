@@ -224,7 +224,20 @@ const howToSchema = {
   };
 
   function getInitialState(): State {
-    const params = new URLSearchParams(window.location.search);
+    // Preset deep-link parameters (query string takes precedence over hash):
+    //   position=PG|SG|SF|PF|C
+    //   mode=Rec|Park|MyCareer
+    //   priority=<a>&priority=<b>  (or priorities=a,b / priority=a&second=b)
+    // Example: /nba-2k27/planner?position=SG&mode=Rec&priorities=shooting,playmaking
+    //          /nba-2k27/planner#position=SG&mode=rec&priorities=shooting,defense
+    const hash = window.location.hash.replace(/^#/, '');
+    const hashParams = hash.includes('=')
+      ? new URLSearchParams(hash)
+      : new URLSearchParams();
+    const queryParams = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams();
+    hashParams.forEach((value, key) => params.set(key, value));
+    queryParams.forEach((value, key) => params.set(key, value));
 
     const normKey = (v: string) => v.toLowerCase().trim().replace(/[\s_-]+/g, '');
 
@@ -249,11 +262,10 @@ const howToSchema = {
       shooting: 'shooting',
       playmaking: 'playmaking',
       ballhandling: 'ball_handling',
-      defense: 'defence',
+      defense: 'defense', defence: 'defense',
       rebounding: 'rebounding', rebound: 'rebounding',
       finishing: 'finishing',
     };
-    priorityAliases.defence = 'defense';
 
     const position = params.get('position') ?? '';
     const normalizedPosition = positionAliases[normKey(position)] ?? '';
