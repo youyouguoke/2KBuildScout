@@ -356,6 +356,15 @@ const buildContent = buildContentFor(cardSlug) ?? (slug ? buildContentFor(slug) 
       </section>
     )}
 
+    <!-- Contextual planner link (defensive-anchor and shot-creating-guard only) -->
+    {(cardSlug === 'defensive-anchor' || cardSlug === 'shot-creating-guard') && (
+      <section class="mb-12 max-w-3xl">
+        <p class="text-sm text-on-surface-variant leading-relaxed">
+          当你准备好把这些取舍落到具体属性上时，用 <a href="/nba-2k27/planner" class="text-primary hover:underline">Build Planner</a> 按你的位置、模式和优先级验证这个方向。
+        </p>
+      </section>
+    )}
+
     <!-- Trade-offs -->
     <section class="mb-12">
       <h2 class="font-headline text-xl md:text-2xl text-on-surface mb-5">Trade-offs</h2>
