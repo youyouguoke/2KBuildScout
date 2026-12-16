@@ -283,32 +283,93 @@ export const decisionGuides: DecisionGuide[] = [
       'Guard or wing in NBA 2K27? Compare ball dominance, defensive assignments, and resource shape across the four build directions.',
     h1: 'NBA 2K27 Guard vs Wing',
     intro:
-      'The guard-versus-wing decision is really three decisions stacked together: who controls the ball, who you guard, and how thinly your build budget spreads. Answer those and the direction picks itself.',
+      'This is the guard vs wing 2k27 decision, narrowed to one axis: how much of your value should depend on having the ball in your hands. We do not re-rank all four build directions here — the shared four-question walkthrough lives on the which-build-direction-fits-you guide. This page covers only what changes between the guard side and the wing side, and ends with a planner preset you can open directly.',
     sections: [
       {
-        heading: 'Decision 1 — Who runs the offense?',
+        heading: '一句话判断：先看你有没有球权',
         paragraphs: [
-          'Guards (Point Guard, Shooting Guard) are natural candidates to bring the ball up and initiate. If you want that job, your direction lives on the guard side: Scoring Playmaker if you also want to score, Shot-Creating Guard if your own shot is the whole point.',
-          'Wings do not need the ball to matter. A Small Forward direction like Two-Way Wing contributes through spacing, cutting, and defense — value that exists even when the guard dominates touches.',
+          'One question settles most of the 2k27 guard or wing decision: do you reliably have the ball when it matters? If the answer is yes — you bring it up, run the pick-and-roll, close possessions — the guard side pays you back. If the answer is no, or you play mostly with random teammates, the wing side keeps your value alive without touches.',
+          'Everything below unpacks that single judgement. For the broader four-question decision across all directions, see the which-build-direction-fits-you guide — this page does not repeat it.',
         ],
       },
       {
-        heading: 'Decision 2 — What do you want to defend?',
+        heading: '后卫多出的：持球发起、挡拆、节奏',
         bullets: [
           {
-            label: 'Point of attack (guards)',
-            body: 'You take the ball handler full court. Demanding, visible, and punishing if your defensive investment is light — which is exactly where offense-first guard directions pay a cost.',
+            label: '持球发起 (on-ball initiation)',
+            body: 'Guard directions like Scoring Playmaker and Shot-Creating Guard put the offense through you. You decide pace, you decide matchups, and your handle keeps working even when the set breaks down.',
           },
           {
-            label: 'Switch everything (wings)',
-            body: 'You slide across two or three positions depending on the action. The Two-Way Wing is built for this: enough defense and physicals to switch, enough shooting to stay on the floor.',
+            label: '挡拆 (pick-and-roll)',
+            body: 'Coming off a screen with a live dribble is the highest-leverage action in Rec and Park. It needs ball handling and playmaking together — budget that wing directions do not concentrate.',
+          },
+          {
+            label: '节奏 (pace control)',
+            body: 'A guard dictates when the game speeds up and slows down. Wings receive pace; guards create it. If controlling tempo sounds like fun rather than pressure, the guard vs wing answer is probably guard.',
           },
         ],
       },
       {
-        heading: 'Decision 3 — How do you want your budget to feel?',
+        heading: '侧翼多出的：体型、换防、无球终结',
+        bullets: [
+          {
+            label: '体型 (size)',
+            body: 'Wing builds carry more height and physicality. That shows up as contest resistance, finishing through contact, and matchups you simply do not lose because of measurements.',
+          },
+          {
+            label: '换防 (switching)',
+            body: 'A wing can slide across two or three positions without the scheme collapsing. Two-Way Wing is built exactly for this: enough defense and physicals to switch, enough shooting to stay on the floor.',
+          },
+          {
+            label: '无球终结 (off-ball finishing)',
+            body: 'Catch-and-shoot, cutting, putbacks — value that exists with zero touches designed for you. In random lineups this is the most teammate-proof currency there is.',
+          },
+        ],
+      },
+      {
+        heading: '两边各自放弃什么（并排）',
+        bullets: [
+          {
+            label: '后卫放弃的',
+            body: 'Defense and size. Concentrating the budget into creation leaves the point-of-attack assignments thin, and light defense gets exposed possession after possession in 5-on-5.',
+          },
+          {
+            label: '侧翼放弃的',
+            body: 'Offense runs through someone else. No designed isolation, fewer shot-creation touches, and a stat line that rewards team play over highlight play.',
+          },
+        ],
+      },
+      {
+        heading: '单排与组排：同一优先级怎么选',
         paragraphs: [
-          'NBA 2K27’s six-discipline system means every build is a budget. Guard directions concentrate that budget into creation attributes — offense feels elite, defense feels thin. Wing directions spread it — nothing feels elite, everything feels adequate. Neither is wrong; they are different answers to the same constraint.',
+          'The guard vs wing answer shifts with your queue. In solo Rec, coordination-dependent value drops and teammate-proof value rises — that tilts the same priorities toward the wing side, because switching defense and off-ball finishing survive strangers. In squad Rec or Pro-Am, a guard who initiates pick-and-roll multiplies teammates who actually space, screen, and finish — so the identical priorities can justify the guard side.',
+          'The priority list does not change between the two settings; only its weighting does. For the solo-specific weighting in detail, the solo Rec guide covers it.',
+        ],
+      },
+      {
+        heading: '一个真实例子：同一组输入，两个方向的结果',
+        paragraphs: [
+          'Take one player: priorities of shooting plus playmaking, Rec as the main mode. Run it through a guard lens and the planner lands near Scoring Playmaker — you initiate, score off the ball screen, and accept thinner defense as the price. Run the same two priorities through a wing lens (Small Forward) and you land near Two-Way Wing territory — the shooting translates identically, the playmaking becomes secondary creation, and the saved budget goes into defense and physicals.',
+          'Same inputs, two honest directions. Which one is right depends entirely on the first section: whether you will actually have the ball. Open the preset below and flip the position to see both results yourself.',
+        ],
+      },
+      {
+        heading: '带预设打开规划器',
+        paragraphs: [
+          'The button below opens the build planner with this guide’s preset already loaded — guard side, Rec, shooting plus playmaking — so the recommendation shows immediately. Change the position to SF to compare the wing result, or adjust any of the three inputs. The preset is a starting point for the guard vs wing comparison, not a locked answer.',
+        ],
+      },
+      {
+        heading: '常见问题',
+        bullets: [
+          {
+            label: 'Is guard or wing better in NBA 2K27?',
+            body: 'Neither universally. Guards concentrate budget into creation and pay with defense; wings spread the budget and fit every lineup but rarely reach elite in one attribute.',
+          },
+          {
+            label: 'Where do the four-question rankings live?',
+            body: 'On the which-build-direction-fits-you guide. This page only covers the guard-vs-wing axis and links there for everything shared.',
+          },
         ],
       },
     ],
