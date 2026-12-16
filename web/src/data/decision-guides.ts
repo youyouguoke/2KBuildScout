@@ -494,7 +494,7 @@ export const decisionGuides: DecisionGuide[] = [
           'If yes, the Scoring Playmaker\'s thinner defense budget is workable. If no, think carefully before carrying dual offensive responsibility.',
       },
     ],
-    plannerPreset: { position: 'PG', mode: 'Rec', priorities: 'Shooting+Playmaking' },
+    plannerPreset: { position: '', mode: '', priorities: '' },
     faq: [
       {
         q: 'Is Scoring Playmaker better than Shot-Creating Guard?',
