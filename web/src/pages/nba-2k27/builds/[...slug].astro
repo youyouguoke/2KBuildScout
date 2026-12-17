@@ -207,6 +207,13 @@ const DIRECTION_GUIDES: Record<string, { intro: string; sections: { heading: str
 
 const directionGuide = DIRECTION_GUIDES[cardSlug];
 const buildContent = buildContentFor(cardSlug) ?? (slug ? buildContentFor(slug) : undefined);
+
+// Builds whose content module carries the full per-build narrative (six-section
+// layout) render that content as the page body instead of the shared
+// What We Know / What We Infer / Trade-offs skeleton. All other builds keep
+// the existing rendering.
+const SECTION_LAYOUT_SLUGS = new Set(['scoring-playmaker']);
+const usesSectionLayout = Boolean(buildContent) && SECTION_LAYOUT_SLUGS.has(buildContent!.slug);
 ---
 
 <Layout title={title} description={description}>
@@ -241,9 +248,56 @@ const buildContent = buildContentFor(cardSlug) ?? (slug ? buildContentFor(slug) 
         </div>
       </div>
       <p class="text-lg text-on-surface-variant leading-relaxed max-w-3xl">{card.who_is_it_for}</p>
+      {usesSectionLayout && (
+        <a href={plannerHref} class="btn-primary inline-flex items-center gap-2 text-sm px-6 py-3 mt-6">
+          Open in Build Planner
+          <span class="material-symbols-outlined text-base">arrow_forward</span>
+        </a>
+      )}
     </section>
 
+    <!-- Per-build section layout (content order, replaces the shared skeleton) -->
+    {usesSectionLayout && buildContent && (
+      <section class="mb-12">
+        <p class="text-sm text-on-surface-variant leading-relaxed mb-6 max-w-3xl">{buildContent.intro}</p>
+        <div class="flex flex-col gap-6">
+          {buildContent.sections.map((sec) => (
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-5 md:p-6">
+              <h2 class="font-headline text-lg md:text-xl text-on-surface mb-3">{sec.heading}</h2>
+              {sec.paragraphs && (
+                <div class="space-y-3 mb-3">
+                  {sec.paragraphs.map((p) => (
+                    <p class="text-sm text-on-surface-variant leading-relaxed">{p}</p>
+                  ))}
+                </div>
+              )}
+              {sec.bullets && (
+                <ul class="space-y-2">
+                  {sec.bullets.map((b) => (
+                    <li class="flex items-start gap-2 text-sm text-on-surface-variant">
+                      <span class="material-symbols-outlined text-primary text-base mt-0.5">chevron_right</span>
+                      <span><span class="text-on-surface font-medium">{b.label}:</span> {b.body}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {sec.cta && (
+                <div class="mt-4 border-t border-outline-variant pt-4">
+                  <a href={sec.cta.href} class="btn-primary inline-flex items-center gap-2 text-sm px-6 py-3">
+                    {sec.cta.label}
+                    <span class="material-symbols-outlined text-base">arrow_forward</span>
+                  </a>
+                  <p class="text-xs text-on-surface-variant mt-2">{sec.cta.note}</p>
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
     <!-- ① WHAT WE KNOW — verified facts -->
+    {!usesSectionLayout && (
     <section class="mb-12">
       <div class="flex items-center gap-2 mb-5">
         <span class="material-symbols-outlined text-primary">verified</span>
@@ -275,9 +329,10 @@ const buildContent = buildContentFor(cardSlug) ?? (slug ? buildContentFor(slug) 
         </ul>
       )}
     </section>
+    )}
 
     <!-- ② WHAT WE INFER — 2KBuildScout interpretations -->
-    {insights.length > 0 && (
+    {!usesSectionLayout && insights.length > 0 && (
       <section class="mb-12">
         <div class="flex items-center gap-2 mb-2">
           <span class="material-symbols-outlined text-tertiary">psychology</span>
@@ -316,7 +371,7 @@ const buildContent = buildContentFor(cardSlug) ?? (slug ? buildContentFor(slug) 
     )}
 
     <!-- Per-slug expansion content (web/src/data/build-content/*.ts) -->
-    {buildContent && (
+    {buildContent && !usesSectionLayout && (
       <section class="mb-12">
         <h2 class="font-headline text-xl md:text-2xl text-on-surface mb-3">Deep Dive: {card.direction}</h2>
         <p class="text-sm text-on-surface-variant leading-relaxed mb-6 max-w-3xl">{buildContent.intro}</p>
@@ -365,6 +420,7 @@ const buildContent = buildContentFor(cardSlug) ?? (slug ? buildContentFor(slug) 
       </section>
     )}
 
+    {!usesSectionLayout && (
     <!-- Trade-offs -->
     <section class="mb-12">
       <h2 class="font-headline text-xl md:text-2xl text-on-surface mb-5">Trade-offs</h2>
@@ -399,6 +455,7 @@ const buildContent = buildContentFor(cardSlug) ?? (slug ? buildContentFor(slug) 
         </div>
       </div>
     </section>
+    )}
 
     <!-- ③ WHAT IS STILL UNCERTAIN -->
     <section class="mb-12">
