@@ -324,7 +324,7 @@ export const decisionGuides: DecisionGuide[] = [
         heading: '单排与组排：同一优先级怎么选',
         paragraphs: [
           'The guard vs wing answer shifts with your queue. In solo Rec, coordination-dependent value drops and teammate-proof value rises — that tilts the same priorities toward the wing side, because switching defense and off-ball finishing survive strangers. In squad Rec or Pro-Am, a guard who initiates pick-and-roll multiplies teammates who actually space, screen, and finish — so the identical priorities can justify the guard side.',
-          'The priority list does not change between the two settings; only its weighting does. For the solo-specific weighting in detail, the solo Rec guide covers it.',
+          'The priority list does not change between the two settings; only its weighting does. For the solo-specific weighting in detail, see the <a href="/nba-2k27/decision/best-build-direction-for-solo-rec" class="text-primary underline">best build direction for solo rec</a> guide.',
         ],
       },
       {
@@ -584,7 +584,7 @@ export const decisionGuides: DecisionGuide[] = [
       {
         heading: 'Question 4 — What mode do you actually play?',
         paragraphs: [
-          'Rec rewards translation and team fit; Park rewards self-creation. A direction that is wrong for your main mode will feel wrong no matter how good it looks on paper. Our guides on the best Rec directions break this down in detail.',
+          'Rec rewards translation and team fit; Park rewards self-creation. A direction that is wrong for your main mode will feel wrong no matter how good it looks on paper. Our guides on the best Rec directions break this down in detail, starting with the <a href="/nba-2k27/decision/best-build-direction-for-solo-rec" class="text-primary underline">best build direction for solo rec</a>.',
         ],
       },
     ],
