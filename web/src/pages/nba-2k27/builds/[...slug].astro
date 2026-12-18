@@ -212,7 +212,7 @@ const buildContent = buildContentFor(cardSlug) ?? (slug ? buildContentFor(slug) 
 // layout) render that content as the page body instead of the shared
 // What We Know / What We Infer / Trade-offs skeleton. All other builds keep
 // the existing rendering.
-const SECTION_LAYOUT_SLUGS = new Set(['scoring-playmaker']);
+const SECTION_LAYOUT_SLUGS = new Set(['scoring-playmaker', 'defensive-anchor']);
 const usesSectionLayout = Boolean(buildContent) && SECTION_LAYOUT_SLUGS.has(buildContent!.slug);
 ---
 
