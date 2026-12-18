@@ -299,7 +299,7 @@ export const decisionGuides: DecisionGuide[] = [
           },
           {
             label: '换防 (switching)',
-            body: 'A wing can slide across two or three positions without the scheme collapsing. Two-Way Wing is built exactly for this: enough defense and physicals to switch, enough shooting to stay on the floor.',
+            body: 'A wing can slide across two or three positions without the scheme collapsing. <a href="/nba-2k27/builds/two-way-wing" class="text-primary underline">Two-Way Wing</a> is built exactly for this: enough defense and physicals to switch, enough shooting to stay on the floor.',
           },
           {
             label: '无球终结 (off-ball finishing)',
@@ -578,7 +578,7 @@ export const decisionGuides: DecisionGuide[] = [
       {
         heading: 'Question 3 — Which trade-off can you actually live with?',
         paragraphs: [
-          'Every direction has one. Two-Way Wing: nothing elite. Defensive Anchor: limited offense. Scoring Playmaker: thin defense. Shot-Creating Guard: a narrow, ball-dependent role. The right direction is the one whose trade-off annoys you least — because you will live with it for the whole year.',
+          'Every direction has one. <a href="/nba-2k27/builds/two-way-wing" class="text-primary underline">Two-Way Wing</a>: nothing elite. Defensive Anchor: limited offense. Scoring Playmaker: thin defense. Shot-Creating Guard: a narrow, ball-dependent role. The right direction is the one whose trade-off annoys you least — because you will live with it for the whole year.',
         ],
       },
       {
