@@ -18,56 +18,61 @@ export interface BuildContent {
 export const content: BuildContent = {
   slug: 'paint-anchor',
   intro:
-    'This expansion covers only what is unique to the paint anchor direction in NBA 2K27 — the interior defender who owns the restricted area, ends pick-and-rolls and turns misses into extra possessions. Everything else on this page (verified facts, evidence, uncertainty) applies to all directions.',
+    '本节只讲 Defensive Anchor（防守锚点）这一个方向独有的取舍与用法：一句话答案、核心预算、真实代价、模式适配，以及如何带预设进 Planner 验证。页面下方的官方机制、证据与置信度数据对所有方向通用。',
   sections: [
     {
-      heading: 'What the paint anchor gives up on the perimeter',
+      heading: '答案先行：defensive anchor build 2k27 适合谁',
       paragraphs: [
-        'A 2k27 paint anchor is not a slightly slower two-way big — it is a specialist built around the restricted area. The two-way wing and the stretch defender spread their budget so they can survive a switch onto the perimeter; the anchor concentrates its budget so that nothing easy happens at the rim, every single possession.',
-        'The honest cost is this: when the opponent plays five-out offense, you will be asked to guard space, and this build is not designed to win that fight. You give up on-ball perimeter defense, closeout speed and switchability in exchange for being the last line of defense your team never has to help. If your games are decided in the paint, this is the direction for you.',
+        '一句话答案：如果你的比赛在 Rec 里由禁区决定胜负，defensive anchor build 2k27 是四个方向中最不依赖队友的选择——盖帽、垂直干扰和防守篮板是每晚由你自己兑现的价值，不需要任何人配合。它适合把 Defense 和 Rebounding 排在前两位优先级的中锋玩家。',
+        '一句话讲清反面：如果你想要持球、投射或自己创造进攻，这不是你的方向——去看 two-way wing 或得分型后卫。硬把进攻预算塞进防守锚点，只会得到一个既护不住框也投不进球的大个子。',
       ],
     },
     {
-      heading: 'Attributes the anchor must keep',
+      heading: '护住什么：防守锚点的核心预算',
       bullets: [
-        { label: 'Interior defense', body: 'The core of a paint anchor build 2k27. Blocks, vertical contests and the contests that force kick-outs all flow from this attribute — everything else in the build exists to keep it honest.' },
-        { label: 'Rebounding', body: 'Ending a possession is the anchor\'s second job. Defensive rebounds cancel second chances; offensive rebounds create them. Do not shave this to buy offense.' },
-        { label: 'Strength and enough finishing', body: 'You will absorb contact in the post and finish put-backs through it. You do not need a deep bag — you need the strength to hold position and the finishing to cash the looks the offense creates for you.' },
+        { label: '护框（Interior Defense）', body: 'defensive anchor build 2k27 的立身之本：垂直干扰、封盖和迫使对手分球的干扰全部来自这里，其余预算都是为它服务的。' },
+        { label: '篮板（Rebounding）', body: '抢下一个防守篮板等于直接没收对手一整次进攻，进攻篮板则白送二次机会。这是锚点把防守转化为球权的唯一通道，别为了买投篮砍这里。' },
+        { label: '力量与终结（Strength & Finishing）', body: '你要在对抗中卡住位置、顶着碰撞完成补篮和补扣。不需要运球包，只需要站得住的力量，以及把队友创造的空位放进筐的终结。' },
       ],
     },
     {
-      heading: 'Badges: rim protection vs finishing',
-      paragraphs: [
-        'Take the rim protection group first: shot-blocking and contest badges, and the badges that keep your contests vertical instead of foul-prone. Those are the badges your role lives on every possession — a contest that does not end in free throws is worth more than any dunk package.',
-        'Spend the remainder on finishing badges that reward catches near the rim: put-backs, contact finishes and standing dunks. Skip the ball-handling, shot-creation and deep shooting badges — they are the first things to cut when the budget tightens, and the best paint anchor build 2k27 does not miss them.',
+      heading: '换掉什么：这笔预算的真实代价',
+      bullets: [
+        { label: '外线机动性', body: '五外阵容会持续把你拖到三分线，closeout 速度和换防后卫的能力是第一个被牺牲的——这是结构性取舍，不是操作问题。' },
+        { label: '进攻参与度', body: '没有持球、没有自创出手徽章、没有战术终结权。你的得分来自补篮和吃饼，触球次数是四个方向里最少的，要接受这一点再选它。' },
+        { label: '对位容错', body: '被拉出禁区后，你既追不上后卫，也无法用投篮回应对手。选防守锚点等于接受“比分在禁区内解决”的比赛方式。' },
       ],
     },
     {
-      heading: 'When a stretch defender is the better pick',
+      heading: '哪种模式：Rec、Park 还是 MyCareer',
       paragraphs: [
-        'If your league or queue lives behind the three-point line — constant five-out spacing, bigs who only shoot — a pure anchor becomes a liability who gets dragged to the perimeter. A stretch defender keeps enough interior presence to protect the paint while carrying the mobility and closeout tools to survive out there.',
-        'Be honest with yourself about the lineup you actually face. The anchor wins games where the ball goes inside; the stretch defender wins games where it never does. If you keep wishing you could switch onto guards, the anchor is the wrong specialist and the more mobile direction fits better.',
+        'Rec / 5v5 是防守锚点的主场：回合数多、禁区攻防频繁，护框和篮板的价值每个回合都在结算。solo Rec 里尤其保值——没人替你补防，而你自己就是最后一道防线。',
+        'Park / 3v3 是逆风局：小场地靠换防和外线决定胜负，纯锚点会被无限针对；想主打 Park 应考虑 two-way wing 这类可换防方向。MyCareer 里它最舒服，体系会把你的护框和卡位稳定转化成上场时间与评分。',
       ],
     },
     {
-      heading: 'Load the anchor preset in the planner',
+      heading: '进 Planner 定方向：带预设直接验证',
       paragraphs: [
-        'The fastest way to apply this page is to open the site\'s own build planner with the anchor preset already loaded: Center position, Rec mode, defense and rebounding as priorities. The planner will rank the directions for that exact combination and show the anchor\'s attribute and badge trade-offs next to the alternatives, so you can confirm the direction before spending the budget.',
+        '读完成本与收益，最快的验证方式是带预设打开站内 Build Planner：位置 C、模式 Rec、优先级 Defense + Rebounding。工具会用与全站同一套推荐逻辑为这组输入排序方向，并把防守锚点与备选方向的取舍并排展示。如果返回结果不是本方向，说明你的真实优先级并不在禁区——那也是一次有价值的验证。',
       ],
       cta: {
         href: '/nba-2k27/planner?position=C&mode=Rec&priorities=Defense%2BRebounding',
-        label: 'Open the anchor preset in the planner',
-        note: 'The planner runs the same recommendation logic used across the site; recommendations are directional, not guarantees.',
+        label: '带预设打开 Planner 验证方向',
+        note: '结果为方向性参考，不构成保证；工具免费使用。',
       },
     },
     {
-      heading: 'Mistakes that turn an anchor into a slow wing',
+      heading: '相关方向与决策：下一步读什么',
       bullets: [
-        { label: 'Trading interior defense for shooting', body: 'The moment you shave the rim protection core to buy a jump shot, you are no longer an anchor — you are a big who cannot protect the rim or create off the dribble. The defense budget is the build.' },
-        { label: 'Skipping strength and physicals', body: 'A light anchor gets backed down and boxed out, which erases the whole reason the build exists. Hold your position before you chase anything else.' },
-        { label: 'Chasing blocks instead of contests', body: 'Leaping for every shot inflates your highlight reel and sends you to the bench with fouls. The anchor\'s job is to make shots hard; blocks are a bonus, not the plan.' },
-        { label: 'Building for perimeter offense anyway', body: 'If you keep sneaking handle and shot-creation badges into the build, what you actually want is a stretch defender or two-way wing. Build that instead and be honest about the trade-off.' },
+        { label: '拿不准防守还是投篮优先', body: '看 shooting vs defense 决策指南——这是防守锚点与保留投射的侧翼方向之间最核心的分界。' },
+        { label: '想要禁区存在感但保留机动', body: '看 Two-Way Wing 方向页：把护框降一档，换回外线换防和接球投篮能力。' },
+        { label: '纠结 solo Rec 该建什么', body: '看 best build direction for solo Rec 指南，里面有防守锚点与队友保险型方向的完整对比。' },
       ],
+      cta: {
+        href: '/nba-2k27/decision/shooting-vs-defense',
+        label: '读 shooting vs defense 决策指南',
+        note: '所有决策指南与本页共享同一套证据与置信度标注。',
+      },
     },
   ],
 };
