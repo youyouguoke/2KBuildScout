@@ -61,14 +61,14 @@ const plannerHref = guide.plannerPreset.position
         <section>
           <h2 class="font-headline text-xl md:text-2xl text-on-surface mb-4">{section.heading}</h2>
           {section.paragraphs?.map((p) => (
-            <p class="text-on-surface-variant leading-relaxed mb-3">{p}</p>
+            <p class="text-on-surface-variant leading-relaxed mb-3" set:html={p} />
           ))}
           {section.bullets && (
             <ul class="space-y-3 mt-2">
               {section.bullets.map((b) => (
                 <li class="bg-surface-container border border-outline-variant rounded-lg p-4">
                   <p class="font-data-mono text-sm text-on-surface mb-1">{b.label}</p>
-                  <p class="text-sm text-on-surface-variant leading-relaxed">{b.body}</p>
+                  <p class="text-sm text-on-surface-variant leading-relaxed" set:html={b.body} />
                 </li>
               ))}
             </ul>
