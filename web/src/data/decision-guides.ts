@@ -31,6 +31,8 @@ export interface DecisionGuide {
   plannerPreset: { position: string; mode: string; priorities: string };
   faq: DecisionGuideFaq[];
   relatedGuides: string[];
+  /** When true, the shared tail template blocks are replaced by a link to the four-question hub guide. */
+  useTailHubLink?: boolean;
 }
 
 export const OFFICIAL_BUILDER_NOTE =
@@ -392,6 +394,7 @@ export const decisionGuides: DecisionGuide[] = [
         a: 'Scoring Playmaker carries creation and scoring together — it is a dual-responsibility guard. Shot-Creating Guard is focused purely on generating its own shot and is best suited to Park and isolation settings.',
       },
     ],
+    useTailHubLink: true,
     relatedGuides: ['scoring-vs-playmaking', 'shooting-vs-defense', 'best-build-direction-for-rec'],
   },
 
