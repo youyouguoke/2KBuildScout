@@ -77,7 +77,16 @@ const plannerHref = guide.plannerPreset.position
       ))}
     </div>
 
-    <!-- Directions involved -->
+    {guide.useTailHubLink ? (
+      <section class="max-w-3xl mb-16">
+        <p class="text-on-surface-variant leading-relaxed">
+          If the guard-vs-wing axis still leaves you split, the shared four-question walkthrough lives on the <a href="/nba-2k27/decision/which-build-direction-fits-you" class="text-primary hover:underline">Which NBA 2K27 Build Direction Fits You?</a> hub page — this page does not repeat it.
+        </p>
+        <p class="text-on-surface-variant leading-relaxed mt-3">
+          Ready to act instead? Open the <a href={plannerHref} class="text-primary hover:underline">build planner with this page's preset</a>.
+        </p>
+      </section>
+    ) : (
     <section class="mb-16">
       <h2 class="font-headline text-xl md:text-2xl text-on-surface mb-6">The directions involved</h2>
       <div class="grid md:grid-cols-2 gap-4">
@@ -95,9 +104,10 @@ const plannerHref = guide.plannerPreset.position
         ))}
       </div>
     </section>
+    )}
 
     <!-- Decision points -->
-    {guide.decisionPoints.length > 0 && (
+    {!guide.useTailHubLink && guide.decisionPoints.length > 0 && (
       <section class="mb-16">
         <h2 class="font-headline text-xl md:text-2xl text-on-surface mb-6">How to decide</h2>
         <div class="flex flex-col gap-4">
@@ -121,6 +131,7 @@ const plannerHref = guide.plannerPreset.position
     )}
 
     <!-- Planner CTA -->
+    {!guide.useTailHubLink && (
     <section class="bg-surface-container border border-outline-variant rounded-lg p-8 md:p-12 text-center relative overflow-hidden mb-16">
       <div class="absolute right-0 top-0 opacity-5 pointer-events-none">
         <span class="material-symbols-outlined text-[250px]">route</span>
@@ -136,6 +147,7 @@ const plannerHref = guide.plannerPreset.position
         </a>
       </div>
     </section>
+    )}
 
     <!-- Method note -->
     <section class="max-w-3xl mb-16">
@@ -149,7 +161,7 @@ const plannerHref = guide.plannerPreset.position
     </section>
 
     <!-- Related guides -->
-    {guide.relatedGuides.length > 0 && (
+    {!guide.useTailHubLink && guide.relatedGuides.length > 0 && (
       <section>
         <h2 class="font-headline text-xl text-on-surface mb-6">Related decision guides</h2>
         <div class="grid md:grid-cols-3 gap-4">
