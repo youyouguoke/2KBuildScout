@@ -3,7 +3,10 @@ import Layout from '../../layouts/Layout.astro';
 
 const title = 'Point Guard Build 2K27 — Directions, Strengths & Trade-offs | 2KBuildScout';
 const description =
-  'Choosing a point guard build in NBA 2K27? Compare the Scoring Playmaker and Shot-Creating Guard directions by strengths and trade-offs, then start the build planner with a point guard preset.';
+  'Point guard build 2K27 guide: what to prioritize first, how to split the playmaking vs shooting budget, Scoring Playmaker vs Shot-Creating Guard side by side, solo queue vs squad trade-offs, and a point guard preset that opens the build planner directly.';
+
+const plannerHref =
+  '/nba-2k27/planner?position=PG&mode=Rec&priority=playmaking%2Cshooting';
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -14,7 +17,7 @@ const faqSchema = {
       name: 'What is the best point guard build in NBA 2K27?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'There is no single best — it depends on whether you want to create for others or score for yourself. Scoring Playmaker covers both at the cost of a complex budget and lighter defense; Shot-Creating Guard maximizes self-created offense in a narrower, ball-dependent role.',
+        text: 'There is no single best point guard build 2K27 — it depends on whether you want to create for others or score for yourself. Scoring Playmaker covers both at the cost of a complex budget and lighter defense; Shot-Creating Guard maximizes self-created offense in a narrower, ball-dependent role. Run the planner with the point guard preset to see which direction matches your mode and priorities.',
       },
     },
     {
@@ -30,7 +33,15 @@ const faqSchema = {
       name: 'Can a point guard build keep its defense honest?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Guard directions concentrate the build budget into creation attributes, so defense is usually where the trade-off lands. If guarding the opposing handler matters to you, weigh that before choosing a scoring-heavy direction.',
+        text: 'Guard directions concentrate the build budget into creation attributes, so defense is usually where the trade-off lands. If guarding the opposing handler matters to you, weigh that before choosing a scoring-heavy direction — the planner shows the trade-offs for each combination.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How do I use the planner for a point guard build?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Open the planner with the point guard preset — position, mode, and priorities are pre-selected — and it outputs your build direction with strengths and trade-offs directly. Change the inputs to compare directions in seconds.',
       },
     },
   ],
@@ -43,80 +54,131 @@ const faqSchema = {
     <!-- Hero -->
     <section class="text-center max-w-3xl mx-auto mb-16">
       <p class="font-label-caps text-primary mb-4">NBA 2K27 · Point Guard</p>
-      <h1 class="font-headline text-3xl md:text-5xl text-on-surface mb-6">控卫 2K27 构建方向</h1>
+      <h1 class="font-headline text-3xl md:text-5xl text-on-surface mb-6">Point Guard Build 2K27: Directions, Strengths & Trade-offs</h1>
       <p class="text-lg text-on-surface-variant">
-        Point guard build 2K27: 控卫是全队进攻的起点，也是构建预算最紧张的位置。这一页帮你理清控卫要优先什么、两个方向各自强在哪、要放弃什么，然后带着预设直接进规划器。
+        The point guard starts every possession and pays the tightest build budget on the floor. This page helps you decide what to prioritize first, how to split the budget, and which direction fits — then open the planner with the point guard preset already loaded.
       </p>
+      <div class="mt-8">
+        <a href={plannerHref} class="btn-primary inline-flex items-center gap-2 text-base px-8 py-4">
+          Open the planner with the point guard preset
+          <span class="material-symbols-outlined text-base">arrow_forward</span>
+        </a>
+      </div>
     </section>
 
-    <!-- Priorities -->
+    <!-- 1. What to prioritize first -->
     <section class="mb-16">
-      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-6">这个位置要优先什么</h2>
+      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-6">Point guard build 2K27: what to prioritize first</h2>
+      <p class="text-on-surface-variant leading-relaxed mb-6 max-w-3xl">
+        Before you spend a single attribute point, decide the order of these three things. A good pg build 2k27 is not the one with the biggest numbers — it is the one whose priorities match how you actually play every possession.
+      </p>
       <div class="grid md:grid-cols-3 gap-6">
         <div class="bg-surface-container border border-outline-variant rounded-lg p-6 card-border">
           <span class="material-symbols-outlined text-primary text-3xl mb-3 block">hub</span>
-          <h3 class="font-headline text-lg text-on-surface mb-2">组织（Playmaking）</h3>
+          <h3 class="font-headline text-lg text-on-surface mb-2">Playmaking</h3>
           <p class="text-sm text-on-surface-variant leading-relaxed">
-            如果你的直觉是读整个半场——谁空位、包夹什么时候来、弱侧在哪里——你是组织优先的控卫。NBA 2K27 的 Playmaking 学科和 Badge Loadouts 让你在开球前把徽章重心偏向传导。
+            If your instinct is to read the whole floor — who is open, when the double comes, where the weak side is — you are a playmaking-first guard. Playmaking turns five players into one offense.
           </p>
         </div>
         <div class="bg-surface-container border border-outline-variant rounded-lg p-6 card-border">
-          <span class="material-symbols-outlined text-primary text-3xl mb-3 block">target</span>
-          <h3 class="font-headline text-lg text-on-surface mb-2">投射（Shooting）</h3>
+          <span class="material-symbols-outlined text-primary text-3xl mb-3 block">target</nspan>
+          <h3 class="font-headline text-lg text-on-surface mb-2">Shooting</h3>
           <p class="text-sm text-on-surface-variant leading-relaxed">
-            哪怕组织优先，投篮也要保持诚实：被防守无视的控卫会让所有人的组织变得更难。投射是控卫预算里最不能省的一项。
+            Even a pass-first guard must shoot honestly: a defender who ignores you makes everyone's playmaking harder. Shooting is the one line in the point guard budget you should not cut.
           </p>
         </div>
         <div class="bg-surface-container border border-outline-variant rounded-lg p-6 card-border">
           <span class="material-symbols-outlined text-primary text-3xl mb-3 block">speed</span>
-          <h3 class="font-headline text-lg text-on-surface mb-2">节奏（Tempo）</h3>
+          <h3 class="font-headline text-lg text-on-surface mb-2">Tempo</h3>
           <p class="text-sm text-on-surface-variant leading-relaxed">
-            控卫决定每一回合的节奏：自己终结，还是为别人创造机会。这个习惯性选择，基本决定了你该走哪个方向。
+            You set the pace of every possession: finish it yourself or create for someone else. That habit, more than any attribute, decides which direction you should build toward.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Directions -->
+    <!-- 2. Playmaking vs shooting: how to split the budget -->
     <section class="mb-16">
-      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-6">推荐方向与强项</h2>
+      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-6">Playmaking vs shooting: how to split the budget</h2>
+      <div class="bg-surface-container border border-outline-variant rounded-lg p-6 md:p-8 max-w-3xl">
+        <p class="text-on-surface-variant leading-relaxed mb-4">
+          The classic mistake in a 2k27 point guard build is splitting the budget evenly. Even splits usually land just below the thresholds that make both skills feel good, and a point guard who is mediocre at everything becomes a liability on both ends.
+        </p>
+        <p class="text-on-surface-variant leading-relaxed mb-4">
+          A better rule: pick your primary job and give it the lion's share, then keep shooting honest with whatever remains. If you create for others, put playmaking and ball handling first and buy just enough shooting that defenders must honor you beyond the arc. If you score for yourself, invert it — shooting and finishing lead, with enough handle to generate your own look.
+        </p>
+        <p class="text-on-surface-variant leading-relaxed">
+          <strong class="text-on-surface">The one exception:</strong> never let both drop to unusable. A guard who can neither shoot nor pass turns every possession into a stalled drive. If the budget gets tight, trim speed or defense before you trim either of these two.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. Tempo: finish or create -->
+    <section class="mb-16">
+      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-6">Tempo: finish or create</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-6">
+          <p class="font-label-caps text-primary mb-3">Finish-first tempo</p>
+          <ul class="space-y-2">
+            <li class="flex items-start gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-success text-base mt-0.5">check</span><span>You attack the rim or pull up early in the clock, and passing is the fallback read.</span></li>
+            <li class="flex items-start gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-success text-base mt-0.5">check</span><span>Best when teammates are spot-up shooters who mainly need your gravity to open catches.</span></li>
+            <li class="flex items-start gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-success text-base mt-0.5">check</span><span>Pulls the budget toward shooting, finishing, and ball handling.</span></li>
+          </ul>
+        </div>
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-6">
+          <p class="font-label-caps text-tertiary mb-3">Create-first tempo</p>
+          <ul class="space-y-2">
+            <li class="flex items-start gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-success text-base mt-0.5">check</span><span>You walk the ball up, probe the defense, and the pass is the primary read.</span></li>
+            <li class="flex items-start gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-success text-base mt-0.5">check</span><span>Best with cutters and finishers who convert the chances you generate.</span></li>
+            <li class="flex items-start gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-success text-base mt-0.5">check</span><span>Pulls the budget toward playmaking, with shooting kept honest as a threat.</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="text-on-surface-variant leading-relaxed mt-6 max-w-3xl">
+        Neither tempo is wrong — but mixing them halfway is. The clearest signal is what you do in the first two seconds with the ball: if you already know, build for it.
+      </p>
+    </section>
+
+    <!-- 4. Directions side by side -->
+    <section class="mb-16">
+      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-6">Scoring Playmaker vs Shot-Creating Guard, side by side</h2>
       <div class="grid md:grid-cols-2 gap-6">
         <article class="bg-surface-container border border-outline-variant rounded-lg p-6 card-border">
           <h3 class="font-headline text-xl text-on-surface mb-1">Scoring Playmaker</h3>
-          <p class="text-sm text-on-surface-variant font-data-mono mb-4">组织 + 得分 · 双重进攻责任</p>
+          <p class="text-sm text-on-surface-variant font-data-mono mb-4">Playmaking + scoring · dual offensive responsibility</p>
           <p class="text-on-surface-variant text-sm leading-relaxed mb-4">
-            为真正两样都做得好的控卫准备：既能让进攻围绕自己运转，也能在需要时自己终结。适合「我想让进攻从我这里发起」的玩家。
+            For guards who genuinely do both: run the offense around yourself and finish it when needed. The best point guard build 2k27 for players who want the attack to start and often end with them.
           </p>
           <p class="font-label-caps text-on-surface mb-2 flex items-center gap-1 text-[10px]">
             <span class="material-symbols-outlined text-success text-sm">add_circle</span>
             STRENGTHS
           </p>
           <ul class="space-y-1">
-            <li class="flex items-start gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-success text-base mt-0.5">check</span><span>创造与得分一体化，进攻上限高</span></li>
-            <li class="flex items-start gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-success text-base mt-0.5">check</span><span>有球在手时每回合都能施加影响</span></li>
+            <li class="flex items-start gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-success text-base mt-0.5">check</span><span>Creation and scoring in one body — the highest offensive ceiling per possession.</span></li>
+            <li class="flex items-start gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-success text-base mt-0.5">check</span><span>Impacts every possession with the ball in hand, in any mode.</span></li>
           </ul>
         </article>
         <article class="bg-surface-container border border-outline-variant rounded-lg p-6 card-border">
           <h3 class="font-headline text-xl text-on-surface mb-1">Shot-Creating Guard</h3>
-          <p class="text-sm text-on-surface-variant font-data-mono mb-4">得分优先 · 自主持球进攻</p>
+          <p class="text-sm text-on-surface-variant font-data-mono mb-4">Scoring-first · self-created offense</p>
           <p class="text-on-surface-variant text-sm leading-relaxed mb-4">
-            你的投篮就是进攻本身。预算集中在运球、投射和创造出手空间上，是 Park 和单挑环境里自主持球进攻上限最高的方向。
+            Your shot is the offense. The budget concentrates on handle, shooting, and space creation — the highest self-created scoring ceiling in Park and isolation settings.
           </p>
           <p class="font-label-caps text-on-surface mb-2 flex items-center gap-1 text-[10px]">
             <span class="material-symbols-outlined text-success text-sm">add_circle</span>
             STRENGTHS
           </p>
           <ul class="space-y-1">
-            <li class="flex items-start gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-success text-base mt-0.5">check</span><span>自创出手的进攻上限最高</span></li>
-            <li class="flex items-start gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-success text-base mt-0.5">check</span><span>角色清晰，不需要依赖队友拉开</span></li>
+            <li class="flex items-start gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-success text-base mt-0.5">check</span><span>Highest ceiling for generating your own shot against any defender.</span></li>
+            <li class="flex items-start gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-success text-base mt-0.5">check</span><span>Clear role that does not depend on teammates spacing or cutting well.</span></li>
           </ul>
         </article>
       </div>
     </section>
 
-    <!-- Trade-offs -->
+    <!-- 5. What both directions give up -->
     <section class="mb-16">
-      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-6">取舍</h2>
+      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-6">What both directions give up (defense, ball dominance)</h2>
       <div class="bg-surface-container border border-outline-variant rounded-lg p-6 md:p-8">
         <p class="font-label-caps text-tertiary mb-4 flex items-center gap-1 text-[10px]">
           <span class="material-symbols-outlined text-tertiary text-sm">remove_circle</span>
@@ -125,53 +187,81 @@ const faqSchema = {
         <ul class="space-y-3">
           <li class="flex items-start gap-2 text-sm text-on-surface-variant leading-relaxed">
             <span class="material-symbols-outlined text-tertiary text-base mt-0.5">warning</span>
-            <span><strong class="text-on-surface">Scoring Playmaker：</strong>进攻属性和徽章要同时覆盖两份工作，预算最复杂——通常由防守来买单。只在你真的两样都强时选它，而不是因为拿不定主意。</span>
+            <span><strong class="text-on-surface">Scoring Playmaker:</strong> the offensive attributes and badges must cover two jobs, making this the most complex budget — and defense usually pays for it. Choose it because you are genuinely good at both, not because you could not decide.</span>
           </li>
           <li class="flex items-start gap-2 text-sm text-on-surface-variant leading-relaxed">
             <span class="material-symbols-outlined text-tertiary text-base mt-0.5">warning</span>
-            <span><strong class="text-on-surface">Shot-Creating Guard：</strong>防守投入很薄，角色依赖球权——当队友不再喂球时，你的价值会明显缩水。在 5v5 的 Rec 里这个代价会被放大。</span>
+            <span><strong class="text-on-surface">Shot-Creating Guard:</strong> defense is thin and the role depends on ball dominance — when teammates stop feeding you, your value shrinks visibly. Rec 5v5 amplifies that cost.</span>
           </li>
           <li class="flex items-start gap-2 text-sm text-on-surface-variant leading-relaxed">
             <span class="material-symbols-outlined text-tertiary text-base mt-0.5">warning</span>
-            <span><strong class="text-on-surface">共同点：</strong>控卫方向的预算集中在创造类属性上——进攻感觉精英，防守感觉偏薄。选之前先确认你能接受这个取舍一整年。</span>
+            <span><strong class="text-on-surface">Both directions:</strong> the budget concentrates into creation attributes — the offense feels elite, the defense feels thin. Confirm you can live with that trade-off for a full year of content before you commit.</span>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- FAQ -->
+    <!-- 6. Solo queue vs squad -->
     <section class="mb-16">
-      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-6">常见问题</h2>
-      <div class="space-y-4 max-w-3xl">
+      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-6">Solo queue vs squad for a point guard</h2>
+      <div class="grid md:grid-cols-2 gap-6">
         <div class="bg-surface-container border border-outline-variant rounded-lg p-6">
-          <h3 class="font-headline text-lg text-on-surface mb-2">NBA 2K27 最好的控卫构建是什么？</h3>
-          <p class="text-sm text-on-surface-variant leading-relaxed">没有唯一答案——取决于你想为别人创造还是为自己得分。Scoring Playmaker 两者兼顾，代价是预算复杂、防守更轻；Shot-Creating Guard 把自主持球进攻做到极致，角色更窄、更依赖球权。</p>
+          <p class="font-label-caps text-primary mb-3">Squad / Rec 5v5</p>
+          <ul class="space-y-2">
+            <li class="flex items-start gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-success text-base mt-0.5">check</span><span>Teammates run to spots, so create-first tempo converts — your passes actually land in scoring chances.</span></li>
+            <li class="flex items-start gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-success text-base mt-0.5">check</span><span>A Scoring Playmaker's dual role is easiest to justify when the offense runs through you on purpose.</span></li>
+            <li class="flex items-start gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-success text-base mt-0.5">check</span><span>Team defense can cover your lighter perimeter defense more easily.</span></li>
+          </ul>
         </div>
         <div class="bg-surface-container border border-outline-variant rounded-lg p-6">
-          <h3 class="font-headline text-lg text-on-surface mb-2">Scoring Playmaker 比 Shot-Creating Guard 好吗？</h3>
-          <p class="text-sm text-on-surface-variant leading-relaxed">不是更好，是不同。Scoring Playmaker 同时承担创造和得分，防守通常为此付出代价；Shot-Creating Guard 专注自创出手，最适合 Park 和单打环境。</p>
-        </div>
-        <div class="bg-surface-container border border-outline-variant rounded-lg p-6">
-          <h3 class="font-headline text-lg text-on-surface mb-2">控卫构建能保住防守吗？</h3>
-          <p class="text-sm text-on-surface-variant leading-relaxed">控卫方向把预算集中到创造属性上，防守往往是取舍落地的地方。如果你在意盯防对方主控，选得分向方向前要先掂量这一点。</p>
+          <p class="font-label-caps text-tertiary mb-3">Solo Queue</p>
+          <ul class="space-y-2">
+            <li class="flex items-start gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-warning text-base mt-0.5">warning</span><span>Random teammates may not convert your passes — pure creation can go unrewarded for whole games.</span></li>
+            <li class="flex items-start gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-warning text-base mt-0.5">warning</span><span>Self-created scoring is the only offense you fully control, which favors the Shot-Creating Guard direction.</span></li>
+            <li class="flex items-start gap-2 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-warning text-base mt-0.5">warning</span><span>Ball dominance hurts more: if you hold it and nobody moves, every empty possession is on you.</span></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- CTA -->
+    <!-- 7. FAQ -->
+    <section class="mb-16">
+      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-6">FAQ</h2>
+      <div class="space-y-4 max-w-3xl">
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-6">
+          <h3 class="font-headline text-lg text-on-surface mb-2">What is the best point guard build in NBA 2K27?</h3>
+          <p class="text-sm text-on-surface-variant leading-relaxed">There is no single best point guard build 2K27 — it depends on whether you want to create for others or score for yourself. Scoring Playmaker covers both at the cost of a complex budget and lighter defense; Shot-Creating Guard maximizes self-created offense in a narrower role. The fastest answer for your exact mode and priorities: run the planner's point guard preset and read the direction it outputs.</p>
+        </div>
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-6">
+          <h3 class="font-headline text-lg text-on-surface mb-2">Is Scoring Playmaker better than Shot-Creating Guard?</h3>
+          <p class="text-sm text-on-surface-variant leading-relaxed">Not better — different. Scoring Playmaker carries creation and scoring together, and defense usually pays for it. Shot-Creating Guard focuses purely on generating its own shot and fits Park and isolation settings best.</p>
+        </div>
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-6">
+          <h3 class="font-headline text-lg text-on-surface mb-2">Can a point guard build keep its defense honest?</h3>
+          <p class="text-sm text-on-surface-variant leading-relaxed">Guard directions concentrate the budget into creation attributes, so defense is usually where the trade-off lands. If guarding the opposing handler matters to you, compare directions in the planner before committing to a scoring-heavy pg build 2k27.</p>
+        </div>
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-6">
+          <h3 class="font-headline text-lg text-on-surface mb-2">How do I get a direction for my exact combination?</h3>
+          <p class="text-sm text-on-surface-variant leading-relaxed">Use the site planner: its point guard preset loads your position, mode, and priorities in one click and outputs the build direction with strengths and trade-offs. This page explains the reasoning; the planner gives the answer for your inputs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CTA / planner -->
     <section class="bg-surface-container border border-outline-variant rounded-lg p-8 md:p-12 text-center relative overflow-hidden">
       <div class="absolute right-0 top-0 opacity-5 pointer-events-none">
         <span class="material-symbols-outlined text-[250px]">route</span>
       </div>
       <div class="relative z-10">
-        <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-3">拿定方向了？</h2>
+        <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-3">Open the planner with the point guard preset</h2>
         <p class="text-on-surface-variant mb-8 max-w-xl mx-auto">
-          规划器已经为你预选了控卫位置——选好模式和优先级，立刻看到你的构建方向、强项与取舍。
+          Point guard position, Rec mode, and playmaking + shooting priorities are pre-selected. Open it and the planner runs your 2k27 point guard build direction, strengths, and trade-offs immediately — change any input to compare directions in seconds.
         </p>
-        <a href="/?position=point-guard" class="btn-primary inline-flex items-center gap-2 text-base px-8 py-4">
-          用控卫预设开始
+        <a href={plannerHref} class="btn-primary inline-flex items-center gap-2 text-base px-8 py-4">
+          Start with the point guard preset
           <span class="material-symbols-outlined text-base">arrow_forward</span>
         </a>
+        <p class="font-label-caps text-on-surface-variant mt-6 opacity-70">The planner uses the same direction logic as the whole site; recommendations are directional, not guarantees.</p>
       </div>
     </section>
   </main>

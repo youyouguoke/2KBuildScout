@@ -269,14 +269,14 @@ export const decisionGuides: DecisionGuide[] = [
       'This is the guard vs wing 2k27 decision, narrowed to one axis: how much of your value should depend on having the ball in your hands. We do not re-rank all four build directions here — the shared four-question walkthrough lives on the which-build-direction-fits-you guide. This page covers only what changes between the guard side and the wing side, and ends with a planner preset you can open directly.',
     sections: [
       {
-        heading: '一句话判断：先看你有没有球权',
+        heading: 'One-line answer: do you have the ball?',
         paragraphs: [
-          'One question settles most of the 2k27 guard or wing decision: do you reliably have the ball when it matters? If the answer is yes — you bring it up, run the pick-and-roll, close possessions — the guard side pays you back. If the answer is no, or you play mostly with random teammates, the wing side keeps your value alive without touches.',
+          'One question settles most of the guard or wing 2k27 decision: do you reliably have the ball when it matters? If the answer is yes — you bring it up, run the pick-and-roll, close possessions — the guard side pays you back. If the answer is no, or you play mostly with random teammates, the wing side keeps your value alive without touches.',
           'Everything below unpacks that single judgement. For the broader four-question decision across all directions, see the which-build-direction-fits-you guide — this page does not repeat it.',
         ],
       },
       {
-        heading: '后卫多出的：持球发起、挡拆、节奏',
+        heading: 'What the guard side adds: initiation, pick-and-roll, pace',
         bullets: [
           {
             label: '持球发起 (on-ball initiation)',
@@ -293,7 +293,7 @@ export const decisionGuides: DecisionGuide[] = [
         ],
       },
       {
-        heading: '侧翼多出的：体型、换防、无球终结',
+        heading: 'What the wing side adds: size, switching, off-ball finishing',
         bullets: [
           {
             label: '体型 (size)',
@@ -310,7 +310,7 @@ export const decisionGuides: DecisionGuide[] = [
         ],
       },
       {
-        heading: '两边各自放弃什么（并排）',
+        heading: 'What each side gives up, side by side',
         bullets: [
           {
             label: '后卫放弃的',
@@ -323,27 +323,30 @@ export const decisionGuides: DecisionGuide[] = [
         ],
       },
       {
-        heading: '单排与组排：同一优先级怎么选',
+        heading: 'Solo queue vs a regular group',
         paragraphs: [
           'The guard vs wing answer shifts with your queue. In solo Rec, coordination-dependent value drops and teammate-proof value rises — that tilts the same priorities toward the wing side, because switching defense and off-ball finishing survive strangers. In squad Rec or Pro-Am, a guard who initiates pick-and-roll multiplies teammates who actually space, screen, and finish — so the identical priorities can justify the guard side.',
           'The priority list does not change between the two settings; only its weighting does. For the solo-specific weighting in detail, see the <a href="/nba-2k27/decision/best-build-direction-for-solo-rec" class="text-primary underline">best build direction for solo rec</a> guide.',
         ],
       },
       {
-        heading: '一个真实例子：同一组输入，两个方向的结果',
+        heading: 'Same inputs, two directions: a worked example',
         paragraphs: [
           'Take one player: priorities of shooting plus playmaking, Rec as the main mode. Run it through a guard lens and the planner lands near Scoring Playmaker — you initiate, score off the ball screen, and accept thinner defense as the price. Run the same two priorities through a wing lens (Small Forward) and you land near Two-Way Wing territory — the shooting translates identically, the playmaking becomes secondary creation, and the saved budget goes into defense and physicals.',
-          'Same inputs, two honest directions. Which one is right depends entirely on the first section: whether you will actually have the ball. Open the preset below and flip the position to see both results yourself.',
+          'That is the whole 2k27 guard vs wing answer in miniature — same inputs, two honest directions. Which one is right depends entirely on the first section: whether you will actually have the ball. Open the preset below and flip the position to see both results yourself.',
         ],
       },
       {
-        heading: '带预设打开规划器',
+        heading: 'Open the planner with both presets',
         paragraphs: [
-          'The button below opens the build planner with this guide’s preset already loaded — guard side, Rec, shooting plus playmaking — so the recommendation shows immediately. Change the position to SF to compare the wing result, or adjust any of the three inputs. The preset is a starting point for the guard vs wing comparison, not a locked answer.',
+          'Either link below opens the build planner with this page’s inputs already loaded — Rec, shooting plus playmaking — so the recommendation shows immediately: the <a href="/nba-2k27/planner?position=PG&mode=Rec&priorities=Shooting%2BPlaymaking" class="text-primary underline">guard preset (PG)</a> and the <a href="/nba-2k27/planner?position=SF&mode=Rec&priorities=Shooting%2BPlaymaking" class="text-primary underline">wing preset (SF)</a> share the same input group, so you can compare both results side by side. If you are picking a guard or wing build 2k27, run both presets and keep the trade-off list you can actually live with. The preset is a starting point for the guard vs wing comparison, not a locked answer.',
         ],
       },
       {
-        heading: '常见问题',
+        heading: 'FAQ',
+        paragraphs: [
+          'That is the guard-vs-wing axis in full. For the shared four-question ranking across all directions, see the <a href="/nba-2k27/decision/" class="text-primary underline">NBA 2K27 decision guides hub</a>; the two sibling head-to-head guides — <a href="/nba-2k27/decision/shooting-vs-defense" class="text-primary underline">Shooting vs Defense</a> and <a href="/nba-2k27/decision/scoring-vs-playmaking" class="text-primary underline">Scoring vs Playmaking</a> — cover the priority trade-offs this page deliberately leaves out.',
+        ],
         bullets: [
           {
             label: 'Is guard or wing better in NBA 2K27?',
