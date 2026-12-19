@@ -411,6 +411,15 @@ const usesSectionLayout = Boolean(buildContent) && SECTION_LAYOUT_SLUGS.has(buil
       </section>
     )}
 
+    <!-- Center build guide link (center / paint-anchor directions only) -->
+    {cardSlug === 'defensive-anchor' && (
+      <section class="mb-12 max-w-3xl">
+        <p class="text-sm text-on-surface-variant leading-relaxed">
+          想把防守锚点的取舍落到具体属性与身高/臂展上，看 <a href="/guides/center-build-2k27" class="text-primary hover:underline">NBA 2K27 中锋构筑指南</a>。
+        </p>
+      </section>
+    )}
+
     <!-- Contextual planner link (defensive-anchor and shot-creating-guard only) -->
     {(cardSlug === 'defensive-anchor' || cardSlug === 'shot-creating-guard') && (
       <section class="mb-12 max-w-3xl">
