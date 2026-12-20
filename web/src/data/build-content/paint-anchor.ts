@@ -62,6 +62,17 @@ export const content: BuildContent = {
       },
     },
     {
+      heading: '锚点型构筑对比：纯锚点与可换防锚点',
+      paragraphs: [
+        '同为锚点型构筑，取舍可以再细分：本页讲的 defensive anchor 是把全部预算压在护框、篮板和对抗上的纯锚点；也了解防守锚点与偏机动侧翼之间的取舍后，再决定你的禁区存在感要做到多“纯”。',
+      ],
+      cta: {
+        href: '/nba-2k27/builds/defensive-anchor',
+        label: '查看防守锚点方向页',
+        note: '对照纯锚点与可换防锚点的取舍，确认你的比赛方式属于哪一种。',
+      },
+    },
+    {
       heading: '相关方向与决策',
       bullets: [
         { label: '拿不准防守还是投篮优先', body: '看 shooting vs defense 决策指南——这是防守锚点与保留投射的侧翼方向之间最核心的分界。' },
