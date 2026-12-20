@@ -497,38 +497,30 @@ export const decisionGuides: DecisionGuide[] = [
       'Finish plays or create them? How to choose between scoring and playmaking priorities for your NBA 2K27 guard build.',
     h1: 'NBA 2K27 Scoring vs Playmaking',
     intro:
-      'Every guard build eventually faces this question: are you the one who ends possessions, or the one who sets them up? NBA 2K27 lets you blur the line — but blurring it is itself a decision with a real cost.',
+      'Every guard build eventually faces the scoring vs playmaking 2k27 question: are you the one who ends possessions, or the one who sets them up? NBA 2K27 lets you blur the line — but blurring it is itself a decision with a real cost.',
     sections: [
       {
-        heading: '答案先行：scoring vs playmaking 2k27 的一句话结论',
+        heading: 'One-line answer',
         paragraphs: [
-          'The scoring vs playmaking 2k27 answer in one line: if your first instinct when a set breaks down is to hunt your own shot, go scoring-first (Shot-Creating Guard); if it is to create for whoever is open, go playmaking-first; carry both jobs in one build — Scoring Playmaker — only if you genuinely do both at a high level. Blurring the line is itself a decision, and defense is what usually pays for it.',
-          'You can act on that answer immediately: the link below opens the planner with this page\'s preset already loaded, so the recommendation — with its strengths and trade-offs — shows before you read another word. <a href="/nba-2k27/planner?position=PG&mode=Rec&priorities=Shooting%2BPlaymaking" class="text-primary underline">Open the Planner with the PG · Rec · Shooting + Playmaking preset</a>.',
+          'The scoring vs playmaking 2k27 answer in one line: if your first instinct when a set breaks down is to hunt your own shot, go scoring-first (Shot-Creating Guard); if it is to create for whoever is open, go playmaking-first; and carry both jobs in one build — Scoring Playmaker — only if you genuinely do both at a high level, because defense is what usually pays for the blur.',
         ],
       },
       {
-        heading: '得分优先：Shot-Creating Guard 的收益与代价',
+        heading: 'What scoring buys in 2K27 (traceable evidence)',
         paragraphs: [
-          'Scoring-first means the offense starts and ends with your own shot. The Shot-Creating Guard budget concentrates on ball handling, shooting, and the separation tools that generate self-created offense — the highest creation ceiling of any direction, and the profile Park rewards most.',
-          'The honest cost of going scoring-first in the scoring vs playmaking decision: almost nothing left for defense, and a role that shrinks when teammates stop feeding you or the whistle takes your jumper away. It is a narrow, ball-dependent identity — powerful if your shot is genuinely elite, punishing if it is not.',
+          'Scoring-first means the offense starts and ends with your own shot. What is verifiable today comes from the official NBA 2K27 MyPLAYER Builder announcement: the six-discipline budget forces a choice, and concentrating it into shooting and ball handling is what generates self-created offense — the highest creation ceiling of the four directions and the profile Park rewards most.',
+          'The honest cost: a scoring-first budget leaves almost nothing for defense, and the role shrinks when teammates stop feeding you. It is a narrow, ball-dependent identity — powerful if your shot is genuinely elite, punishing if it is not.',
         ],
       },
       {
-        heading: '组织优先：把进攻交给组织者',
+        heading: 'What playmaking buys',
         paragraphs: [
-          'Playmaking-first means you read the whole floor — who is open, when the double comes, where the weak side is — and the offense runs through your decisions. The NBA 2K27 builder supports this through the Playmaking discipline, and Badge Loadouts let you shift badge emphasis toward facilitation before tip-off.',
+          'Playmaking-first means you read the whole floor — who is open, when the help comes, where the weak side is — and the offense runs through your decisions. The builder supports this through the Playmaking discipline, and Badge Loadouts let you shift badge emphasis toward facilitation before tip-off.',
           'The trade-off flips the other way: a facilitator who cannot score is easy to ignore. Defenses that go under every screen and duck into the paint make passing harder for everyone, so a playmaking-first build still has to keep its shooting honest enough to be respected.',
         ],
       },
       {
-        heading: '两者都要：Scoring Playmaker 的双职责预算',
-        paragraphs: [
-          'The Scoring Playmaker direction carries scoring and creation together — the most complex budget of the four directions. Attributes and badges must cover two offensive jobs, so each one is thinner than a specialist\'s, and defense is usually what pays for the difference.',
-          'Choose it because you genuinely do both at a high level, not because you cannot decide between the two sides of scoring vs playmaking. If your honest profile is "great scorer, average passer" or the reverse, a single-responsibility direction turns the same budget into a higher ceiling.',
-        ],
-      },
-      {
-        heading: '三问自查：定位你的后卫身份',
+        heading: 'Three questions that decide it for you',
         bullets: [
           {
             label: 'Q1 — When the set breaks down, what do you do?',
@@ -539,33 +531,21 @@ export const decisionGuides: DecisionGuide[] = [
             body: 'Yes → the Scoring Playmaker\'s thinner defense budget is workable. No → think carefully before carrying dual offensive responsibility.',
           },
           {
-            label: 'Q3 — Which mode do you actually play?',
-            body: 'Park → scoring-first creation is the currency. Rec with random teammates → value that survives without the ball matters more, so weight the playmaking side — or a wing direction — higher.',
+            label: 'Q3 — Do you actually do both at a high level?',
+            body: 'Yes → Scoring Playmaker. No → a single-responsibility direction turns the same budget into a higher ceiling.',
           },
         ],
       },
       {
-        heading: '在 Planner 里定方向',
+        heading: 'Mode split: Rec vs Park vs Pro-Am',
         paragraphs: [
-          'Reading settles the scoring vs playmaking 2k27 question; the planner turns it into a direction. The preset button in the Planner section below opens the three-question planner with PG, Rec, and Shooting + Playmaking already filled in, so the recommendation appears immediately with its strengths and trade-offs spelled out. Change the mode to Park to see how the same priorities answer differently — the preset is a starting point, not a locked answer.',
-          'Tool tips: the planner fits a 320 × 568 screen and shows your answer below the tool. If it repeatedly steers you away from Scoring Playmaker, your real priority is not dual responsibility — that is a useful result too.',
+          'Park rewards scoring-first creation — self-generated offense is the currency. Rec with random teammates rewards value that survives without the ball, so weight the playmaking side — or a wing direction — higher. In Pro-Am, with a coach and set roles, your answer should follow the role the team assigns: a designated creator absorbs scoring-first costs, a secondary handler does not.',
         ],
       },
       {
-        heading: '相关决策指南',
-        bullets: [
-          {
-            label: 'Guard vs Wing',
-            body: 'If the real question is whether you should be a guard at all, the <a href="/nba-2k27/decision/guard-vs-wing" class="text-primary underline">guard vs wing</a> guide covers ball dominance and positional fit first.',
-          },
-          {
-            label: 'Which build direction fits you',
-            body: 'The four-question <a href="/nba-2k27/decision/which-build-direction-fits-you" class="text-primary underline">direction walkthrough</a> sorts you across all four directions, including the two wing options.',
-          },
-          {
-            label: 'Best build direction for Rec',
-            body: 'Mode decides how these priorities translate — the <a href="/nba-2k27/decision/best-build-direction-for-rec" class="text-primary underline">Rec guide</a> ranks directions by team fit in random lineups.',
-          },
+        heading: 'Take your answer into the Planner',
+        paragraphs: [
+          'Reading settles the question; the planner turns it into a direction. Answer the three questions above, then open the <a href="/nba-2k27/planner?position=PG&mode=Rec&priorities=Shooting%2BPlaymaking" class="text-primary underline">Planner with the PG · Rec · Shooting + Playmaking preset</a> — enter your position, mode, and priorities, and the recommendation with its trade-offs appears below the tool. Change any input to test other directions; the preset is a starting point, not a locked answer. For the ball-dominance axis behind this choice, see <a href="/nba-2k27/decision/guard-vs-wing" class="text-primary underline">guard vs wing</a>.',
         ],
       },
     ],
