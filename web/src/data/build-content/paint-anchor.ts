@@ -1,4 +1,4 @@
-// Per-direction expansion content for /nba-2k27/builds/defensive-anchor.
+// Per-direction expansion content for /nba-2k27/builds/paint-anchor.
 // Rendered by web/src/pages/nba-2k27/builds/[...slug].astro when the module's
 // exported `content.slug` matches the page slug. No prices, no paywalls.
 
@@ -16,7 +16,7 @@ export interface BuildContent {
 }
 
 export const content: BuildContent = {
-  slug: 'defensive-anchor',
+  slug: 'paint-anchor',
   intro:
     'This page covers only the Paint Anchor direction in NBA 2K27 — when a paint anchor 2k27 build is the right call, which attribute priorities survive patch changes, what it gives up on spacing and switches, and how to turn the answer into a concrete build with the Build Planner. The verified mechanics, evidence, and confidence data below the guide apply to every direction.',
   sections: [
