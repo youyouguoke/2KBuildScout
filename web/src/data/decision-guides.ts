@@ -142,69 +142,47 @@ export const decisionGuides: DecisionGuide[] = [
       'The best build direction for solo rec in NBA 2K27, conclusion first: the three values that stay yours in solo queue, when squad rankings stop applying, and a Solo Rec planner preset for your solo rec build 2k27.',
     h1: 'Best NBA 2K27 Build Direction for Solo Rec',
     intro:
-      'The best build direction for solo rec, in one line: keep defense, rebounding, and off-ball spacing — they are the only values nobody can take from you. This solo rec build direction page covers only the solo-queue call, runs it through the three-question planner with the Solo Rec preset, and leaves the squad ranking on the Rec guide.',
+      'The best build direction for solo rec in one line: keep defense, rebounding, and off-ball spacing — the only values nobody can take from you. This page covers only the solo-queue call.',
     sections: [
       {
-        heading: '结论先行：单排里仍归你的三类价值（防守/篮板/无球空间）',
+        heading: 'One-line answer for solo queue',
         paragraphs: [
-          'If you read only one section, read this one. A solo rec build 2k27 should be judged on exactly three currencies, because they are the only ones you produce without a single teammate\'s help: defense, rebounding, and off-ball spacing.',
-        ],
-        bullets: [
-          {
-            label: '防守 (Defense)',
-            body: 'Your closeouts, contests, and switches are yours alone. In the 2k27 solo rec best build call, defense never depends on rotation — because solo queue has none.',
-          },
-          {
-            label: '篮板 (Rebounding)',
-            body: 'Every miss is a loose possession, and positioning plus physicals let you claim it without help. Rebounding is guaranteed solo rec build direction value: it converts even when the offense never runs through you.',
-          },
-          {
-            label: '无球空间 (Off-ball spacing)',
-            body: 'Standing where your defender cannot help is value you create with zero touches. Catch-and-shoot gravity keeps the floor usable for four strangers — and keeps you on it.',
-          },
+          'The best build direction for solo rec 2k27 is Two-Way Wing as the default: shooting that spaces the floor and defense that travels, neither of which needs a single teammate\'s cooperation. If you would rather trade touches for guaranteed impact, Defensive Anchor is the safer solo alternative; if your shot creation is genuinely elite, Scoring Playmaker can work — but it is the highest-variance solo pick.',
+          'Everything below explains why that ordering holds when you queue alone and what each direction costs you. This page deliberately does not repeat the squad-Rec ranking; that lives on the <a href="/nba-2k27/decision/best-build-direction-for-rec" class="text-primary underline">teamed Rec guide</a>.',
         ],
       },
       {
-        heading: '什么时候组排排名不再适用',
+        heading: 'Why solo rec differs from teamed rec',
         paragraphs: [
-          'The shared ranking of Two-Way Wing, Defensive Anchor, and Scoring Playmaker was built for squad fit, and it stays valid as long as your teammates space, screen, and finish what you create. It stops applying the moment you queue alone: creation-heavy value assumes coordination, and solo queue removes coordination.',
-          'The practical signal is simple. If you cannot name who will set your screens before tip-off, weight coordination-dependent value down and the three currencies above up. Everything else in that ranking — why shooting and defense translate — still holds for a solo rec build direction.',
+          'In teamed Rec you can assume someone spaces, screens, and finishes what you create. In solo queue those assumptions vanish, so value splits into two kinds: value you produce entirely by yourself — contests, closeouts, rebounds, catch-and-shoot gravity — and value that only exists if strangers coordinate around you.',
+          'Solo rec therefore weights the first kind up and the second kind down. A playmaker\'s assist assumes a teammate finishes; a shooter\'s spacing assumes nobody needs to be scripted into a set. If you cannot name who sets your screens before tip-off, build for the possessions you control alone — that is the entire solo rec build direction logic in one weighting decision.',
         ],
       },
       {
-        heading: '打开规划器：Solo Rec 预设',
+        heading: 'Direction 1 for solo: what it buys and its risk',
         paragraphs: [
-          'This page reuses the site\'s three-question planner instead of asking you to re-derive anything. The planner button on this page opens it with the Solo Rec preset already loaded: mode set to Solo Rec so the recommendation logic assumes random teammates and no communication. Enter your position and your priorities, and it returns a build direction with the trade-offs spelled out.',
-          'Tool tips: the planner inputs are sized to fit a 320 × 568 screen and stay fully visible on desktop, and your answer is displayed below the tool. The preset is a starting point for a solo rec build, not a locked answer — change any of the three inputs to test other directions.',
+          'Two-Way Wing is the solo default. What it buys: switchable defense and off-ball shooting — two currencies you spend every possession without asking anyone for the ball, which is exactly why it survives random lineups. It fits any of the five positions a solo queue draft hands you.',
+          'Its risk is honest: nothing elite. You will not carry a broken offense alone, and in a game where all four teammates go cold, your steady-but-moderate profile may not be enough to drag the team over the line. Pick it if you can accept influence over dominance.',
         ],
       },
       {
-        heading: '单排放弃什么',
+        heading: 'Direction 2 for solo: what it buys and its risk',
         paragraphs: [
-          'In one sentence: a teammate-proof solo rec build gives up offensive usage and creation ceiling — you live off catch-and-shoot looks, putbacks, and stops instead of designed touches — and the full trade-off breakdown stays on the Rec (squad) guide at /nba-2k27/decision/best-build-direction-for-rec rather than being repeated here.',
+          'Defensive Anchor is the guaranteed-impact solo pick. What it buys: rim protection and defensive rebounding, the two jobs random teammates most reliably leave undone. Every miss becomes your possession, and your value never depends on a single designed touch.',
+          'Its risk: offense runs through other people entirely. If your random teammates cannot score, your stops keep games close without ever closing them, and a bad shooting night from the lineup turns your quiet dominance into a loss anyway. Pick it if fewer touches do not bother you.',
         ],
       },
       {
-        heading: '下一步：把方向带进对应构筑指南',
+        heading: 'What to avoid solo',
         paragraphs: [
-          'Once the planner hands you a direction, carry it into the matching build direction guide at /nba-2k27/guides. Each guide documents who the direction is for, its strengths, its trade-offs, and the evidence behind it — so your solo rec build direction becomes a concrete attribute budget instead of a hunch.',
+          'Avoid centering your solo rec build on creation-heavy value: a Shot-Creating Guard profile concentrates the budget into self-created offense and pays with thin defense that nobody covers for you in solo queue. Avoid it unless your shot creation is genuinely elite — otherwise you spend the game watching strangers miss while donating points on the other end.',
+          'Also avoid treating solo like a squad game: builds that assume set plays, called screens, or a designated creator multiply poorly without communication. Weight the currencies you spend alone — defense, rebounding, spacing — above everything that needs coordination.',
         ],
       },
       {
-        heading: '常见问题',
-        bullets: [
-          {
-            label: 'What is the best build direction for solo rec in NBA 2K27?',
-            body: 'Two-Way Wing is the default answer to the best build direction for solo rec: its shooting and defensive value does not depend on teammates. Defensive Anchor is the safest high-impact pick if you accept fewer touches.',
-          },
-          {
-            label: 'Should a solo rec build 2k27 be a scoring build?',
-            body: 'Only if your shot creation is genuinely elite. Otherwise you spend most of the game watching strangers miss while your thin defense donates points every possession.',
-          },
-          {
-            label: 'Does the 2k27 solo rec best build change after patches?',
-            body: 'The decision logic — value you control, team fit, trade-offs — stays stable. Exact attribute thresholds may shift as testing data arrives, and each direction guide on /nba-2k27/guides tracks that.',
-          },
+        heading: 'Decide and open the Planner',
+        paragraphs: [
+          'You have the solo answer: default to Two-Way Wing, take Defensive Anchor for guaranteed impact, and skip creation-first profiles unless your shot creation is elite. Open the <a href="/nba-2k27/planner?position=SF&mode=Rec&priorities=Defense%2BShooting" class="text-primary underline">Build Planner with the solo Rec preset</a>, enter your height-informed position, mode, and priorities, and the direction with its trade-offs appears below the tool — the inputs stay visible on a 320 × 568 screen and on desktop. Change any input to test other directions; the preset is a starting point, not a locked answer.',
         ],
       },
     ],
@@ -497,38 +475,30 @@ export const decisionGuides: DecisionGuide[] = [
       'Finish plays or create them? How to choose between scoring and playmaking priorities for your NBA 2K27 guard build.',
     h1: 'NBA 2K27 Scoring vs Playmaking',
     intro:
-      'Every guard build eventually faces this question: are you the one who ends possessions, or the one who sets them up? NBA 2K27 lets you blur the line — but blurring it is itself a decision with a real cost.',
+      'Every guard build eventually faces the scoring vs playmaking 2k27 question: are you the one who ends possessions, or the one who sets them up? NBA 2K27 lets you blur the line — but blurring it is itself a decision with a real cost.',
     sections: [
       {
-        heading: '答案先行：scoring vs playmaking 2k27 的一句话结论',
+        heading: 'One-line answer',
         paragraphs: [
-          'The scoring vs playmaking 2k27 answer in one line: if your first instinct when a set breaks down is to hunt your own shot, go scoring-first (Shot-Creating Guard); if it is to create for whoever is open, go playmaking-first; carry both jobs in one build — Scoring Playmaker — only if you genuinely do both at a high level. Blurring the line is itself a decision, and defense is what usually pays for it.',
-          'You can act on that answer immediately: the link below opens the planner with this page\'s preset already loaded, so the recommendation — with its strengths and trade-offs — shows before you read another word. <a href="/nba-2k27/planner?position=PG&mode=Rec&priorities=Shooting%2BPlaymaking" class="text-primary underline">Open the Planner with the PG · Rec · Shooting + Playmaking preset</a>.',
+          'The scoring vs playmaking 2k27 answer in one line: if your first instinct when a set breaks down is to hunt your own shot, go scoring-first (Shot-Creating Guard); if it is to create for whoever is open, go playmaking-first; and carry both jobs in one build — Scoring Playmaker — only if you genuinely do both at a high level, because defense is what usually pays for the blur.',
         ],
       },
       {
-        heading: '得分优先：Shot-Creating Guard 的收益与代价',
+        heading: 'What scoring buys in 2K27 (traceable evidence)',
         paragraphs: [
-          'Scoring-first means the offense starts and ends with your own shot. The Shot-Creating Guard budget concentrates on ball handling, shooting, and the separation tools that generate self-created offense — the highest creation ceiling of any direction, and the profile Park rewards most.',
-          'The honest cost of going scoring-first in the scoring vs playmaking decision: almost nothing left for defense, and a role that shrinks when teammates stop feeding you or the whistle takes your jumper away. It is a narrow, ball-dependent identity — powerful if your shot is genuinely elite, punishing if it is not.',
+          'Scoring-first means the offense starts and ends with your own shot. What is verifiable today comes from the official NBA 2K27 MyPLAYER Builder announcement: the six-discipline budget forces a choice, and concentrating it into shooting and ball handling is what generates self-created offense — the highest creation ceiling of the four directions and the profile Park rewards most.',
+          'The honest cost: a scoring-first budget leaves almost nothing for defense, and the role shrinks when teammates stop feeding you. It is a narrow, ball-dependent identity — powerful if your shot is genuinely elite, punishing if it is not.',
         ],
       },
       {
-        heading: '组织优先：把进攻交给组织者',
+        heading: 'What playmaking buys',
         paragraphs: [
-          'Playmaking-first means you read the whole floor — who is open, when the double comes, where the weak side is — and the offense runs through your decisions. The NBA 2K27 builder supports this through the Playmaking discipline, and Badge Loadouts let you shift badge emphasis toward facilitation before tip-off.',
+          'Playmaking-first means you read the whole floor — who is open, when the help comes, where the weak side is — and the offense runs through your decisions. The builder supports this through the Playmaking discipline, and Badge Loadouts let you shift badge emphasis toward facilitation before tip-off.',
           'The trade-off flips the other way: a facilitator who cannot score is easy to ignore. Defenses that go under every screen and duck into the paint make passing harder for everyone, so a playmaking-first build still has to keep its shooting honest enough to be respected.',
         ],
       },
       {
-        heading: '两者都要：Scoring Playmaker 的双职责预算',
-        paragraphs: [
-          'The Scoring Playmaker direction carries scoring and creation together — the most complex budget of the four directions. Attributes and badges must cover two offensive jobs, so each one is thinner than a specialist\'s, and defense is usually what pays for the difference.',
-          'Choose it because you genuinely do both at a high level, not because you cannot decide between the two sides of scoring vs playmaking. If your honest profile is "great scorer, average passer" or the reverse, a single-responsibility direction turns the same budget into a higher ceiling.',
-        ],
-      },
-      {
-        heading: '三问自查：定位你的后卫身份',
+        heading: 'Three questions that decide it for you',
         bullets: [
           {
             label: 'Q1 — When the set breaks down, what do you do?',
@@ -539,33 +509,21 @@ export const decisionGuides: DecisionGuide[] = [
             body: 'Yes → the Scoring Playmaker\'s thinner defense budget is workable. No → think carefully before carrying dual offensive responsibility.',
           },
           {
-            label: 'Q3 — Which mode do you actually play?',
-            body: 'Park → scoring-first creation is the currency. Rec with random teammates → value that survives without the ball matters more, so weight the playmaking side — or a wing direction — higher.',
+            label: 'Q3 — Do you actually do both at a high level?',
+            body: 'Yes → Scoring Playmaker. No → a single-responsibility direction turns the same budget into a higher ceiling.',
           },
         ],
       },
       {
-        heading: '在 Planner 里定方向',
+        heading: 'Mode split: Rec vs Park vs Pro-Am',
         paragraphs: [
-          'Reading settles the scoring vs playmaking 2k27 question; the planner turns it into a direction. The preset button in the Planner section below opens the three-question planner with PG, Rec, and Shooting + Playmaking already filled in, so the recommendation appears immediately with its strengths and trade-offs spelled out. Change the mode to Park to see how the same priorities answer differently — the preset is a starting point, not a locked answer.',
-          'Tool tips: the planner fits a 320 × 568 screen and shows your answer below the tool. If it repeatedly steers you away from Scoring Playmaker, your real priority is not dual responsibility — that is a useful result too.',
+          'Park rewards scoring-first creation — self-generated offense is the currency. Rec with random teammates rewards value that survives without the ball, so weight the playmaking side — or a wing direction — higher. In Pro-Am, with a coach and set roles, your answer should follow the role the team assigns: a designated creator absorbs scoring-first costs, a secondary handler does not.',
         ],
       },
       {
-        heading: '相关决策指南',
-        bullets: [
-          {
-            label: 'Guard vs Wing',
-            body: 'If the real question is whether you should be a guard at all, the <a href="/nba-2k27/decision/guard-vs-wing" class="text-primary underline">guard vs wing</a> guide covers ball dominance and positional fit first.',
-          },
-          {
-            label: 'Which build direction fits you',
-            body: 'The four-question <a href="/nba-2k27/decision/which-build-direction-fits-you" class="text-primary underline">direction walkthrough</a> sorts you across all four directions, including the two wing options.',
-          },
-          {
-            label: 'Best build direction for Rec',
-            body: 'Mode decides how these priorities translate — the <a href="/nba-2k27/decision/best-build-direction-for-rec" class="text-primary underline">Rec guide</a> ranks directions by team fit in random lineups.',
-          },
+        heading: 'Take your answer into the Planner',
+        paragraphs: [
+          'Reading settles the question; the planner turns it into a direction. Answer the three questions above, then open the <a href="/nba-2k27/planner?position=PG&mode=Rec&priorities=Shooting%2BPlaymaking" class="text-primary underline">Planner with the PG · Rec · Shooting + Playmaking preset</a> — enter your position, mode, and priorities, and the recommendation with its trade-offs appears below the tool. Change any input to test other directions; the preset is a starting point, not a locked answer. For the ball-dominance axis behind this choice, see <a href="/nba-2k27/decision/guard-vs-wing" class="text-primary underline">guard vs wing</a>.',
         ],
       },
     ],
