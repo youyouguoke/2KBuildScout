@@ -104,5 +104,16 @@ export const content: BuildContent = {
         { label: 'From direction to numbers', body: 'The NBA 2K27 center build guide turns the paint anchor trade-offs into height, wingspan, and attribute allocations.' },
       ],
     },
+    {
+      heading: 'Compare with the Defensive Anchor direction',
+      paragraphs: [
+        'A paint anchor and the Defensive Anchor direction share the same defensive-first skeleton — rim protection and defensive rebounding above everything — but they diverge in role width and matchrun context. If you want the anchor identity with a different on-court wrapper (or the planner keeps returning Defensive Anchor for your inputs), read the sibling direction page before locking the budget:',
+      ],
+      cta: {
+        href: '/nba-2k27/builds/defensive-anchor',
+        label: 'Open the Defensive Anchor build direction',
+        note: 'Compare the two anchor-type directions side by side, then re-run the planner with your own priorities to confirm which one fits.',
+      },
+    },
   ],
 };
