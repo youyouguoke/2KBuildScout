@@ -142,69 +142,47 @@ export const decisionGuides: DecisionGuide[] = [
       'The best build direction for solo rec in NBA 2K27, conclusion first: the three values that stay yours in solo queue, when squad rankings stop applying, and a Solo Rec planner preset for your solo rec build 2k27.',
     h1: 'Best NBA 2K27 Build Direction for Solo Rec',
     intro:
-      'The best build direction for solo rec, in one line: keep defense, rebounding, and off-ball spacing — they are the only values nobody can take from you. This solo rec build direction page covers only the solo-queue call, runs it through the three-question planner with the Solo Rec preset, and leaves the squad ranking on the Rec guide.',
+      'The best build direction for solo rec in one line: keep defense, rebounding, and off-ball spacing — the only values nobody can take from you. This page covers only the solo-queue call.',
     sections: [
       {
-        heading: '结论先行：单排里仍归你的三类价值（防守/篮板/无球空间）',
+        heading: 'One-line answer for solo queue',
         paragraphs: [
-          'If you read only one section, read this one. A solo rec build 2k27 should be judged on exactly three currencies, because they are the only ones you produce without a single teammate\'s help: defense, rebounding, and off-ball spacing.',
-        ],
-        bullets: [
-          {
-            label: '防守 (Defense)',
-            body: 'Your closeouts, contests, and switches are yours alone. In the 2k27 solo rec best build call, defense never depends on rotation — because solo queue has none.',
-          },
-          {
-            label: '篮板 (Rebounding)',
-            body: 'Every miss is a loose possession, and positioning plus physicals let you claim it without help. Rebounding is guaranteed solo rec build direction value: it converts even when the offense never runs through you.',
-          },
-          {
-            label: '无球空间 (Off-ball spacing)',
-            body: 'Standing where your defender cannot help is value you create with zero touches. Catch-and-shoot gravity keeps the floor usable for four strangers — and keeps you on it.',
-          },
+          'The best build direction for solo rec 2k27 is Two-Way Wing as the default: shooting that spaces the floor and defense that travels, neither of which needs a single teammate\'s cooperation. If you would rather trade touches for guaranteed impact, Defensive Anchor is the safer solo alternative; if your shot creation is genuinely elite, Scoring Playmaker can work — but it is the highest-variance solo pick.',
+          'Everything below explains why that ordering holds when you queue alone and what each direction costs you. This page deliberately does not repeat the squad-Rec ranking; that lives on the <a href="/nba-2k27/decision/best-build-direction-for-rec" class="text-primary underline">teamed Rec guide</a>.',
         ],
       },
       {
-        heading: '什么时候组排排名不再适用',
+        heading: 'Why solo rec differs from teamed rec',
         paragraphs: [
-          'The shared ranking of Two-Way Wing, Defensive Anchor, and Scoring Playmaker was built for squad fit, and it stays valid as long as your teammates space, screen, and finish what you create. It stops applying the moment you queue alone: creation-heavy value assumes coordination, and solo queue removes coordination.',
-          'The practical signal is simple. If you cannot name who will set your screens before tip-off, weight coordination-dependent value down and the three currencies above up. Everything else in that ranking — why shooting and defense translate — still holds for a solo rec build direction.',
+          'In teamed Rec you can assume someone spaces, screens, and finishes what you create. In solo queue those assumptions vanish, so value splits into two kinds: value you produce entirely by yourself — contests, closeouts, rebounds, catch-and-shoot gravity — and value that only exists if strangers coordinate around you.',
+          'Solo rec therefore weights the first kind up and the second kind down. A playmaker\'s assist assumes a teammate finishes; a shooter\'s spacing assumes nobody needs to be scripted into a set. If you cannot name who sets your screens before tip-off, build for the possessions you control alone — that is the entire solo rec build direction logic in one weighting decision.',
         ],
       },
       {
-        heading: '打开规划器：Solo Rec 预设',
+        heading: 'Direction 1 for solo: what it buys and its risk',
         paragraphs: [
-          'This page reuses the site\'s three-question planner instead of asking you to re-derive anything. The planner button on this page opens it with the Solo Rec preset already loaded: mode set to Solo Rec so the recommendation logic assumes random teammates and no communication. Enter your position and your priorities, and it returns a build direction with the trade-offs spelled out.',
-          'Tool tips: the planner inputs are sized to fit a 320 × 568 screen and stay fully visible on desktop, and your answer is displayed below the tool. The preset is a starting point for a solo rec build, not a locked answer — change any of the three inputs to test other directions.',
+          'Two-Way Wing is the solo default. What it buys: switchable defense and off-ball shooting — two currencies you spend every possession without asking anyone for the ball, which is exactly why it survives random lineups. It fits any of the five positions a solo queue draft hands you.',
+          'Its risk is honest: nothing elite. You will not carry a broken offense alone, and in a game where all four teammates go cold, your steady-but-moderate profile may not be enough to drag the team over the line. Pick it if you can accept influence over dominance.',
         ],
       },
       {
-        heading: '单排放弃什么',
+        heading: 'Direction 2 for solo: what it buys and its risk',
         paragraphs: [
-          'In one sentence: a teammate-proof solo rec build gives up offensive usage and creation ceiling — you live off catch-and-shoot looks, putbacks, and stops instead of designed touches — and the full trade-off breakdown stays on the Rec (squad) guide at /nba-2k27/decision/best-build-direction-for-rec rather than being repeated here.',
+          'Defensive Anchor is the guaranteed-impact solo pick. What it buys: rim protection and defensive rebounding, the two jobs random teammates most reliably leave undone. Every miss becomes your possession, and your value never depends on a single designed touch.',
+          'Its risk: offense runs through other people entirely. If your random teammates cannot score, your stops keep games close without ever closing them, and a bad shooting night from the lineup turns your quiet dominance into a loss anyway. Pick it if fewer touches do not bother you.',
         ],
       },
       {
-        heading: '下一步：把方向带进对应构筑指南',
+        heading: 'What to avoid solo',
         paragraphs: [
-          'Once the planner hands you a direction, carry it into the matching build direction guide at /nba-2k27/guides. Each guide documents who the direction is for, its strengths, its trade-offs, and the evidence behind it — so your solo rec build direction becomes a concrete attribute budget instead of a hunch.',
+          'Avoid centering your solo rec build on creation-heavy value: a Shot-Creating Guard profile concentrates the budget into self-created offense and pays with thin defense that nobody covers for you in solo queue. Avoid it unless your shot creation is genuinely elite — otherwise you spend the game watching strangers miss while donating points on the other end.',
+          'Also avoid treating solo like a squad game: builds that assume set plays, called screens, or a designated creator multiply poorly without communication. Weight the currencies you spend alone — defense, rebounding, spacing — above everything that needs coordination.',
         ],
       },
       {
-        heading: '常见问题',
-        bullets: [
-          {
-            label: 'What is the best build direction for solo rec in NBA 2K27?',
-            body: 'Two-Way Wing is the default answer to the best build direction for solo rec: its shooting and defensive value does not depend on teammates. Defensive Anchor is the safest high-impact pick if you accept fewer touches.',
-          },
-          {
-            label: 'Should a solo rec build 2k27 be a scoring build?',
-            body: 'Only if your shot creation is genuinely elite. Otherwise you spend most of the game watching strangers miss while your thin defense donates points every possession.',
-          },
-          {
-            label: 'Does the 2k27 solo rec best build change after patches?',
-            body: 'The decision logic — value you control, team fit, trade-offs — stays stable. Exact attribute thresholds may shift as testing data arrives, and each direction guide on /nba-2k27/guides tracks that.',
-          },
+        heading: 'Decide and open the Planner',
+        paragraphs: [
+          'You have the solo answer: default to Two-Way Wing, take Defensive Anchor for guaranteed impact, and skip creation-first profiles unless your shot creation is elite. Open the <a href="/nba-2k27/planner?position=SF&mode=Rec&priorities=Defense%2BShooting" class="text-primary underline">Build Planner with the solo Rec preset</a>, enter your height-informed position, mode, and priorities, and the direction with its trade-offs appears below the tool — the inputs stay visible on a 320 × 568 screen and on desktop. Change any input to test other directions; the preset is a starting point, not a locked answer.',
         ],
       },
     ],
