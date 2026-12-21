@@ -257,15 +257,15 @@ export const decisionGuides: DecisionGuide[] = [
         heading: 'What the guard side adds: initiation, pick-and-roll, pace',
         bullets: [
           {
-            label: '持球发起 (on-ball initiation)',
+            label: 'On-ball initiation',
             body: 'Guard directions like Scoring Playmaker and Shot-Creating Guard put the offense through you. You decide pace, you decide matchups, and your handle keeps working even when the set breaks down.',
           },
           {
-            label: '挡拆 (pick-and-roll)',
+            label: 'Pick-and-roll',
             body: 'Coming off a screen with a live dribble is the highest-leverage action in Rec and Park. It needs ball handling and playmaking together — budget that wing directions do not concentrate.',
           },
           {
-            label: '节奏 (pace control)',
+            label: 'Pace control',
             body: 'A guard dictates when the game speeds up and slows down. Wings receive pace; guards create it. If controlling tempo sounds like fun rather than pressure, the guard vs wing answer is probably guard.',
           },
         ],
@@ -274,15 +274,15 @@ export const decisionGuides: DecisionGuide[] = [
         heading: 'What the wing side adds: size, switching, off-ball finishing',
         bullets: [
           {
-            label: '体型 (size)',
+            label: 'Size and frame',
             body: 'Wing builds carry more height and physicality. That shows up as contest resistance, finishing through contact, and matchups you simply do not lose because of measurements.',
           },
           {
-            label: '换防 (switching)',
+            label: 'Switch defense',
             body: 'A wing can slide across two or three positions without the scheme collapsing. <a href="/nba-2k27/builds/two-way-wing" class="text-primary underline">Two-Way Wing</a> is built exactly for this: enough defense and physicals to switch, enough shooting to stay on the floor.',
           },
           {
-            label: '无球终结 (off-ball finishing)',
+            label: 'Off-ball finishing',
             body: 'Catch-and-shoot, cutting, putbacks — value that exists with zero touches designed for you. In random lineups this is the most teammate-proof currency there is.',
           },
         ],
@@ -291,11 +291,11 @@ export const decisionGuides: DecisionGuide[] = [
         heading: 'What each side gives up, side by side',
         bullets: [
           {
-            label: '后卫放弃的',
+            label: 'What the guard side gives up',
             body: 'Defense and size. Concentrating the budget into creation leaves the point-of-attack assignments thin, and light defense gets exposed possession after possession in 5-on-5.',
           },
           {
-            label: '侧翼放弃的',
+            label: 'What the wing side gives up',
             body: 'Offense runs through someone else. No designed isolation, fewer shot-creation touches, and a stat line that rewards team play over highlight play.',
           },
         ],
