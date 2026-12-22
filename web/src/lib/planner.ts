@@ -5,6 +5,49 @@ export interface RecommendationInput {
   position: string;
   mode: string;
   priorities: string[];
+  /** Optional named preset (see PLANNER_PRESETS). Fields the caller leaves blank fall back to the preset. */
+  preset?: string;
+}
+
+/**
+ * Deep-linkable planner presets.
+ *
+ * Query contract build pages use to hand a runnable preset to the planner:
+ *   /nba-2k27/planner?preset=<id>&position=<POS>&mode=<Mode>&priorities=<a>,<b>
+ * The planner page already auto-runs once position, mode and priorities are
+ * all present, and POST /api/v1/:version/planner/recommend also accepts
+ * `preset` directly. Presets only route to existing researched cards: they
+ * never introduce new attribute numbers, and anything unverified stays
+ * labeled unverified.
+ */
+export interface PlannerPreset {
+  id: string;
+  label: string;
+  description: string;
+  position: string;
+  mode: string;
+  priorities: string[];
+}
+
+export const PLANNER_PRESETS: Record<string, PlannerPreset> = {
+  'stretch-defender': {
+    id: 'stretch-defender',
+    label: 'Stretch Defender',
+    description:
+      'A defense-first Rec wing that keeps perimeter shooting to stretch the floor: the stretch-four skill set applied on the wing.',
+    position: 'sf',
+    mode: 'rec',
+    priorities: ['defense', 'shooting'],
+  },
+};
+
+export function resolvePreset(id: string): PlannerPreset | null {
+  const key = String(id)
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_]+/g, '-');
+  if (!Object.prototype.hasOwnProperty.call(PLANNER_PRESETS, key)) return null;
+  return PLANNER_PRESETS[key];
 }
 
 export type MatchType = 'EXACT' | 'PARTIAL' | 'RELATED' | 'NONE';
@@ -144,9 +187,18 @@ export async function recommend(
   versionId: number,
   input: Omit<RecommendationInput, 'game_version'>
 ) {
-  const position = input.position.toLowerCase();
-  const modeRaw = input.mode.toLowerCase();
-  const priorities = input.priorities.map((p) => p.toLowerCase()).sort();
+  // A preset fills only the fields the caller left blank; explicit inputs
+  // always win, so a preset acts as a default, not an override.
+  const preset = input.preset ? resolvePreset(input.preset) : null;
+  const position = (input.position || preset?.position || '').toLowerCase();
+  const modeRaw = (input.mode || preset?.mode || '').toLowerCase();
+  const priorities = (
+    (input.priorities && input.priorities.length > 0
+      ? input.priorities
+      : preset?.priorities) ?? []
+  )
+    .map((p) => p.toLowerCase())
+    .sort();
 
   // Position not sure
   if (position === 'not_sure') {
