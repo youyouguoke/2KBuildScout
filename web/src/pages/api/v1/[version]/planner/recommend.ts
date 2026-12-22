@@ -1,6 +1,11 @@
 import type { APIRoute } from 'astro';
 import { success, error } from '@/lib/response';
-import { getVersionId, recommend } from '@/lib/planner';
+import {
+  getVersionId,
+  recommend,
+  resolvePreset,
+  PLANNER_PRESETS,
+} from '@/lib/planner';
 
 export const prerender = false;
 
@@ -33,11 +38,27 @@ export const POST: APIRoute = async ({ params, request, locals }) => {
     return error('INVALID_REQUEST', 'Invalid JSON body', 400);
   }
 
-  const position = String(body.position ?? '').toLowerCase();
-  const mode = String(body.mode ?? '').toLowerCase();
-  const priorities = Array.isArray(body.priorities)
-    ? body.priorities.map((p: unknown) => String(p).toLowerCase())
-    : [];
+  // Preset contract: `preset` names a runnable direction (see PLANNER_PRESETS
+  // in web/src/lib/planner.ts). Explicit position/mode/priorities fields
+  // override the preset, so it behaves as a default rather than a lock-in.
+  const preset = body.preset ? resolvePreset(String(body.preset)) : null;
+  if (body.preset && !preset) {
+    return error(
+      'INVALID_PRESET',
+      `Unknown preset: ${String(body.preset)}. Valid presets: ${Object.keys(PLANNER_PRESETS).join(', ')}`,
+      400
+    );
+  }
+
+  const position = String(body.position ?? preset?.position ?? '').toLowerCase();
+  const mode = String(body.mode ?? preset?.mode ?? '').toLowerCase();
+  const rawPriorities =
+    Array.isArray(body.priorities) && body.priorities.length > 0
+      ? body.priorities
+      : preset?.priorities;
+  const priorities = (rawPriorities ?? []).map((p: unknown) =>
+    String(p).toLowerCase()
+  );
 
   if (!VALID_POSITIONS.includes(position)) {
     return error('INVALID_POSITION', 'Invalid position value', 400);
@@ -62,5 +83,5 @@ export const POST: APIRoute = async ({ params, request, locals }) => {
     mode,
     priorities,
   });
-  return success(result);
+  return success(preset ? { ...result, preset: preset.id } : result);
 };
