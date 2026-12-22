@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { success, error } from '@/lib/response';
-import { getVersionId, recommend } from '@/lib/planner';
+import { getPlannerPreset, getVersionId, recommend } from '@/lib/planner';
 
 export const prerender = false;
 
@@ -33,11 +33,25 @@ export const POST: APIRoute = async ({ params, request, locals }) => {
     return error('INVALID_REQUEST', 'Invalid JSON body', 400);
   }
 
-  const position = String(body.position ?? '').toLowerCase();
-  const mode = String(body.mode ?? '').toLowerCase();
-  const priorities = Array.isArray(body.priorities)
-    ? body.priorities.map((p: unknown) => String(p).toLowerCase())
-    : [];
+  let presetFromQuery = '';
+  try {
+    presetFromQuery = new URL(request.url).searchParams.get('preset') ?? '';
+  } catch {
+    presetFromQuery = '';
+  }
+  const presetRaw = String(body.preset ?? presetFromQuery ?? '').trim();
+  const preset = presetRaw ? getPlannerPreset(presetRaw) : null;
+  if (presetRaw && !preset) {
+    return error('INVALID_PRESET', `Unknown planner preset: ${presetRaw}`, 400);
+  }
+
+  const position = String(preset?.query.position ?? body.position ?? '').toLowerCase();
+  const mode = String(preset?.query.mode ?? body.mode ?? '').toLowerCase();
+  const priorities = preset
+    ? preset.priorities.map((p) => p.toLowerCase())
+    : Array.isArray(body.priorities)
+      ? body.priorities.map((p: unknown) => String(p).toLowerCase())
+      : [];
 
   if (!VALID_POSITIONS.includes(position)) {
     return error('INVALID_POSITION', 'Invalid position value', 400);
@@ -61,6 +75,7 @@ export const POST: APIRoute = async ({ params, request, locals }) => {
     position,
     mode,
     priorities,
+    preset: preset?.id,
   });
   return success(result);
 };
