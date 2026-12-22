@@ -5,6 +5,7 @@ export interface RecommendationInput {
   position: string;
   mode: string;
   priorities: string[];
+  preset?: string;
 }
 
 export type MatchType = 'EXACT' | 'PARTIAL' | 'RELATED' | 'NONE';
@@ -139,11 +140,147 @@ function classifyPriorities(
   };
 }
 
+/** Preset id and query contract the build page can deep-link. */
+export const STRETCH_DEFENDER_PRESET_ID = 'stretch-defender';
+
+export interface PlannerPreset {
+  id: string;
+  direction: string;
+  position: string;
+  mode: string;
+  priorities: string[];
+  query: {
+    preset: string;
+    position: string;
+    mode: string;
+    priorities: string;
+  };
+  queryString: string;
+  deepLink: string;
+  buildPath: string;
+}
+
+export const PLANNER_PRESETS: Record<string, PlannerPreset> = {
+  'stretch-defender': {
+    id: STRETCH_DEFENDER_PRESET_ID,
+    direction: 'Stretch Defender',
+    position: 'pf',
+    mode: 'rec',
+    priorities: ['shooting', 'defense'],
+    query: {
+      preset: STRETCH_DEFENDER_PRESET_ID,
+      position: 'PF',
+      mode: 'Rec',
+      priorities: 'shooting,defense',
+    },
+    queryString:
+      'preset=stretch-defender&position=PF&mode=Rec&priorities=shooting,defense',
+    deepLink:
+      '/nba-2k27/planner?preset=stretch-defender&position=PF&mode=Rec&priorities=shooting,defense',
+    buildPath: '/nba-2k27/builds/stretch-defender',
+  },
+};
+
+export function getPlannerPreset(id: string | undefined | null): PlannerPreset | null {
+  if (id == null || String(id).trim() === '') return null;
+  const key = String(id).toLowerCase().trim().replace(/[\s_]+/g, '-');
+  if (key === 'stretchdefender') return PLANNER_PRESETS[STRETCH_DEFENDER_PRESET_ID];
+  return PLANNER_PRESETS[key] ?? null;
+}
+
+export function listPlannerPresets(): PlannerPreset[] {
+  return Object.values(PLANNER_PRESETS);
+}
+
+const STRETCH_DEFENDER_WHY =
+  'A stretch defender is the stretch-four direction: a power forward who spaces the floor and still guards in Rec. Existing PF evidence treats a stretch direction as separate from a rebounding, rim-protection big.';
+
+const STRETCH_DEFENDER_GIVE_UP =
+  'You give up a pure interior big and a pure shooter, because shooting and defense have to share the build. Attribute ratings and badge counts for this direction stay unverified.';
+
+function stretchDefenderTradeoff(preset: PlannerPreset) {
+  return {
+    result_type: 'CLOSEST_DIRECTION' as ResultType,
+    match_type: 'RELATED' as MatchType,
+    preset_id: preset.id,
+    query: preset.query,
+    query_string: preset.queryString,
+    deep_link: preset.deepLink,
+    build_path: preset.buildPath,
+    fallback_used: false,
+    confidence: 'low',
+    confidence_label: 'Low confidence',
+    verification_status: 'unverified',
+    tradeoff: {
+      direction: preset.direction,
+      also_called: 'stretch four',
+      position: preset.query.position,
+      mode: preset.query.mode,
+      priorities: preset.priorities,
+      why: STRETCH_DEFENDER_WHY,
+      give_up: STRETCH_DEFENDER_GIVE_UP,
+      confidence: 'low',
+      confidence_label: 'Low confidence',
+      verification_status: 'unverified',
+    },
+    card: {
+      id: 0,
+      code: 'PRESET-STRETCH-DEFENDER',
+      direction: preset.direction,
+      position: preset.query.position,
+      mode: preset.query.mode,
+      who_is_it_for:
+        'For Rec power forwards who want a stretch four that still guards: a stretch defender direction, not a verified attribute template.',
+      strengths: [
+        'Spaces the floor from the power forward spot in Rec',
+        'Keeps a defensive job, which is the stretch-defender ask rather than a shoot-only stretch four',
+      ],
+      trade_offs: [
+        'Shooting investment comes out of defense, rebounding, finishing, or physical tools',
+        'Not the researched Defensive Big, which stays a rebounding and rim-protection direction',
+        'Attribute ratings and badge counts for this direction stay unverified',
+      ],
+      verification_status: 'unverified',
+      confidence: 'low',
+      is_recommendable: true,
+      display_priority: 4,
+      last_verified_at: null,
+    },
+    copy: {
+      title: 'Closest Direction',
+      body:
+        'Stretch Defender is the stretch-four direction: a power forward who spaces the floor and still guards in Rec. You give up a pure interior big and a pure shooter, because shooting and defense have to share the build. Low confidence: attribute ratings and badge counts stay unverified.',
+      status: 'draft' as const,
+    },
+  };
+}
+
+function matchStretchDefenderPreset(
+  input: Partial<Omit<RecommendationInput, 'game_version'>>
+) {
+  const preset = PLANNER_PRESETS[STRETCH_DEFENDER_PRESET_ID];
+  if (getPlannerPreset(input.preset)?.id === preset.id) {
+    return stretchDefenderTradeoff(preset);
+  }
+
+  const position = (input.position ?? '').toLowerCase();
+  const mode = (input.mode ?? '').toLowerCase();
+  const priorities = (input.priorities ?? []).map((p) => String(p).toLowerCase()).sort();
+  const contract = preset.priorities.map((p) => p.toLowerCase()).sort();
+  if (position === preset.position && mode === preset.mode && arraysEqual(priorities, contract)) {
+    return stretchDefenderTradeoff(preset);
+  }
+  return null;
+}
+
 export async function recommend(
   db: Queryable,
   versionId: number,
   input: Omit<RecommendationInput, 'game_version'>
 ) {
+  const stretchTradeoff = matchStretchDefenderPreset(input);
+  if (stretchTradeoff) return stretchTradeoff;
+
   const position = input.position.toLowerCase();
   const modeRaw = input.mode.toLowerCase();
   const priorities = input.priorities.map((p) => p.toLowerCase()).sort();

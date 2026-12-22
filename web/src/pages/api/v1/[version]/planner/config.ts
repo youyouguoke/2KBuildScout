@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { success, error } from '@/lib/response';
-import { getVersionId } from '@/lib/planner';
+import { getVersionId, listPlannerPresets } from '@/lib/planner';
 
 export const prerender = false;
 
@@ -59,5 +59,19 @@ export const GET: APIRoute = async ({ params, locals }) => {
         ],
       },
     ],
+    presets:
+      version === '2k27'
+        ? listPlannerPresets().map((preset) => ({
+            id: preset.id,
+            direction: preset.direction,
+            position: preset.query.position,
+            mode: preset.query.mode,
+            priorities: [...preset.priorities],
+            query: preset.query,
+            query_string: preset.queryString,
+            deep_link: preset.deepLink,
+            build_path: preset.buildPath,
+          }))
+        : [],
   });
 };
