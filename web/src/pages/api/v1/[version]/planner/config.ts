@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { success, error } from '@/lib/response';
-import { getVersionId } from '@/lib/planner';
+import { getVersionId, PLANNER_PRESETS } from '@/lib/planner';
 
 export const prerender = false;
 
@@ -15,8 +15,25 @@ export const GET: APIRoute = async ({ params, locals }) => {
     return error('VERSION_NOT_FOUND', 'Game version not found', 404);
   }
 
+  // Presets are the explicit deep-link contract for build pages: each entry
+  // can be opened on the planner page as deep_link, or posted to
+  // /planner/recommend with `preset: <id>`.
   return success({
     game_version: version.toUpperCase(),
+    presets: Object.values(PLANNER_PRESETS).map((preset) => {
+      const position = preset.position.toUpperCase();
+      const mode = preset.mode.charAt(0).toUpperCase() + preset.mode.slice(1);
+      const priorities = [...preset.priorities];
+      return {
+        id: preset.id,
+        label: preset.label,
+        description: preset.description,
+        position,
+        mode,
+        priorities,
+        deep_link: `/nba-2k27/planner?preset=${preset.id}&position=${position}&mode=${mode}&priorities=${priorities.join(',')}`,
+      };
+    }),
     questions: [
       {
         id: 'position',
