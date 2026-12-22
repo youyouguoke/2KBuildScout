@@ -59,16 +59,20 @@ const howToSchema = {
 
 <Layout title={title} description={description}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(howToSchema)} />
-  <main class="max-w-[900px] mx-auto px-5 md:px-6 py-10 md:py-16" data-version={version}>
+  <main class="tool-page max-w-[900px] mx-auto px-5 md:px-6 py-3 md:py-10" data-version={version}>
+    <div class="text-center">
+      <h1 class="font-headline text-2xl md:text-3xl text-on-surface mb-1">NBA 2K27 Build Planner</h1>
+      <p class="tool-hint text-on-surface-variant mx-auto mb-3">Pick a position, a mode, and up to two priorities.</p>
+    </div>
     <!-- Header -->
-    <div class="text-center mb-8">
-      <div class="font-label-caps text-on-surface-variant mb-2 flex items-center justify-center gap-2">
+    <div class="text-center mb-3">
+      <div class="font-label-caps text-on-surface-variant mb-1 flex items-center justify-center gap-2">
         <span>NBA 2K27</span>
         <span class="material-symbols-outlined text-sm">chevron_right</span>
         <span class="text-primary">Build Planner</span>
       </div>
-      <div class="w-full max-w-md mx-auto mb-6">
-        <div class="flex justify-between font-data-mono text-on-surface-variant mb-2">
+      <div class="w-full max-w-md mx-auto">
+        <div class="flex justify-between font-data-mono text-on-surface-variant mb-1">
           <span id="step-label">Step 1 of 3</span>
           <span id="step-percent">33%</span>
         </div>
@@ -80,11 +84,9 @@ const howToSchema = {
 
     <!-- Step 1: Position -->
     <section id="step-1" class="step-section">
-      <div class="text-center mb-8">
-        <h1 class="font-headline text-2xl md:text-3xl text-on-surface mb-2">What position do you expect to play?</h1>
-        <p class="text-on-surface-variant">Pick the position you expect to use most often. You can change this later.</p>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+      <h2 class="font-headline text-lg text-on-surface mb-1 text-center">What position do you expect to play?</h2>
+      <p class="text-sm text-on-surface-variant text-center mb-2">Pick the position you expect to use most often. You can change this later.</p>
+      <div class="tool-inputs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-4">
         {positions.map((p) => (
           <button type="button" class="position-card step-card group relative" data-value={p.code}>
             <div class="font-headline text-3xl text-primary mb-1">{p.code}</div>
@@ -105,11 +107,9 @@ const howToSchema = {
 
     <!-- Step 2: Mode -->
     <section id="step-2" class="step-section hidden">
-      <div class="text-center mb-8">
-        <h1 class="font-headline text-2xl md:text-3xl text-on-surface mb-2">Where will you play most?</h1>
-        <p class="text-on-surface-variant">Different modes reward different build priorities.</p>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8" id="mode-list">
+      <h2 class="font-headline text-lg text-on-surface mb-1 text-center">Where will you play most?</h2>
+      <p class="text-sm text-on-surface-variant text-center mb-2">Different modes reward different build priorities.</p>
+      <div class="tool-inputs grid grid-cols-1 md:grid-cols-2 gap-3 mb-4" id="mode-list">
         {modes.map((m) => (
           <button type="button" class="mode-card step-card relative overflow-hidden text-left" data-value={m.code}>
             <div class="absolute inset-0 bg-gradient-to-br from-surface-container to-surface-container-high opacity-50"></div>
@@ -141,21 +141,12 @@ const howToSchema = {
 
     <!-- Step 3: Priority -->
     <section id="step-3" class="step-section hidden">
-      <div class="mb-6">
-        <div class="flex items-center justify-between mb-2">
-          <span class="font-label-caps text-primary tracking-widest uppercase">Step 3 of 3</span>
-          <span class="font-data-mono text-on-surface-variant" id="selection-counter">0 of 2 selected</span>
-        </div>
-        <div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
-          <div class="h-full bg-primary w-full relative">
-            <div class="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-r from-transparent to-white/50 blur-[2px]"></div>
-          </div>
-        </div>
+      <div class="flex items-center justify-between mb-1">
+        <h2 class="font-headline text-lg text-on-surface">What matters most to you?</h2>
+        <span class="font-data-mono text-on-surface-variant" id="selection-counter">0 of 2 selected</span>
       </div>
-      <h1 class="font-headline text-2xl md:text-3xl text-on-surface mb-2">What matters most to you?</h1>
-      <p class="text-on-surface-variant mb-8">Choose up to two priorities to focus your build.</p>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8" id="priority-grid">
+      <p class="text-sm text-on-surface-variant mb-2">Choose up to two priorities to focus your build.</p>
+      <div class="tool-inputs grid grid-cols-1 md:grid-cols-2 gap-3 mb-4" id="priority-grid">
         {priorities.map((p) => (
           <button type="button" class="priority-card" data-value={p.value}>
             <div class="icon-container mt-1 text-on-surface-variant transition-colors">
@@ -182,8 +173,8 @@ const howToSchema = {
       Recommendations are directional, not guarantees.
     </p>
 
-    <!-- Result -->
-    <section id="result" class="hidden mt-10"></section>
+    <!-- Answer renders below the tool, not beside or above the inputs. -->
+    <section id="result" class="tool-answer hidden mt-6"></section>
   </main>
 </Layout>
 
@@ -475,6 +466,9 @@ const howToSchema = {
   function renderResult(data: any) {
     const container = $('#result');
     if (!container) return;
+    container.classList.remove('hidden');
+    const toolMain = container.closest('main');
+    if (toolMain) toolMain.appendChild(container);
 
     const resultType = data.result_type;
     const matchType = data.match_type;
@@ -550,8 +544,8 @@ const howToSchema = {
       const tryAgainBtn = `<button type="button" class="btn-secondary w-full" id="try-again-btn">Try Another Build</button>`;
 
       container.innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-7 flex flex-col gap-6">
+        <div class="flex flex-col gap-6">
+          <div class="flex flex-col gap-6">
             <div class="bg-surface-container-low border border-outline-variant rounded-lg p-6 md:p-8">
               <div class="flex items-center gap-2 mb-4">
                 <span class="font-label-caps ${isClosest ? 'text-tertiary' : 'text-success'} tracking-widest uppercase">${escapeHtml(title)}</span>
@@ -591,7 +585,7 @@ const howToSchema = {
             </div>
           </div>
 
-          <div class="lg:col-span-5 flex flex-col gap-6">
+          <div class="flex flex-col gap-6">
             <div class="bg-surface-container-low border border-outline-variant rounded-lg p-6 h-full flex flex-col">
               <h3 class="font-headline text-lg text-on-surface mb-4 flex items-center gap-2">
                 <span class="material-symbols-outlined text-primary">policy</span>
@@ -644,9 +638,6 @@ const howToSchema = {
     }
 
     container.classList.remove('hidden');
-    document.querySelectorAll('.step-section').forEach((el) => el.classList.add('hidden'));
-    const nav = $('.flex.justify-between');
-    if (nav) nav.classList.add('hidden');
 
     const label = $('#step-label');
     if (label) label.textContent = 'Result';
@@ -723,9 +714,7 @@ const howToSchema = {
         `;
         container.classList.remove('hidden');
       }
-      document.querySelectorAll('.step-section').forEach((el) => el.classList.add('hidden'));
-      const nav = $('.flex.justify-between');
-      if (nav) nav.classList.add('hidden');
+      document.querySelectorAll('.step-section').forEach((el) => el.classList.remove('hidden'));
       const label = $('#step-label');
       if (label) label.textContent = 'Result';
       const percent = $('#step-percent');
