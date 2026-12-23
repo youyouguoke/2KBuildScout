@@ -30,6 +30,13 @@ const env = (Astro.locals as any).runtime?.env ?? (Astro.locals as any).env;
 const version = '2k27';
 const { slug } = Astro.params;
 
+// Paint Anchor was merged into Defensive Anchor; the old URL 301s to it.
+// (_redirects covers static serving; this guard covers the SSR route if the
+// Pages Function shadows the static redirect file.)
+if (slug === 'paint-anchor') {
+  return Astro.redirect('/nba-2k27/builds/defensive-anchor', 301);
+}
+
 let card: Awaited<ReturnType<typeof getCardBySlug>> = null;
 let evidence: Awaited<ReturnType<typeof getEvidenceForCard>> = [];
 let insights: Awaited<ReturnType<typeof getInsightsForCard>> = [];
