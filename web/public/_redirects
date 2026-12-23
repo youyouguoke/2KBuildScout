@@ -1,1 +1,7 @@
+# Site-wide URL convention (web/astro.config.mjs): trailingSlash = 'never'.
+# Canonical URLs are the non-trailing-slash paths, which return 200 directly.
+# Trailing-slash variants of the decision guides 301 to their canonical URLs.
 
+/nba-2k27/decision/best-build-direction-for-rec/ /nba-2k27/decision/best-build-direction-for-rec 301
+/nba-2k27/decision/shooting-vs-defense/ /nba-2k27/decision/shooting-vs-defense 301
+/nba-2k27/decision/which-build-direction-fits-you/ /nba-2k27/decision/which-build-direction-fits-you 301
