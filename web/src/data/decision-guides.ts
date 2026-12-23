@@ -43,39 +43,75 @@ export const decisionGuides: DecisionGuide[] = [
     slug: 'best-build-direction-for-rec',
     title: 'Best NBA 2K27 Build Direction for Rec — 2KBuildScout',
     description:
-      'Which NBA 2K27 build direction delivers the most value in Rec? Compare Two-Way Wing, Defensive Anchor, and Scoring Playmaker by team fit, trade-offs, and evidence.',
+      'The best NBA 2K27 build direction for Rec, answered in the first sentence: Two-Way Wing, with Defensive Anchor as the guaranteed-impact alternative — sorted by position and by queue before you commit builder budget.',
     h1: 'Best NBA 2K27 Build Direction for Rec',
     intro:
-      'Rec is a 5-on-5 mode with random teammates, constant switching, and real screen defense. The build that wins Rec is rarely the one with the highest individual ceiling — it is the one whose strengths still work when the lineup around you is a mess.',
+      'Direct answer: the best build direction for Rec in NBA 2K27 is Two-Way Wing — a Small Forward whose shooting spaces the floor and whose defense lets you switch onto whoever the random draft hands you. If your queue keeps giving you lineups with no paint presence, flip to Defensive Anchor at Center and trade touches for guaranteed impact. Everything below justifies that call and re-runs it for each position and each queue, so you can confirm it against your own situation instead of taking one name on faith.',
     sections: [
       {
-        heading: 'Why Rec changes the decision',
+        heading: 'Why the Rec answer is different from the Park answer',
         paragraphs: [
-          'In Park or iso modes, a shot creator can win games alone. In Rec, spacing, screen navigation, rebounding, and off-ball defense decide most possessions. That rewards builds whose value does not depend on having the ball or on teammates covering for them.',
-          'NBA 2K27’s six-discipline builder makes this explicit: you cannot max everything, so Rec pushes you toward the disciplines that translate regardless of teammates — defense, rebounding, and reliable catch-and-shoot scoring.',
+          'Rec games are decided by possession math, not highlight plays. A random lineup misses assignments, loses rebounding battles, and leaves shooters open — so the direction that wins is the one whose contributions land on possessions nobody has to script for you: contesting shots, closing out, securing the board, and knocking down the kick-out.',
+          'The six-discipline builder enforces the same conclusion from the other side. The budget never covers everything, and any discipline you starve gets exposed over four quarters of 5-on-5. Rec therefore favors a balanced two-discipline core — defense plus shooting — over a single spiked discipline that needs teammates to cover its hole.',
         ],
       },
       {
-        heading: 'The three Rec contenders',
+        heading: 'The call by position: PG, SG, SF, PF, C',
         bullets: [
           {
-            label: 'Two-Way Wing (SF)',
-            body: 'The most lineup-proof direction in Rec. Shooting keeps the floor spaced, defense and physicals let you switch across assignments. You will not top any single category, but you fit every lineup you land in.',
+            label: 'PG — Scoring Playmaker, only if you trust the lobby',
+            body: 'A playmaking point guard elevates a decent Rec lineup more than any other pick, because someone has to organize the chaos. Take it if you enjoy that burden; take the wing profile instead if your random teammates historically ignore everything you create.',
           },
           {
-            label: 'Defensive Anchor (C)',
-            body: 'Controls the two things random teammates most often fail at: rim protection and defensive rebounding. Your value shows up on every defensive possession, with or without the ball.',
+            label: 'SG — Two-Way Wing shape, priorities tilted toward Shooting',
+            body: 'At shooting guard the Rec answer is the off-ball version of Two-Way Wing: keep your assignments honest, add enough perimeter scoring to punish closeouts, and let the ball-dominant players fight over touches you never needed.',
           },
           {
-            label: 'Scoring Playmaker (PG)',
-            body: 'The right pick if you want the offense to run through you. You carry creation and scoring, but in solo Rec you are trusting four strangers to use what you create — and to cover for your lighter defensive investment.',
+            label: 'SF — Two-Way Wing, the default answer',
+            body: 'Small Forward is where the recommendation is cleanest. You guard positions two through four, space the floor without demanding sets, and never become the reason a lineup breaks. This is the preset this page ships with.',
+          },
+          {
+            label: 'PF — a rebounding-leaning hybrid',
+            body: 'Power Forwards in random Rec inherit the glass whenever the Center is a perimeter build. Tilt your priorities toward Defense plus Rebounding and you become the safety net that keeps possessions alive; the shooting can wait until your queue reliably gives you a real big.',
+          },
+          {
+            label: 'C — Defensive Anchor, the safest pick on the board',
+            body: 'Center is the one position where the guaranteed-impact direction beats the balanced one. Rim protection and defensive rebounding are the two jobs random teammates least want to do, so a Defensive Anchor never sits idle in Rec.',
           },
         ],
       },
       {
-        heading: 'What to give up',
+        heading: 'The call by queue: solo Rec, teamed Rec, Park, Pro-Am',
+        bullets: [
+          {
+            label: 'Solo Rec queue',
+            body: 'Weight defense up. Nothing you build depends on communication, and the anchor skills travel to every lineup. The solo-specific version of this decision lives in the <a href="/nba-2k27/decision/best-build-direction-for-solo-rec" class="text-primary underline">Solo Rec decision guide</a>.',
+          },
+          {
+            label: 'Teamed Rec with a regular squad',
+            body: 'Weight shooting up. If your squad already commits to defending, your budget buys more as floor spacing, and a Two-Way Wing becomes an offensive connector instead of a safety net.',
+          },
+          {
+            label: 'Park (3v3)',
+            body: 'The Rec ranking relaxes here. Half-court small-sided play rewards self-created offense, so a creation-first guard stops being a liability — this page is about 5-on-5, and the guard identity debate is covered in <a href="/nba-2k27/decision/scoring-vs-playmaking" class="text-primary underline">Scoring vs Playmaking</a>.',
+          },
+          {
+            label: 'Pro-Am',
+            body: 'Follow the role sheet. A coach assigns jobs, so pick the direction that matches yours — anchor if you are the defensive piece, wing scorer if you are a spacer, playmaker only if the offense is genuinely run through you.',
+          },
+        ],
+      },
+      {
+        heading: 'What the Rec pick costs you',
         paragraphs: [
-          'Shot-Creating Guard is a Park-first direction. Its self-created offense is real, but in Rec the defensive cost gets exposed over 5-on-5 possessions, and its value drops sharply when teammates do not space or screen for you.',
+          'Choosing Two-Way Wing means accepting a ceiling: you will finish games influential rather than dominant, and on nights when every teammate goes cold you cannot drag the scoreboard alone. Choosing Defensive Anchor costs more — your offense becomes entirely other people\u0027s problem, and a cold-shooting lineup can turn your wall of stops into a loss anyway.',
+          'The only direction we advise against for Rec is the creation-everything guard: its thin defense is a tax the whole lineup pays for four quarters, and it needs spacing and screening that random queues simply do not provide.',
+        ],
+      },
+      {
+        heading: 'Take the call into the planner',
+        paragraphs: [
+          'The recommendation is already loaded as a preset: open the <a href="/nba-2k27/planner?position=SF&mode=Rec&priorities=Defense%2BShooting" class="text-primary underline">planner with the SF · Rec · Defense + Shooting preset</a> and the direction with its trade-offs appears below the tool. Swap the position input to re-run the same question for PG, PF, or C using the per-position calls above — the planner controls stay usable on a 320 × 568 screen and on desktop.',
         ],
       },
     ],
@@ -83,49 +119,44 @@ export const decisionGuides: DecisionGuide[] = [
       {
         name: 'Two-Way Wing',
         slug: 'two-way-wing',
-        angle: 'Best overall team fit — works in any random lineup.',
+        angle: 'The Rec default — balanced defense and shooting that fits any random lineup.',
       },
       {
         name: 'Defensive Anchor',
         slug: 'defensive-anchor',
-        angle: 'Highest guaranteed value — defense and rebounding translate every possession.',
+        angle: 'The guaranteed-impact alternative — rim protection and glass nobody has to feed.',
       },
       {
         name: 'Scoring Playmaker',
         slug: 'scoring-playmaker',
-        angle: 'Best if you insist the offense runs through you.',
+        angle: 'The high-ceiling exception — take it only if you want the offense on your shoulders.',
       },
     ],
     decisionPoints: [
       {
-        question: 'Do you want the ball in your hands every possession?',
+        question: 'Does your queue reliably give you teammates who defend?',
         guidance:
-          'Yes → Scoring Playmaker. No → keep reading.',
+          'No → stay on the defense-heavy side of the answer (Two-Way Wing or Defensive Anchor). Yes → you can afford to tilt toward Shooting.',
       },
       {
-        question: 'Are you willing to score less to guarantee impact?',
+        question: 'Which failure bothers you more in a Rec loss?',
         guidance:
-          'Yes → Defensive Anchor. You will touch the ball less, but you will decide more possessions.',
-      },
-      {
-        question: 'Do you want one build that never feels wrong?',
-        guidance:
-          'Yes → Two-Way Wing. It is the compromise direction, and in Rec that is a compliment.',
+          'Being scored on all game → anchor skills first. Watching open teammates miss your kicks → keep your shooting and accept lighter defense.',
       },
     ],
     plannerPreset: { position: 'SF', mode: 'Rec', priorities: 'Defense+Shooting' },
     faq: [
       {
-        q: 'What is the best build direction for Rec in NBA 2K27?',
-        a: 'For most players, Two-Way Wing is the strongest Rec direction because shooting and defense both translate in random lineups. Defensive Anchor is the safest high-impact pick, and Scoring Playmaker is best if you want to run the offense.',
+        q: 'What is the best build direction for rec in NBA 2K27?',
+        a: 'Two-Way Wing at Small Forward is the best build direction for rec for most players, because its defense and shooting both work in random lineups. Defensive Anchor at Center is the alternative when you want guaranteed impact, and Scoring Playmaker suits players who want to run the offense despite the defensive cost.',
       },
       {
-        q: 'Is Shot-Creating Guard good for Rec?',
-        a: 'It can work with a coordinated team, but it is a Park-first direction. In solo Rec its defensive cost is hard to cover, so we only recommend it if you accept that trade-off consciously.',
+        q: 'Does the best Rec direction change by position?',
+        a: 'Yes. Small Forward is the cleanest Two-Way Wing fit, Center belongs to Defensive Anchor, Power Forward should lean into rebounding, and the guard spots depend on whether you trust your random teammates to finish what you create.',
       },
       {
-        q: 'Does the best Rec direction change after launch patches?',
-        a: 'The decision logic — translate value, team fit, trade-offs — stays stable. Exact attribute thresholds may shift as more testing data becomes available, which we track on each direction page.',
+        q: 'Should I copy this straight into the builder?',
+        a: 'Take the direction, then adjust height and role details in the planner preset before committing. Exact attribute thresholds are still being validated by hands-on testing, so treat the direction as the decision and verify the numbers when you build.',
       },
     ],
     relatedGuides: [
@@ -383,41 +414,75 @@ export const decisionGuides: DecisionGuide[] = [
     slug: 'shooting-vs-defense',
     title: 'NBA 2K27 Shooting vs Defense: Picking Your First Priority — 2KBuildScout',
     description:
-      'Shooting or defense as your first NBA 2K27 build priority? How the six-discipline system forces the trade-off, and which directions handle it.',
+      'Shooting vs defense, answered up front: defense first unless a set group already defends for you. The three criteria — team role, matchmaker context, playstyle — that decide it for your NBA 2K27 build.',
     h1: 'NBA 2K27 Shooting vs Defense',
     intro:
-      'Shooting and defense are the two priorities that never feel wasted — and the two that most directly compete for the same budget. The six-discipline NBA 2K27 builder does not let you max both without giving up nearly everything else, so this trade-off is structural, not a mistake in your build.',
+      'Verdict: in the shooting vs defense decision for NBA 2K27, take defense as your first priority — it is the only investment in the builder that works on every possession without anyone\u0027s cooperation. Shooting becomes the better first pick in exactly one scenario: you play almost all your games with a set group that already commits to defending, and what your lineup lacks is spacing. The three criteria below — team role, matchmaker context, and playstyle honesty — tell you which side of that line you are on, and the hybrid option at the end covers the middle ground.',
     sections: [
       {
-        heading: 'What each priority buys you',
-        bullets: [
-          {
-            label: 'Shooting first',
-            body: 'Spacing for every lineup you join, off-ball value without needing touches, and the easiest scoring role to fill on random teams.',
-          },
-          {
-            label: 'Defense first',
-            body: 'Control over every defensive possession, the ability to switch without hiding, and value that never depends on teammates.',
-          },
-        ],
-      },
-      {
-        heading: 'What each priority costs',
-        bullets: [
-          {
-            label: 'Shooting-heavy',
-            body: 'You donate defensive possessions. In solo queue, nobody covers for you, and the cost shows up every game.',
-          },
-          {
-            label: 'Defense-heavy',
-            body: 'You live off second chances and set plays. If your team cannot score, your defense keeps games close but cannot close them.',
-          },
-        ],
-      },
-      {
-        heading: 'The third option: refuse to choose',
+        heading: 'Why defense gets the default, and when the verdict flips',
         paragraphs: [
-          'Two-Way Wing is the direction for players who want both at a moderate level. The trade-off is honest: no elite shooting, no elite defense — but no glaring hole either. In Rec, that profile ages better than either extreme.',
+          'Defense is controllable; shooting is conditional. Your contest, your closeout, and your switch happen whether or not a teammate does anything right, while your catch-and-shoot value depends on someone generating a kick-out worth knocking down. Under a builder budget that cannot fund both fully, the priority that never goes idle is the safer first investment.',
+          'The verdict flips only when your context removes the risk from shooting. If a set group already carries the defensive scheme and your role is to space the floor, defense becomes redundant spending and shooting turns into the missing piece. Random queues flip it right back: the moment teammates are unpredictable, underfunded defense is a tax you pay every game with nobody covering the bill.',
+        ],
+      },
+      {
+        heading: 'Criterion 1: your team role',
+        bullets: [
+          {
+            label: 'Primary or secondary scorer',
+            body: 'If your job is to end possessions, shooting-first is defensible even in random queues — but you must accept that your defensive assignment becomes the soft spot opponents hunt. Fund at least the defense that hides you.',
+          },
+          {
+            label: 'Connector or glue role',
+            body: 'If you take whatever job the lineup is missing, defense-first fits: switches, contests, and rebounds make every lineup functional, and your offense can be modest catch-and-shoot work funded second.',
+          },
+          {
+            label: 'Designated rim protector',
+            body: 'The role is the answer. Defense-first is not a debate at Center or rim-protecting Power Forward — it is the job description, and shooting is a luxury funded only after the paint is secured.',
+          },
+        ],
+      },
+      {
+        heading: 'Criterion 2: matchmaker context — randoms vs a set group',
+        bullets: [
+          {
+            label: 'Random queues (solo Rec, solo Park)',
+            body: 'Defense first. You cannot pre-agree on schemes with strangers, so the only reliable contribution is one you make alone. The solo-queue weighting is expanded in the <a href="/nba-2k27/decision/best-build-direction-for-solo-rec" class="text-primary underline">Solo Rec decision guide</a>.',
+          },
+          {
+            label: 'A regular squad or planned lineup',
+            body: 'Shooting becomes viable first. When four other people already contest, close out, and hit the glass, your budget is free to buy the spacing the lineup lacks — and spacing is what turns a functional squad into a scoring one.',
+          },
+        ],
+      },
+      {
+        heading: 'Criterion 3: playstyle honesty',
+        bullets: [
+          {
+            label: 'You genuinely enjoy fixing defensive mistakes',
+            body: 'Defense-first rewards you. If reading rotations and staying in front feels like the fun part, an anchor-lean build feels strong every night; if it feels like chores, you will underuse the investment.',
+          },
+          {
+            label: 'You live for your own shot',
+            body: 'Shooting-first, with eyes open. A shot-first budget produces its best basketball when your release is genuinely consistent — if it is not yet, the defense you skipped hurts twice: on the scoreboard and in your own confidence.',
+          },
+          {
+            label: 'You are honestly undecided',
+            body: 'That indecision is data. A player who cannot name their stronger suit is usually best served by the hybrid below rather than a spike in either direction.',
+          },
+        ],
+      },
+      {
+        heading: 'The middle ground: fund both, moderately',
+        paragraphs: [
+          'There is a hybrid answer, and it has a clear price. Splitting the budget between shooting and defense — the Two-Way Wing profile linked below — gives you a build with no hole opponents can target and no attribute opponents fear. Random-queue lineups tend to reward that shape over a full year of games; set-group lineups tend to reward the sharper spike. Take the spike only when criteria one and two point the same way.',
+        ],
+      },
+      {
+        heading: 'Turn the verdict into a direction',
+        paragraphs: [
+          'This page\u0027s default lands on the balanced profile: open the <a href="/nba-2k27/planner?position=SF&mode=Rec&priorities=Defense%2BShooting" class="text-primary underline">planner with the SF · Rec preset loaded</a> to see the direction and its trade-offs immediately. If your criteria resolved to defense-first, swap the priorities input to defense plus rebounding; if they resolved to shooting-first with a set group, run shooting plus playmaking and keep whichever trade-off list you can actually live with.',
         ],
       },
     ],
@@ -425,40 +490,40 @@ export const decisionGuides: DecisionGuide[] = [
       {
         name: 'Two-Way Wing',
         slug: 'two-way-wing',
-        angle: 'The "both, moderately" answer — defense + shooting without an elite version of either.',
+        angle: 'The hybrid answer — both priorities funded at a workable level, nothing spiking.',
       },
       {
         name: 'Defensive Anchor',
         slug: 'defensive-anchor',
-        angle: 'Defense taken to its logical conclusion — the paint belongs to you.',
+        angle: 'Defense-first taken to the end of the line — paint control and the glass.',
       },
       {
         name: 'Shot-Creating Guard',
         slug: 'shot-creating-guard',
-        angle: 'The shooting-first extreme — creation and scoring at the price of defense.',
+        angle: 'Shooting-first at full commitment — self-created offense, thin defense.',
       },
     ],
     decisionPoints: [
       {
-        question: 'Do you mostly play with a set group or with randoms?',
+        question: 'Do four other people already defend in your main games?',
         guidance:
-          'Randoms → lean defense, because it is the only thing fully in your control. Set group → you can afford to lean shooting and let your teammates carry the defensive scheme.',
+          'Yes → shooting can go first without the lineup collapsing. No → defense first; it is the only fully self-contained investment.',
       },
       {
-        question: 'Which losses annoy you more — getting scored on, or scoring too little?',
+        question: 'If you could fund only one side for a year, which gap would you regret more?',
         guidance:
-          'Getting scored on → defense-first direction. Scoring too little → shooting-first, and accept the defensive work that remains.',
+          'A porous defense → defense-first. A stroke you never developed → shooting-first, and budget the defensive minimum that hides your weak side.',
       },
     ],
     plannerPreset: { position: 'SF', mode: 'Rec', priorities: 'Defense+Shooting' },
     faq: [
       {
-        q: 'Can a build be good at both shooting and defense in NBA 2K27?',
-        a: 'Moderately, yes — that is exactly the Two-Way Wing direction. Elite at both is not realistic under the six-discipline budget without sacrificing everything else.',
+        q: 'Which should you pick first in NBA 2K27, shooting or defense?',
+        a: 'Defense, in most contexts — it works on every possession without teammate cooperation. Shooting overtakes it only when a set group already carries the defensive load and the lineup needs spacing.',
       },
       {
-        q: 'Which matters more in Rec, shooting or defense?',
-        a: 'Defense translates more reliably in random lineups because it is fully within your control. Shooting is still valuable everywhere, but it depends more on teammates creating good looks.',
+        q: 'Is the shooting vs defense trade-off avoidable?',
+        a: 'Not fully. The six-discipline budget forces the two priorities to compete, and the hybrid Two-Way Wing path softens the trade-off only by keeping both at a moderate level instead of an elite one.',
       },
     ],
     relatedGuides: [
