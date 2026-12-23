@@ -18,7 +18,7 @@ export interface BuildContent {
 export const content: BuildContent = {
   slug: 'defensive-anchor',
   intro:
-    'Short version: a defensive anchor 2k27 build wins Rec games by converting defense and rebounds into extra possessions — the eight sections below tell you when to anchor the paint, what to cut, and how to verify the direction in the Build Planner. All numbers on this page stay traceable; we publish nothing we cannot source.',
+    'Short version: a defensive anchor 2k27 build wins Rec games by converting defense and rebounds into extra possessions — the nine sections below tell you when to anchor the paint, what to cut, and how to verify the direction in the Build Planner. All numbers on this page stay traceable; we publish nothing we cannot source.',
   sections: [
     {
       heading: 'Answer first: when to anchor the Rec paint',
@@ -51,6 +51,13 @@ export const content: BuildContent = {
       paragraphs: [
         'In solo queue, nobody rotates behind you, so rim protection and defensive rebounding become even more valuable — stops and boards belong entirely to you and no teammate has to finish them. The same priority order holds, but expect fewer touches and judge your games by stops and boards, not points.',
         'In a teamed Rec game, the anchor compounds: a coordinated five knows you protect its mistakes, spaces around your lack of shooting, and lets you screen, lob, and set the defense. What changes is the offensive wrapper, not the defensive core. If your squad actually needs you to create, be honest — the wing directions fit that lineup better than forcing an anchor into it.',
+      ],
+    },
+    {
+      heading: 'Pro-Am context: the pure-big wrapper (merged from the Paint Anchor direction)',
+      paragraphs: [
+        'In Pro-Am, a paint anchor is the cleanest pro am center build 2k27: a coordinated five knows the anchor protects its mistakes, spaces the floor around it, and lets it screen and lob on offense. The role compounds because teammates fill the weaknesses the anchor deliberately has. This subsection preserves the Pro-Am guidance from the Paint Anchor direction page, which now redirects here — the pure-big wrapper shares this direction\u2019s defensive skeleton.',
+        'The Pro-Am weighting is the mirror of the solo Rec section above: coordination that does not exist solo is guaranteed in Pro-Am, so the same priority order holds while the offensive wrapper changes. If your five runs through a coach and fixed roles, judge this direction by stops, boards, and the lobs and putbacks your spacing unlocks — not by usage.',
       ],
     },
     {
@@ -88,7 +95,7 @@ export const content: BuildContent = {
       heading: 'Related directions and decisions',
       bullets: [
         { label: 'Undecided between defense and shooting', body: 'Read the shooting vs defense decision guide — it is the sharpest boundary between this direction and the wing directions that keep a shot.' },
-        { label: 'Want paint presence in Pro-Am-shaped lineups', body: 'See the Paint Anchor direction page: the same defensive skeleton with the pure-big wrapper and team context spelled out.' },
+        { label: 'Want paint presence in Pro-Am-shaped lineups', body: 'The Pro-Am context subsection above covers the pure-big wrapper and team context that used to live on the Paint Anchor direction page, now merged into this one.' },
         { label: 'Choosing for solo Rec', body: 'The best build direction for solo Rec guide compares this direction against teammate-proof options for solo queue.' },
         { label: 'From direction to numbers', body: 'The NBA 2K27 center build guide turns the anchor trade-offs into height, wingspan, and attribute allocations.' },
       ],
