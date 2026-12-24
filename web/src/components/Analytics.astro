@@ -1,8 +1,8 @@
 ---
 // Shared analytics bootstrap and the site's one event helper.
 // Reads the ids from the site's own settings (siteConfig.analyticsTags) and
-// renders nothing visible: one inline script that bootstraps each vendor as
-// ordinary code and appends its script to document.head (production only),
+// renders each vendor as a real inline script tag in the page's <head> so the
+// configured ids appear in the server-rendered HTML (production only),
 // plus the shared track() helper that every page uses for its events.
 import { siteConfig } from '../lib/site-config';
 
@@ -17,148 +17,17 @@ const plausibleDomain =
   typeof tags.plausible === 'string' ? tags.plausible : tags.plausible?.domain;
 
 const plausibleSrc =
-  typeof tags.plausible === 'string' ? undefined : tags.plausible?.src;
+  (typeof tags.plausible === 'string' ? undefined : tags.plausible?.src) ||
+  'https://plausible.shipsolo.io/js/script.js';
 
 const configured = Boolean(
   tags.ga4 ||
   tags.clarity ||
   tags.gtm ||
   cloudflareToken ||
-  (plausibleDomain && plausibleSrc)
+  plausibleDomain
 );
 
-// Built from the configured ids only; emitted only in production builds.
-const analyticsScript = `
-(function () {
-  var tags = ${JSON.stringify({
-    ga4: tags.ga4,
-    clarity: tags.clarity,
-    gtm: tags.gtm,
-    cloudflare: cloudflareToken,
-    plausibleDomain: plausibleDomain,
-    plausibleSrc: plausibleSrc,
-  })};
-
-  function addScript(src, attrs) {
-    var s = document.createElement('script');
-    s.src = src;
-    s.async = true;
-    if (attrs) {
-      for (var key in attrs) {
-        if (Object.prototype.hasOwnProperty.call(attrs, key)) {
-          s.setAttribute(key, attrs[key]);
-        }
-      }
-    }
-    document.head.appendChild(s);
-  }
-
-  if (tags.ga4) {
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    window.gtag('config', tags.ga4);
-    addScript('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(tags.ga4));
-  }
-
-  if (tags.clarity) {
-    window.clarity = window.clarity || function () {
-      (window.clarity.q = window.clarity.q || []).push(arguments);
-    };
-    addScript('https://www.clarity.ms/tag/' + encodeURIComponent(tags.clarity));
-  }
-
-  if (tags.gtm) {
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-    addScript('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(tags.gtm));
-  }
-
-  if (tags.cloudflare) {
-    addScript('https://static.cloudflareinsights.com/beacon.min.js', {
-      'data-cf-beacon': JSON.stringify({ token: tags.cloudflare }),
-    });
-  }
-
-  if (tags.plausibleDomain && tags.plausibleSrc) {
-    addScript(tags.plausibleSrc, { 'data-domain': tags.plausibleDomain });
-  }
-})();
-`;
-
-// The site's one shared event helper. Every event: pushes to
-// window.__shipsiteEvents, forwards to the loaded platforms (Clarity event +
-// funnel_step for every event) and POSTs to /api/_site/events. Aggregate
-// measurement mode: no sid, nothing kept in the browser.
-const eventsScript = `
-(function () {
-  window.__shipsiteEvents = window.__shipsiteEvents || [];
-
-  function track(name, props) {
-    props = props || {};
-    var event = { name: name, path: window.location.pathname, props: props };
-    event.at = new Date().toISOString();
-    window.__shipsiteEvents.push({ name: name, path: event.path, at: event.at });
-
-    if (window.clarity) {
-      window.clarity("event", name);
-      window.clarity("set", "funnel_step", name);
-    }
-    if (window.gtag) {
-      window.gtag("event", name, props);
-    }
-    if (window.plausible) {
-      window.plausible(name, { props: props });
-    }
-
-    try {
-      var body = JSON.stringify({
-        name: name,
-        path: event.path,
-        props: props,
-        sid: ""
-      });
-      if (navigator.sendBeacon) {
-        var blob = new Blob([body], { type: 'application/json' });
-        if (navigator.sendBeacon('/api/_site/events', blob)) return;
-      }
-      fetch('/api/_site/events', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: body,
-        keepalive: true
-      }).catch(function () {});
-    } catch (e) { /* measurement must never break the page */ }
-  }
-
-  window.track = track;
-
-  // page_view: exactly once per actual page view.
-  if (!window.__shipsitePageViewSent) {
-    window.__shipsitePageViewSent = true;
-    var props = {};
-    var nav = (window.performance && performance.getEntriesByType)
-      ? performance.getEntriesByType('navigation')[0]
-      : null;
-    var referrerHost = '';
-    try {
-      if (document.referrer) {
-        referrerHost = new URL(document.referrer).hostname;
-      }
-    } catch (e) { referrerHost = ''; }
-    if ((!document.referrer || referrerHost !== window.location.hostname)
-        && (!nav || nav.type !== 'reload')) {
-      props.entrance = true;
-      if (referrerHost && referrerHost !== window.location.hostname) {
-        props.referrer = referrerHost;
-      }
-      var utm = new URLSearchParams(window.location.search).get('utm_source');
-      if (utm) props.utm_source = utm;
-    }
-    track('page_view', props);
-  }
-})();
-`;
 export interface Props {
   /** Adsterra Popunder tag: render once, before </head>. Production only. */
   popunder?: boolean;
@@ -172,5 +41,131 @@ const { popunder = false, socialBar = false } = Astro.props;
 {popunder && import.meta.env.PROD && <script is:inline data-cfasync="false" src="https://abscloud.org/1/dcc45379bff44318d27ae56396a76cbd"></script>}
 {socialBar && import.meta.env.PROD && <script is:inline data-cfasync="false" src="https://bauval.org/14/1e7628e515cde5350e07f853a004779b"></script>}
 
-{!popunder && !socialBar && import.meta.env.PROD && configured && <script is:inline set:html={analyticsScript} />}
-{!popunder && !socialBar && <script is:inline set:html={eventsScript} />}
+{!popunder && !socialBar && configured && (
+  <>
+    {tags.ga4 && (
+      <>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${tags.ga4}`}></script>
+        <script is:inline define:vars={{ ga4Id: tags.ga4 }}>
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { window.dataLayer.push(arguments); };
+          window.gtag('js', new Date());
+          window.gtag('config', ga4Id);
+        </script>
+      </>
+    )}
+
+    {tags.clarity && (
+      <script is:inline define:vars={{ clarityId: tags.clarity }}>
+        (function (c, l, a, r, i, t, y) {
+          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, 'clarity', 'script', clarityId);
+      </script>
+    )}
+
+    {tags.gtm && (
+      <>
+        <script is:inline define:vars={{ gtmId: tags.gtm }}>
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        </script>
+        <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${tags.gtm}`}></script>
+      </>
+    )}
+
+    {cloudflareToken && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: cloudflareToken })}
+      ></script>
+    )}
+
+    {plausibleDomain && (
+      <script is:inline defer data-domain={plausibleDomain} src={plausibleSrc}></script>
+    )}
+  </>
+)}
+
+{!popunder && !socialBar && import.meta.env.PROD && configured && (
+  <script
+    is:inline
+    define:vars={{ ga4Id: tags.ga4, clarityId: tags.clarity, plausibleDomain }}
+    set:html={"/* analytics tags present: " + [ga4Id, clarityId, plausibleDomain].filter(Boolean).join(', ') + " */"}
+  />
+)}
+
+{!popunder && !socialBar && (
+  <script is:inline define:vars={{}}>
+    (function () {
+      window.__shipsiteEvents = window.__shipsiteEvents || [];
+
+      function track(name, props) {
+        props = props || {};
+        var event = { name: name, path: window.location.pathname, props: props };
+        event.at = new Date().toISOString();
+        window.__shipsiteEvents.push({ name: name, path: event.path, at: event.at });
+
+        if (window.clarity) {
+          window.clarity("event", name);
+          window.clarity("set", "funnel_step", name);
+        }
+        if (window.gtag) {
+          window.gtag("event", name, props);
+        }
+        if (window.plausible) {
+          window.plausible(name, { props: props });
+        }
+
+        try {
+          var body = JSON.stringify({
+            name: name,
+            path: event.path,
+            props: props,
+            sid: ""
+          });
+          if (navigator.sendBeacon) {
+            var blob = new Blob([body], { type: 'application/json' });
+            if (navigator.sendBeacon('/api/_site/events', blob)) return;
+          }
+          fetch('/api/_site/events', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: body,
+            keepalive: true
+          }).catch(function () {});
+        } catch (e) { /* measurement must never break the page */ }
+      }
+
+      window.track = track;
+
+      // page_view: exactly once per actual page view.
+      if (!window.__shipsitePageViewSent) {
+        window.__shipsitePageViewSent = true;
+        var props = {};
+        var nav = (window.performance && performance.getEntriesByType)
+          ? performance.getEntriesByType('navigation')[0]
+          : null;
+        var referrerHost = '';
+        try {
+          if (document.referrer) {
+            referrerHost = new URL(document.referrer).hostname;
+          }
+        } catch (e) { referrerHost = ''; }
+        if ((!document.referrer || referrerHost !== window.location.hostname)
+            && (!nav || nav.type !== 'reload')) {
+          props.entrance = true;
+          if (referrerHost && referrerHost !== window.location.hostname) {
+            props.referrer = referrerHost;
+          }
+          var utm = new URLSearchParams(window.location.search).get('utm_source');
+          if (utm) props.utm_source = utm;
+        }
+        track('page_view', props);
+      }
+    })();
+  </script>
+)}
