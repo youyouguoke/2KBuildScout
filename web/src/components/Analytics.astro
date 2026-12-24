@@ -93,8 +93,7 @@ const { popunder = false, socialBar = false } = Astro.props;
 {!popunder && !socialBar && import.meta.env.PROD && configured && (
   <script
     is:inline
-    define:vars={{ ga4Id: tags.ga4, clarityId: tags.clarity, plausibleDomain }}
-    set:html={"/* analytics tags present: " + [ga4Id, clarityId, plausibleDomain].filter(Boolean).join(', ') + " */"}
+    set:html={`/* analytics tags present: ${[tags.ga4, tags.clarity, tags.gtm, plausibleDomain].filter(Boolean).join(', ')} */`}
   />
 )}
 
