@@ -53,6 +53,17 @@ export const content: BuildContent = {
       ],
     },
     {
+      heading: 'Related direction: the Two-Way Lock',
+      paragraphs: [
+        'If your priorities lean even harder toward defense — you want to shadow the opponent\u2019s best perimeter player every possession rather than split the budget between wing defense and corner spacing — the closer specialist is the Two-Way Lock. That direction concentrates the budget so one job is elite: stopping the other team\u2019s best player. Compare the trade-offs before committing, because the same six-discipline budget funds both directions differently.',
+      ],
+      cta: {
+        href: '/nba-2k27/builds/two-way-lock',
+        label: 'Read the Two-Way Lock direction guide',
+        note: 'The defense-first specialist: perimeter lockdown first, just enough shooting to stay on the floor.',
+      },
+    },
+    {
       heading: 'Planner preset for this direction',
       paragraphs: [
         'This section hands you the working preset, not just a button. The preset is already filled with the stretch defender direction: position SF, mode Rec, priorities Defense + Shooting (preset id: stretch-defender). Opening the planner with it runs the recommendation automatically and renders the result below the tool — the recommended direction with its confidence label, verification status, strengths, and trade-offs spelled out. The three inputs stay visible on a 320 × 568 screen and on desktop, and you can change any answer to test other directions.',
