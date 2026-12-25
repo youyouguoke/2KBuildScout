@@ -69,5 +69,16 @@ export const content: BuildContent = {
         { label: 'Building for iso offense anyway', body: 'If you keep sneaking handle and shot-creation badges into the build, what you actually want is a shot-creating guard. Build that instead and be honest about the trade-off.' },
       ],
     },
+    {
+      heading: 'Related direction: the stretch defender',
+      paragraphs: [
+        'If you want the same defense-first wing identity but would rather keep a spaced floor as a shooting threat instead of shadowing the opponent\'s best player, the neighboring direction is the stretch defender — it guards a tough wing assignment while staying respected in the corner. Read the trade-off side by side before you commit the budget.',
+      ],
+      cta: {
+        href: '/nba-2k27/builds/stretch-defender',
+        label: 'See the stretch defender direction',
+        note: 'Same defense-and-shooting priorities, a different role shape — compare the two directions\' trade-offs directly.',
+      },
+    },
   ],
 };
