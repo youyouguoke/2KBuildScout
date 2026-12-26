@@ -154,8 +154,8 @@ const howToSchema = {
           </div>
         </div>
       </div>
-      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-2">What matters most to you?</h2>
-      <p class="text-on-surface-variant mb-8">Choose up to two priorities to focus your build.</p>
+      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-2">What should this build do for you?</h2>
+      <p class="text-on-surface-variant mb-8">Pick the one or two jobs your build must be great at — everything else is paid for by those choices.</p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8" id="priority-grid">
         {priorities.map((p) => (
@@ -186,6 +186,153 @@ const howToSchema = {
 
     <!-- Result -->
     <section id="result" class="hidden mt-10"></section>
+
+    <!-- Worked example: editable three-question replay -->
+    <section id="planner-example" class="mt-16 border-t border-outline-variant pt-12">
+      <div class="text-center mb-8">
+        <span class="section-label block mb-2">Worked example</span>
+        <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-3">A complete example, editable</h2>
+        <p class="text-on-surface-variant max-w-2xl mx-auto">This is what the tool returns for one full set of answers — Point Guard, REC, Shooting + Playmaking. Change any answer below to replay a different combination.</p>
+      </div>
+      <div class="bg-surface-container border border-outline-variant rounded-lg p-6 md:p-8">
+        <div class="grid md:grid-cols-3 gap-4 mb-6">
+          <label class="bg-surface-container-high border border-outline-variant rounded-lg p-4 block">
+            <span class="font-label-caps text-on-surface-variant block mb-2">Question 1 · Position</span>
+            <select id="example-position" class="w-full bg-surface text-on-surface font-data-mono border border-outline-variant rounded px-3 py-2">
+              <option value="PG" selected>Point Guard</option>
+              <option value="SG">Shooting Guard</option>
+              <option value="SF">Small Forward</option>
+              <option value="C">Center</option>
+            </select>
+          </label>
+          <label class="bg-surface-container-high border border-outline-variant rounded-lg p-4 block">
+            <span class="font-label-caps text-on-surface-variant block mb-2">Question 2 · Mode</span>
+            <select id="example-mode" class="w-full bg-surface text-on-surface font-data-mono border border-outline-variant rounded px-3 py-2">
+              <option value="Rec" selected>REC (5v5)</option>
+              <option value="Park">Park (3v3)</option>
+            </select>
+          </label>
+          <label class="bg-surface-container-high border border-outline-variant rounded-lg p-4 block">
+            <span class="font-label-caps text-on-surface-variant block mb-2">Question 3 · Priorities</span>
+            <select id="example-priorities" class="w-full bg-surface text-on-surface font-data-mono border border-outline-variant rounded px-3 py-2">
+              <option value="shooting+playmaking" selected>Shooting + Playmaking</option>
+              <option value="ball_handling+shooting">Ball Handling + Shooting</option>
+              <option value="defense+shooting">Defense + Shooting</option>
+              <option value="defense+rebounding">Defense + Rebounding</option>
+            </select>
+          </label>
+        </div>
+        <div id="example-output">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span class="font-label-caps text-success tracking-widest uppercase">Recommended direction</span>
+            <span class="font-data-mono text-on-surface-variant">PG · REC · shooting + playmaking</span>
+          </div>
+          <h3 class="font-headline text-3xl text-on-surface mb-2">Scoring Playmaker</h3>
+          <p class="text-on-surface-variant mb-4">Genuinely does both — creates for teammates and scores — with a complex budget and lighter defense paying for it.</p>
+          <div class="flex flex-wrap gap-3 mb-6">
+            <span class="font-label-caps px-3 py-1.5 rounded border bg-warning-bg text-warning border-warning-border">medium confidence</span>
+            <span class="font-label-caps text-on-surface-variant bg-surface-container-high px-3 py-1.5 rounded border border-outline-variant">Pending verification</span>
+          </div>
+          <div class="grid md:grid-cols-2 gap-6 border-t border-outline-variant pt-6">
+            <div>
+              <h4 class="font-label-caps text-on-surface mb-3 flex items-center gap-2"><span class="material-symbols-outlined text-success">add_circle</span> STRENGTHS</h4>
+              <ul class="space-y-2 text-sm text-on-surface-variant">
+                <li class="flex items-start gap-2"><span class="material-symbols-outlined text-success text-base mt-0.5">check</span> The offense can run through you every possession in 5v5 Rec.</li>
+                <li class="flex items-start gap-2"><span class="material-symbols-outlined text-success text-base mt-0.5">check</span> Shooting keeps defenders honest, so passing lanes stay open.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-label-caps text-tertiary mb-3 flex items-center gap-2"><span class="material-symbols-outlined text-tertiary">remove_circle</span> TRADE-OFFS</h4>
+              <ul class="space-y-2 text-sm text-on-surface-variant">
+                <li class="flex items-start gap-2"><span class="material-symbols-outlined text-tertiary text-base mt-0.5">warning</span> Defensive budget is structurally thin — matchup guards will attack you.</li>
+                <li class="flex items-start gap-2"><span class="material-symbols-outlined text-tertiary text-base mt-0.5">warning</span> Off-ball value shrinks when teammates stop feeding you.</li>
+              </ul>
+            </div>
+          </div>
+          <a href="/nba-2k27/builds/scoring-playmaker" class="text-primary hover:text-primary-fixed font-label-caps inline-flex items-center gap-1 mt-6">Read the full Scoring Playmaker guide <span class="material-symbols-outlined text-base">open_in_new</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- How the tool decides -->
+    <section id="how-it-decides" class="mt-16 border-t border-outline-variant pt-12">
+      <span class="section-label block mb-2">How it decides</span>
+      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-6">What each question signals, and how directions are ranked</h2>
+      <div class="grid md:grid-cols-3 gap-4 mb-8">
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-5">
+          <h3 class="font-headline text-base text-on-surface mb-2">Question 1 · Position</h3>
+          <p class="text-sm text-on-surface-variant leading-relaxed">Filters which researched directions are even eligible — a Direction card is tied to one position, so your answer decides the candidate pool.</p>
+        </div>
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-5">
+          <h3 class="font-headline text-base text-on-surface mb-2">Question 2 · Mode</h3>
+          <p class="text-sm text-on-surface-variant leading-relaxed">Narrows the pool further. Each direction is researched for a specific mode, because Rec and Park reward different priorities. "Not sure" defaults to REC, the most teammate-dependent mode.</p>
+        </div>
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-5">
+          <h3 class="font-headline text-base text-on-surface mb-2">Question 3 · Priorities</h3>
+          <p class="text-sm text-on-surface-variant leading-relaxed">Matches your two priorities against each direction's researched priority pair — exact pairings win, overlapping ones become "closest direction" results.</p>
+        </div>
+      </div>
+      <div class="bg-surface-container-low border border-outline-variant rounded-lg p-6">
+        <h3 class="font-label-caps text-on-surface mb-3">Ranking & confidence labels</h3>
+        <ul class="space-y-2 text-sm text-on-surface-variant">
+          <li><span class="text-on-surface font-semibold">Direction order:</span> exact priority match first, then partial overlap, then related directions — ties are broken by verification status, confidence level, then editorial display priority.</li>
+          <li><span class="text-on-surface font-semibold">Confidence:</span> <span class="font-data-mono">high</span> / <span class="font-data-mono">medium</span> / <span class="font-data-mono">low</span> reflects how strong and consistent the current evidence is; low confidence is shown as "early evidence". If sources conflict, the tool shows a warning instead of a recommendation.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Boundaries -->
+    <section id="boundaries" class="mt-16 border-t border-outline-variant pt-12">
+      <span class="section-label block mb-2">Boundaries</span>
+      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-6">What this tool is — and what it is not</h2>
+      <div class="bg-surface-container border border-outline-variant rounded-lg p-6 md:p-8">
+        <p class="text-on-surface-variant leading-relaxed mb-4">The Build Planner gives you a <span class="text-on-surface">direction</span>, not numbers. It is <span class="text-on-surface">not an attribute calculator</span>: it will not tell you exactly how many points to put in each attribute, which badges to slot, or how to spend Cap Breakers. Those depend on in-game budget details we do not publish without verifiable sources.</p>
+        <p class="text-on-surface-variant leading-relaxed mb-4">Use this planner when you are choosing <span class="text-on-surface">what kind of player to be</span>. Switch tools when:</p>
+        <ul class="space-y-2 text-sm text-on-surface-variant mb-4">
+          <li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-base mt-0.5">arrow_right</span> You want to compare every direction side by side → the <a href="/nba-2k27/directions" class="text-primary hover:underline">Build Directions</a> catalog.</li>
+          <li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-base mt-0.5">arrow_right</span> You are torn between two directions and need a head-to-head verdict → the <a href="/nba-2k27/guides" class="text-primary hover:underline">Decision Guides</a>.</li>
+        </ul>
+        <p class="text-on-surface-variant text-sm">All recommendations are directional, not guarantees — every result says so, and shows its confidence level.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="planner-faq" class="mt-16 border-t border-outline-variant pt-12">
+      <span class="section-label block mb-2">FAQ</span>
+      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-6">Common questions</h2>
+      <div class="grid gap-4">
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-6">
+          <h3 class="font-headline text-lg mb-2">Is the planner free?</h3>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Yes. Every question, every result, and every direction guide on 2KBuildScout is free — there is no paywall and nothing to unlock.</p>
+        </div>
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-6">
+          <h3 class="font-headline text-lg mb-2">Do I need an account or login?</h3>
+          <p class="text-on-surface-variant text-sm leading-relaxed">No. The planner runs entirely in your browser: three questions, one recommendation. No account, no email, nothing stored about you.</p>
+        </div>
+        <div class="bg-surface-container border border-outline-variant rounded-lg p-6">
+          <h3 class="font-headline text-lg mb-2">How often are the recommendations updated?</h3>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Whenever the evidence changes — new official information, patch notes, or community findings that shift a direction's confidence. Each direction page shows its verification status and last-reviewed date, so re-run the planner after major 2K patches rather than trusting an old result.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Next steps -->
+    <section id="planner-next-steps" class="mt-16 border-t border-outline-variant pt-12 mb-4">
+      <span class="section-label block mb-2">Next steps</span>
+      <h2 class="font-headline text-2xl md:text-3xl text-on-surface mb-6">Go deeper in one click</h2>
+      <div class="grid md:grid-cols-2 gap-4">
+        <a href="/nba-2k27/directions" class="group bg-surface-container border border-outline-variant rounded-lg p-6 card-border hover:border-primary transition-colors">
+          <h3 class="font-headline text-lg text-on-surface group-hover:text-primary transition-colors mb-2">Browse all build directions</h3>
+          <p class="text-sm text-on-surface-variant leading-relaxed mb-4">Every researched 2K27 direction in one table, with trade-offs and a preset that opens the planner pre-loaded.</p>
+          <span class="text-primary text-sm font-data-mono inline-flex items-center gap-1">Open Build Directions <span class="material-symbols-outlined text-base">arrow_forward</span></span>
+        </a>
+        <a href="/nba-2k27/guides" class="group bg-surface-container border border-outline-variant rounded-lg p-6 card-border hover:border-primary transition-colors">
+          <h3 class="font-headline text-lg text-on-surface group-hover:text-primary transition-colors mb-2">Compare directions head-to-head</h3>
+          <p class="text-sm text-on-surface-variant leading-relaxed mb-4">Decision guides for the common standoffs — scoring vs. playmaking, guard vs. wing, solo Rec — with evidence and confidence for each verdict.</p>
+          <span class="text-primary text-sm font-data-mono inline-flex items-center gap-1">Open Decision Guides <span class="material-symbols-outlined text-base">arrow_forward</span></span>
+        </a>
+      </div>
+    </section>
   </main>
 </Layout>
 
@@ -741,4 +888,151 @@ const howToSchema = {
   }
 
   init();
+</script>
+
+<script>
+  // Worked-example block: editable replay of the three questions against a
+  // small static table of researched direction examples. Purely presentational;
+  // it does not touch the live planner flow or its analytics events.
+  const EXAMPLES: Record<
+    string,
+    {
+      label: 'Recommended direction' | 'Closest direction';
+      direction: string;
+      line: string;
+      confidence: 'high' | 'medium';
+      strengths: string[];
+      tradeOffs: string[];
+      href: string;
+      hrefLabel: string;
+    }
+  > = {
+    'PG|Rec|shooting+playmaking': {
+      label: 'Recommended direction',
+      direction: 'Scoring Playmaker',
+      line: 'Genuinely does both — creates for teammates and scores — with a complex budget and lighter defense paying for it.',
+      confidence: 'medium',
+      strengths: [
+        'The offense can run through you every possession in 5v5 Rec.',
+        'Shooting keeps defenders honest, so passing lanes stay open.',
+      ],
+      tradeOffs: [
+        'Defensive budget is structurally thin — matchup guards will attack you.',
+        'Off-ball value shrinks when teammates stop feeding you.',
+      ],
+      href: '/nba-2k27/builds/scoring-playmaker',
+      hrefLabel: 'Read the full Scoring Playmaker guide',
+    },
+    'SG|Park|ball_handling+shooting': {
+      label: 'Recommended direction',
+      direction: 'Shot-Creating Guard',
+      line: 'Your own shot is the offense — self-created scoring in Park and iso settings, paid for with defense.',
+      confidence: 'medium',
+      strengths: [
+        'Elite self-creation in 3v3 space where one shot decides a possession.',
+        'Shooting off the dribble scales with your own rhythm, not teammates.',
+      ],
+      tradeOffs: [
+        'Narrow, ball-dependent role — value drops fast without touches.',
+        'Defense is the budget that pays for it all.',
+      ],
+      href: '/nba-2k27/builds/shot-creating-guard',
+      hrefLabel: 'Read the full Shot-Creating Guard guide',
+    },
+    'SF|Rec|defense+shooting': {
+      label: 'Recommended direction',
+      direction: 'Two-Way Wing',
+      line: 'The lineup-proof compromise — shooting and defense without needing the ball, with nothing elite.',
+      confidence: 'medium',
+      strengths: [
+        'Matters on every possession, with or without the ball.',
+        'Fits any lineup — spacing plus perimeter defense.',
+      ],
+      tradeOffs: [
+        'No elite single category — a balanced spread is the price.',
+        'Less specialized than a pure shooter or a dedicated stopper.',
+      ],
+      href: '/nba-2k27/builds/two-way-wing',
+      hrefLabel: 'Read the full Two-Way Wing guide',
+    },
+    'C|Rec|defense+rebounding': {
+      label: 'Recommended direction',
+      direction: 'Defensive Anchor',
+      line: 'Own the paint and the glass — maximum guaranteed impact if you accept fewer offensive touches.',
+      confidence: 'medium',
+      strengths: [
+        'Rim protection and rebounds convert into extra possessions.',
+        'Guaranteed impact every defensive possession.',
+      ],
+      tradeOffs: [
+        'Low offensive usage — someone else must create.',
+        'Perimeter mobility is limited by the interior budget.',
+      ],
+      href: '/nba-2k27/builds/defensive-anchor',
+      hrefLabel: 'Read the full Defensive Anchor guide',
+    },
+  };
+
+  function renderExampleOutput(key: string) {
+    const output = document.getElementById('example-output');
+    if (!output) return;
+    const ex = EXAMPLES[key];
+    if (!ex) {
+      output.innerHTML = `
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <span class="font-label-caps text-tertiary tracking-widest uppercase">Closest direction</span>
+        </div>
+        <p class="text-on-surface-variant leading-relaxed">This combination doesn't have a fully researched example yet. Run the live planner above — it will return the closest researched direction with its own confidence label and trade-offs.</p>
+      `;
+      return;
+    }
+    const confClass =
+      ex.confidence === 'high'
+        ? 'bg-success-bg text-success border-success-border'
+        : 'bg-warning-bg text-warning border-warning-border';
+    const meta = key.split('|').join(' · ').replace(/\+/g, '+');
+    output.innerHTML = `
+      <div class="flex flex-wrap items-center gap-3 mb-4">
+        <span class="font-label-caps ${ex.label === 'Recommended direction' ? 'text-success' : 'text-tertiary'} tracking-widest uppercase">${ex.label}</span>
+        <span class="font-data-mono text-on-surface-variant">${meta}</span>
+      </div>
+      <h3 class="font-headline text-3xl text-on-surface mb-2">${ex.direction}</h3>
+      <p class="text-on-surface-variant mb-4">${ex.line}</p>
+      <div class="flex flex-wrap gap-3 mb-6">
+        <span class="font-label-caps px-3 py-1.5 rounded border ${confClass}">${ex.confidence} confidence</span>
+        <span class="font-label-caps text-on-surface-variant bg-surface-container-high px-3 py-1.5 rounded border border-outline-variant">Pending verification</span>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 border-t border-outline-variant pt-6">
+        <div>
+          <h4 class="font-label-caps text-on-surface mb-3 flex items-center gap-2"><span class="material-symbols-outlined text-success">add_circle</span> STRENGTHS</h4>
+          <ul class="space-y-2 text-sm text-on-surface-variant">
+            ${ex.strengths.map((s) => `<li class="flex items-start gap-2"><span class="material-symbols-outlined text-success text-base mt-0.5">check</span> ${s}</li>`).join('')}
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-label-caps text-tertiary mb-3 flex items-center gap-2"><span class="material-symbols-outlined text-tertiary">remove_circle</span> TRADE-OFFS</h4>
+          <ul class="space-y-2 text-sm text-on-surface-variant">
+            ${ex.tradeOffs.map((t) => `<li class="flex items-start gap-2"><span class="material-symbols-outlined text-tertiary text-base mt-0.5">warning</span> ${t}</li>`).join('')}
+          </ul>
+        </div>
+      </div>
+      <a href="${ex.href}" class="text-primary hover:text-primary-fixed font-label-caps inline-flex items-center gap-1 mt-6">${ex.hrefLabel} <span class="material-symbols-outlined text-base">open_in_new</span></a>
+    `;
+  }
+
+  function initExample() {
+    const position = document.getElementById('example-position') as HTMLSelectElement | null;
+    const mode = document.getElementById('example-mode') as HTMLSelectElement | null;
+    const priorities = document.getElementById('example-priorities') as HTMLSelectElement | null;
+    if (!position || !mode || !priorities) return;
+    const update = () => {
+      renderExampleOutput(`${position.value}|${mode.value}|${priorities.value}`);
+    };
+    position.addEventListener('change', update);
+    mode.addEventListener('change', update);
+    priorities.addEventListener('change', update);
+    update();
+  }
+
+  initExample();
 </script>
