@@ -112,6 +112,7 @@ export const decisionGuides: DecisionGuide[] = [
         heading: 'Take the call into the planner',
         paragraphs: [
           'The recommendation is already loaded as a preset: open the <a href="/nba-2k27/planner?position=SF&mode=Rec&priorities=Defense%2BShooting" class="text-primary underline">planner with the SF · Rec · Defense + Shooting preset</a> and the direction with its trade-offs appears below the tool. Swap the position input to re-run the same question for PG, PF, or C using the per-position calls above — the planner controls stay usable on a 320 × 568 screen and on desktop.',
+          'If your spot is the one that runs the offense, the per-position detail lives in the <a href="/guides/point-guard-build-2k27" class="text-primary underline">point guard build 2K27 guide</a> — it splits the playmaking vs shooting budget and compares the two guard directions side by side. And if your queue keeps lacking paint presence, the <a href="/nba-2k27/builds/defensive-anchor" class="text-primary underline">defensive anchor build guide</a> shows what the Center fallback costs and what it guarantees.',
         ],
       },
     ],
