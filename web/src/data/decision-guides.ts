@@ -611,7 +611,7 @@ export const decisionGuides: DecisionGuide[] = [
       {
         heading: 'Question 3 — Which trade-off can you actually live with?',
         paragraphs: [
-          'Every direction has one. <a href="/nba-2k27/builds/two-way-wing" class="text-primary underline">Two-Way Wing</a>: nothing elite. Defensive Anchor: limited offense. Scoring Playmaker: thin defense. Shot-Creating Guard: a narrow, ball-dependent role. The right direction is the one whose trade-off annoys you least — because you will live with it for the whole year.',
+          'Every direction has one. <a href="/nba-2k27/builds/two-way-wing" class="text-primary underline">Two-Way Wing</a>: nothing elite. Defensive Anchor: limited offense. Scoring Playmaker: thin defense. Shot-Creating Guard: a narrow, ball-dependent role. The right direction is the one whose trade-off annoys you least — because you will live with it for the whole year. If the split you keep circling back to is less about one priority and more about whether your value needs the ball, the <a href="/nba-2k27/decision/guard-vs-wing" class="text-primary underline">Guard vs Wing</a> decision guide narrows it to that single on-ball versus off-ball axis.',
         ],
       },
       {
