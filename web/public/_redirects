@@ -1,13 +1,13 @@
 # Site-wide URL convention (web/astro.config.mjs): trailingSlash = 'never'.
 # Canonical URLs are the non-trailing-slash paths, which return 200 directly.
-# Trailing-slash variants of the decision guides 301 to their canonical URLs.
-
-/nba-2k27/decision/best-build-direction-for-rec/ /nba-2k27/decision/best-build-direction-for-rec 301
+# No self-referential redirects here: rules matching a canonical path with a
+# trailing-slash variant of itself caused an infinite redirect loop at the edge
+# (which-build-direction-fits-you). Only genuine legacy-URL migrations belong
+# in this file; trailing-slash handling is enforced by the hosting convention.
 
 # Solo Rec was merged into the Rec decision guide; send the old URL (both slash forms) to it.
 /nba-2k27/decision/best-build-direction-for-solo-rec /nba-2k27/decision/best-build-direction-for-rec 301
 /nba-2k27/decision/best-build-direction-for-solo-rec/ /nba-2k27/decision/best-build-direction-for-rec 301
-/nba-2k27/decision/which-build-direction-fits-you/ /nba-2k27/decision/which-build-direction-fits-you 301
 
 # Paint Anchor was merged into Defensive Anchor; send the old URL (both slash forms) to it.
 /nba-2k27/builds/paint-anchor /nba-2k27/builds/defensive-anchor 301
